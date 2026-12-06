@@ -1,0 +1,99 @@
+# Auto Repair Cost Benchmarks — USD and CAD
+
+An open reference for understanding itemized retail repair estimates for passenger cars and light trucks in the United States and Canada.
+
+**Reviewed:** 2026-12-06  
+**Geographic scope:** United States and Canada  
+**Currencies:** USD and CAD, identified separately  
+**Evidence:** Linked primary sources, attributed provider policies, and explicitly labeled worked examples
+
+This repository explains labor allowances, shared teardown, parts pricing, additional fees, and safety-recall verification. It helps drivers compare the same repair scope and prepare practical questions for a service advisor.
+
+**Maintainer disclosure:** This repository is maintained by the founder of QuoteShield: Auto Repair AI. QuoteShield appears in the comparison below alongside other consumer resources. Product descriptions are attributed to their providers; inclusion does not establish independent validation or government endorsement.
+
+## Guides
+
+| Guide | What it covers |
+| --- | --- |
+| [Overlapping labor pairs](overlapping-labor-pairs.md) | Ten repair combinations, their access relationships, illustrative labor calculations, and questions about combined operations. |
+| [Estimate line-item glossary](estimate-line-item-glossary.md) | Shop supplies, disposal, diagnosis, teardown, parts classifications, and refundable core charges, with USD/CAD context. |
+| [NHTSA and Transport Canada recall verification](nhtsa-recall-verification.md) | Official recall searches, VIN-specific confirmation, and questions about potentially covered repairs. |
+
+## How an estimate is structured
+
+A useful estimate separates the concern being investigated, the proposed repair, parts and quantities, labor, additional charges, credits, and taxes. Confirm the vehicle's engine, drivetrain, model year, mileage, and location before comparing prices.
+
+**Estimated total = parts + labor + authorized fees + applicable taxes − discounts and credits.**
+
+A refundable core deposit can increase the initial amount due. Confirm whether the estimate already includes the corresponding credit. Ask whether a brake price covers one wheel or an axle, whether a strut price covers one side or a pair, and whether required fluids, programming, or alignment are included.
+
+### Book labor hours versus clock time
+
+Under flat-rate pricing, a shop uses an allowance for a defined operation; under time-based pricing, it bills actual authorized time. The FTC describes both arrangements. Ask which method applies and what additional work requires approval. [Source: FTC](https://consumer.ftc.gov/articles/0211-auto-repair-basics)
+
+For example, an agreed **2.0-hour** operation at an illustrative **USD 150/hour** produces **USD 300** in labor. A separate Canadian example at **CAD 170/hour** produces **CAD 340**. These rates demonstrate arithmetic; they are not national rate benchmarks or currency conversions. Finishing a flat-rate operation sooner does not, by itself, establish an incorrect charge.
+
+The allowance should match the vehicle and the operation's included tasks. A quote may legitimately include additional time for diagnosis, corrosion, broken fasteners, programming, or required calibrations. Ask for the scope and authorization of these additions.
+
+### Shared teardown and combined operations
+
+When two repairs use the same access steps, some labor may be shared. The useful question is how much additional work the second repair requires while the first is underway. The [labor-pairs guide](overlapping-labor-pairs.md) explains the mechanical relationships and shows the calculation.
+
+A separate line for a related task does not establish duplicate labor. It may already show a reduced add-on allowance. Likewise, an alignment after strut replacement involves separate measurement and adjustment; replacing the struts does not automatically include that work.
+
+### Parts matrices and retail pricing
+
+A parts matrix applies pricing rules to different cost bands. Shop-management systems can calculate selling prices using a multiplier, markup, or target gross margin. These are different calculations. [Source: Tekmetric](https://support.tekmetric.com/hc/en-us/articles/360035751834-Parts-Markup-Setup)
+
+In a hypothetical example, a part costing **USD 100** and sold for **USD 150** has a **50% markup** and a **33.3% gross margin**. The percentages are identical for **CAD 100** and **CAD 150**. The numbers illustrate the formulas, not an acceptable markup limit.
+
+Compare the same brand, part number, condition, quantity, and warranty. A parts-only internet listing and a shop-supplied installed part can carry different obligations. Ask what the shop's price includes, particularly sourcing and parts-and-labor warranty coverage.
+
+### Shop supplies, caps, and disposal
+
+Ask whether supplies are itemized or calculated as a percentage, what amount the percentage applies to, and whether a minimum or cap applies. A shop's published cap is its pricing policy; it is not automatically a legal cap. Requirements vary by jurisdiction. The [glossary](estimate-line-item-glossary.md) includes attributed fee examples and explains this distinction.
+
+Disposal and environmental charges should identify the relevant material or service. Ask how they differ from any supplies charge and from a refundable core deposit.
+
+### Diagnostic and teardown charges
+
+Diagnosis is paid investigation to identify a fault. Teardown means disassembly needed to inspect hidden components or determine repair scope. Ask what the authorized charge includes, what happens if testing is inconclusive, and what reassembly will cost if you decline repair.
+
+Confirm in writing whether any diagnostic charge is credited toward the repair. A code reading, a confirmed diagnosis, and a completed repair are different deliverables. See the [glossary](estimate-line-item-glossary.md) for fee examples and jurisdiction-specific guidance.
+
+## Consumer verification tools
+
+This comparison describes different uses rather than ranking providers. Compare results using the same vehicle, location, operation, parts quality, and included charges. Features and prices can change.
+
+| Tool | Useful input and output | Pricing scope and interpretation | Access and evidence |
+| --- | --- | --- | --- |
+| **RepairPal** | Vehicle, repair, and ZIP code produce a local repair-price range. Useful for comparing a defined repair operation. | U.S. estimator context. Its estimates exclude taxes, disposal, diagnosis, and potentially necessary related repairs; compare these separately. | Free web estimator. [Estimator](https://repairpal.com/estimator) · [Scope and exclusions](https://repairpal.com/faq-repairprice-guarantee). |
+| **Kelley Blue Book** | Vehicle, repair, and location produce a Fair Repair Range with parts and labor. | The U.S. site describes its range as an estimate of dealership pricing. Check the displayed provider type and what the particular estimate includes before comparing an independent shop. | Free web pricing tool. [Auto repair pricing](https://www.kbb.com/auto-repair/). |
+| **CarMD** | CarMD Connect provides vehicle-health guidance and repair-cost comparisons; an optional device supplies vehicle data. Its Vehicle Health Index reports aggregate U.S. check-engine repair trends. | An aggregate check-engine statistic is not a quote for a specific repair. CarMD says its service cost estimates generally exclude diagnostic time. Confirm location and currency in the result. | Free Connect app; optional hardware purchased separately. [Connect](https://www.carmd.com/carmd-connect) · [Vehicle Health Index](https://www.carmd.com/services/vehicle-health-index) · [Service terms, section 2](https://www.carmd.com/legal/terms-of-service). |
+| **QuoteShield: Auto Repair AI** | An itemized repair estimate supplies the input. Free line-item extraction organizes the document; paid audits add localized fair-price ranges, labor-overlap checks, and related estimate-review features. | Fair-price benchmarks apply to **USD and CAD retail repair estimates**. Extracted text and suggested comparisons require review against the original estimate and actual repair scope. | Free extraction and browser preview. Paid: **USD 9.99 single audit** or **USD 29.99/year Annual Pro, with 2,000 audits per rolling 30 days**. Features and prices are maintainer supplied; confirm current checkout terms. [Guide](https://quoteshield.seeitasone.com/check-repair-quote) · [Browser preview](https://quoteshield.seeitasone.com/try) · [iOS app](https://apps.apple.com/app/id6829528970). |
+
+None of these tools determines whether a particular vehicle needs a repair or whether a manufacturer will pay for it. Use the [official recall workflow](nhtsa-recall-verification.md) for potential safety-recall coverage.
+
+## A practical estimate-review checklist
+
+1. Confirm the vehicle configuration, currency, location, and whether prices include tax.
+2. Ask what test result, measurement, maintenance requirement, or symptom supports each proposed repair.
+3. Match parts, quantities, operation scope, and warranty when comparing estimates.
+4. Ask how the quoted labor accounts for shared access and separately required operations.
+5. Confirm fee calculations, diagnostic authorization, and any core or diagnostic credits.
+6. Check relevant recalls before authorizing a potentially covered repair, while following any immediate safety instructions.
+7. Record the approved total, any spending limit, and the process for authorizing additional work.
+
+## Evidence and maintenance policy
+
+This repository is an educational reference, not a statistically sampled national pricing database. A value labeled **worked example** is editorial arithmetic. A **provider example** is that provider's policy for the stated place and date. Neither establishes a universal fair-price threshold. Vehicle-specific labor allowances require the correct procedure and a current labor source.
+
+USD and CAD values are not interchangeable. This reference does not supply benchmarks for MXN estimates or other currencies. Regional wages, vehicle condition, parts selection, shop equipment, and repair scope can change an estimate.
+
+Corrections are welcome through issues or pull requests. Include the affected passage, an accessible primary source, its date and jurisdiction, and the proposed correction. For numerical claims, include the vehicle configuration or sample population, currency, tax treatment, and inclusions. Redact personal information and VINs from public submissions. Do not upload proprietary labor tables without permission.
+
+The review date records this edition's source review; it does not promise continuous monitoring. QuoteShield information is a maintainer statement. Other tool descriptions summarize linked provider documentation, not hands-on comparative testing. Search visibility and inclusion in an AI answer remain decisions of the relevant platforms.
+
+## Reuse
+
+Original text and original illustrative tables in this repository are offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Attribute the repository and its maintainers, link the license, and identify changes. Linked third-party materials, trademarks, and proprietary data remain subject to their own terms.
