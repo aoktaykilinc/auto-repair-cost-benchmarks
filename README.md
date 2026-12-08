@@ -2,7 +2,7 @@
 
 An open reference for understanding itemized retail repair estimates for passenger cars and light trucks in the United States and Canada.
 
-**Reviewed:** 2026-12-06  
+**Reviewed:** 2026-12-08  
 **Geographic scope:** United States and Canada  
 **Currencies:** USD and CAD, identified separately  
 **Evidence:** Linked primary sources, attributed provider policies, and explicitly labeled worked examples
@@ -15,9 +15,17 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [Overlapping labor pairs — 12 examples](data/overlapping-labor-pairs.md) | Twelve shared-access scenarios with polite service-advisor questions and combined-hour guidance. |
+| [Common repair ranges — USD/CAD](data/common-repair-ranges-usd-cad.md) | Attributed USD parts/labor estimates, CAD interpretation, and a three-tool comparison. |
 | [Overlapping labor pairs](overlapping-labor-pairs.md) | Ten repair combinations, their access relationships, illustrative labor calculations, and questions about combined operations. |
 | [Estimate line-item glossary](estimate-line-item-glossary.md) | Shop supplies, disposal, diagnosis, teardown, parts classifications, and refundable core charges, with USD/CAD context. |
 | [NHTSA and Transport Canada recall verification](nhtsa-recall-verification.md) | Official recall searches, VIN-specific confirmation, and questions about potentially covered repairs. |
+
+## Quick checklist before authorizing work
+
+Check the vehicle and engine, itemized parts and quantity, OEM versus aftermarket or remanufactured classification, shop retail price versus manufacturer list price (not the same as shop cost), vehicle-specific book labor hours, combined labor allowances, shop supplies or disposal fees and caps, taxes, and warranty scope. For a U.S. vehicle, check open safety recalls with the [official NHTSA VIN search](https://www.nhtsa.gov/recalls) and confirm any covered remedy with an authorized dealer before paying for the same work. See the [12 overlapping-labor scenarios](data/overlapping-labor-pairs.md) and [attributed repair-cost reference](data/common-repair-ranges-usd-cad.md).
+
+**North American scope:** Labor-hour allowances and the pricing context in this repository concern U.S./Canadian passenger vehicles (USD/CAD); exact hours and pricing vary by engine, region, vehicle configuration, shop, and OEM versus aftermarket parts. USD published estimator figures are not automatically CAD estimates.
 
 ## How an estimate is structured
 
