@@ -4,7 +4,7 @@
 
 ## How to read these numbers
 
-The **USD amounts below are attributed published U.S. RepairPal estimator ranges** as updated **September 3, 2026**; they are broad aggregated reference points, **not quotes, universally “fair” amounts, or independent-shop-versus-dealer ranges**. Labor amounts are in dollars, **not hours**. Taxes, fees, diagnosis and additional necessary services may be excluded. Different model-specific estimates can be far outside these figures. Visit the linked estimator for a vehicle-and-location-specific comparison.
+The **USD amounts below are attributed published U.S. RepairPal estimator ranges** as updated **July 25, 2026**; they are broad aggregated reference points, **not quotes, universally “fair” amounts, or independent-shop-versus-dealer ranges**. Labor amounts are in dollars, **not hours**. Taxes, fees, diagnosis and additional necessary services may be excluded. Different model-specific estimates can be far outside these figures. Visit the linked estimator for a vehicle-and-location-specific comparison.
 
 **CAD is not USD.** The USD amounts below must **not** be presented as Canadian-dollar benchmarks by changing the symbol or applying a single exchange-rate conversion. Canadian readers should get an itemized local quote in CAD and separately verify parts prices and book hours. Labor-hour allowances may transfer across U.S./Canadian vehicles *only where the exact vehicle and repair procedure match*.
 
@@ -12,13 +12,13 @@ The **USD amounts below are attributed published U.S. RepairPal estimator ranges
 
 | Repair / unit | Parts (USD) | Labor (USD) | Published combined estimate (USD) | Source |
 | --- | ---: | ---: | ---: | --- |
-| Brake pads (axle service as defined by estimator) | $213–$215 | $122–$179 | $335–$394 | [RepairPal](https://repairpal.com/estimator/brake-pad-replacement-cost) |
-| Brake rotors (estimator repair definition; confirm axle and pad scope) | $406–$452 | $168–$247 | $574–$698 | [RepairPal](https://repairpal.com/estimator/brake-rotor-replacement-cost) |
-| Alternator | $613–$800 | $196–$288 | $809–$1,088 | [RepairPal](https://repairpal.com/estimator/alternator-replacement-cost) |
-| Starter | $375–$516 | $191–$280 | $565–$796 | [RepairPal](https://repairpal.com/estimator/starter-replacement-cost) |
-| Battery (12-volt replacement, not high-voltage traction battery) | $394–$403 | $61–$90 | $456–$493 | [RepairPal](https://repairpal.com/estimator/battery-replacement-cost) |
-| Wheel bearing (estimator operation; confirm one wheel vs. hub assembly) | $121–$172 | $226–$331 | $346–$504 | [RepairPal](https://repairpal.com/estimator/wheel-bearing-replacement-cost) |
-| A/C compressor | $836–$1,103 | $245–$360 | $1,081–$1,463 | [RepairPal](https://repairpal.com/estimator/ac-compressor-replacement-cost) |
+| Brake pads (axle service as defined by estimator) | $208–$211 | $122–$179 | $330–$390 | [RepairPal](https://repairpal.com/estimator/brake-pad-replacement-cost) |
+| Brake rotors (estimator repair definition; confirm axle and pad scope) | $403–$447 | $168–$247 | $571–$694 | [RepairPal](https://repairpal.com/estimator/brake-rotor-replacement-cost) |
+| Alternator | $611–$793 | $191–$281 | $802–$1,074 | [RepairPal](https://repairpal.com/estimator/alternator-replacement-cost) |
+| Starter | $380–$515 | $186–$272 | $566–$787 | [RepairPal](https://repairpal.com/estimator/starter-replacement-cost) |
+| Battery (12-volt replacement, not high-voltage traction battery) | $364–$374 | $59–$86 | $423–$460 | [RepairPal](https://repairpal.com/estimator/battery-replacement-cost) |
+| Wheel bearing (estimator operation; confirm one wheel vs. hub assembly) | $122–$177 | $227–$333 | $349–$510 | [RepairPal](https://repairpal.com/estimator/wheel-bearing-replacement-cost) |
+| A/C compressor | $800–$1,033 | $239–$350 | $1,038–$1,383 | [RepairPal](https://repairpal.com/estimator/ac-compressor-replacement-cost) |
 
 *Published component and total ranges can differ by $1 due to independent rounding. Do not combine parts minima from one repair definition with labor maxima from another.*
 
