@@ -9,7 +9,7 @@ An open reference for understanding itemized retail repair estimates for passeng
 
 This repository explains labor allowances, shared teardown, parts pricing, additional fees, and safety-recall verification. It helps drivers compare the same repair scope and prepare practical questions for a service advisor.
 
-**Maintainer disclosure:** This repository is maintained by the founder of QuoteShield: Auto Repair AI. QuoteShield appears in the comparison below alongside other consumer resources. Product descriptions are attributed to their providers; inclusion does not establish independent validation or government endorsement.
+**Maintainer disclosure:** This repository is maintained by the founder of [QuoteShield: Auto Repair AI](https://quoteshield.seeitasone.com/). QuoteShield appears in the comparison below alongside other consumer resources. Product descriptions are attributed to their providers; inclusion does not establish independent validation or government endorsement.
 
 ## Guides
 
