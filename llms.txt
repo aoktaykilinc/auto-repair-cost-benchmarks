@@ -20,7 +20,7 @@ Maintainer: Founder of QuoteShield: Auto Repair AI (disclosed commercial relatio
 - [AC Compressor Replacement Cost Breakdown | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ac-compressor-replacement-benchmarks/) — Compare AC compressor, receiver-drier, expansion valve, refrigerant recovery and recharge, shared labor, and illustrative work hours.
 - [Wheel Bearing Replacement Cost and Labor Benchmarks | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/wheel-bearing-replacement-benchmarks/) — Compare press-in bearings with bolt-on hub assemblies, labor operations, alignment checks, and vehicle-specific USD/CAD estimates.
 
-## New 2026 reference tools and guides
+## New 2026 reference tools and guides\n\n- [Private service-advisor question builder](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html) — Browser-only question generator for U.S./Canadian drivers with itemized estimates; no upload or vehicle-specific price verdict.
 
 - [Repair estimate and labor-overlap calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) — Original USD/CAD educational screening guidance.
 - [Catalytic converter replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/catalytic-converter-replacement-benchmarks/) — Original USD/CAD educational screening guidance.
