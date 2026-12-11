@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0",
+  "title": "QuoteShield preliminary North American repair estimate screening reference (2026)",
+  "reviewed": "2026-12-11",
+  "status": "educational_preliminary_not_vehicle_specific",
+  "coverage": {
+    "regions": [
+      "United States",
+      "Canada"
+    ],
+    "currencies": [
+      "USD",
+      "CAD"
+    ],
+    "vehicleTypes": [
+      "passenger vehicles",
+      "light trucks"
+    ],
+    "note": "Hours are editorial first-pass screening heuristics, not standardized labor-book allowances or measured national averages. No universal repair-price ranges or CAD conversion is asserted."
+  },
+  "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "QuoteShield — https://quoteshield.seeitasone.com/",
+    "note": "Original compilation and editorial screening data only; linked third-party sources and proprietary repair data are excluded."
+  },
+  "laborHours": [
+    {
+      "id": "front-brakes",
+      "label": "Front Brakes",
+      "screeningHours": {
+        "min": 0.8,
+        "max": 2.5,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Caliper/wheel access may be shared between pads and rotors; verify same axle and any reduced add-on."
+    },
+    {
+      "id": "rear-brakes",
+      "label": "Rear Brakes",
+      "screeningHours": {
+        "min": 0.8,
+        "max": 3,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Parking brake service or electronic service mode can add steps; ask for combined-axle scope."
+    },
+    {
+      "id": "alternator",
+      "label": "Alternator",
+      "screeningHours": {
+        "min": 1,
+        "max": 2.5,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Accessory belt release may already be included in alternator access; verify incremental belt work."
+    },
+    {
+      "id": "timing-belt-water-pump",
+      "label": "Timing Belt + Water Pump",
+      "screeningHours": {
+        "min": 3,
+        "max": 8,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Shared timing-cover access only if this engine's pump is driven by the timing belt."
+    },
+    {
+      "id": "check-engine",
+      "label": "Check-Engine Diagnostic",
+      "screeningHours": {
+        "min": 0.5,
+        "max": 2,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Code retrieval and fault isolation are different tasks; ask which tests and credits are included."
+    },
+    {
+      "id": "ac-compressor",
+      "label": "A/C Compressor",
+      "screeningHours": {
+        "min": 1.5,
+        "max": 5,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Check recovery, evacuation and recharge scope before treating separated charges as overlap."
+    },
+    {
+      "id": "wheel-bearing",
+      "label": "Wheel Bearing",
+      "screeningHours": {
+        "min": 1,
+        "max": 4,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Hub operations can share caliper/rotor removal, but press-in and bolt-on assemblies differ."
+    },
+    {
+      "id": "catalytic-converter",
+      "label": "Catalytic Converter",
+      "screeningHours": {
+        "min": 1,
+        "max": 5,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Exhaust and sensor access may overlap, but sensor testing/replacement is independently justified."
+    },
+    {
+      "id": "struts-shocks",
+      "label": "Struts/Shocks",
+      "screeningHours": {
+        "min": 1.5,
+        "max": 5,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Strut access can be shared per side; alignment is a distinct measurement/adjustment operation."
+    },
+    {
+      "id": "starter",
+      "label": "Starter Motor",
+      "screeningHours": {
+        "min": 1,
+        "max": 4,
+        "unit": "hours",
+        "status": "illustrative_screening_not_book_time"
+      },
+      "caveat": "Starter removal can share intake/undertray access; test battery, cables and control circuit first."
+    }
+  ],
+  "overlapPairs": [
+    {
+      "operations": [
+        "front/rear brake pads",
+        "rotors on same axle"
+      ],
+      "sharedAccess": "wheel and caliper access",
+      "check": "Is rotor labor a combined allowance rather than full stand-alone hours?"
+    },
+    {
+      "operations": [
+        "timing belt",
+        "timing-belt-driven water pump"
+      ],
+      "sharedAccess": "timing covers, belt access",
+      "check": "Is this pump belt-driven and what incremental pump labor remains?"
+    },
+    {
+      "operations": [
+        "alternator",
+        "serpentine belt"
+      ],
+      "sharedAccess": "belt release and access",
+      "check": "Is belt removal already in alternator labor?"
+    },
+    {
+      "operations": [
+        "wheel hub/bearing",
+        "brake rotor"
+      ],
+      "sharedAccess": "wheel, caliper and rotor access on some vehicles",
+      "check": "Does the bearing operation already include rotor removal?"
+    },
+    {
+      "operations": [
+        "catalytic converter",
+        "oxygen sensor"
+      ],
+      "sharedAccess": "exhaust/sensor accessibility",
+      "check": "What additional sensor installation and testing time is required?"
+    },
+    {
+      "operations": [
+        "strut assembly",
+        "related suspension access"
+      ],
+      "sharedAccess": "wheel and strut mount accessibility",
+      "check": "Are separate operations incremental and per side?"
+    },
+    {
+      "operations": [
+        "starter motor",
+        "intake manifold removal"
+      ],
+      "sharedAccess": "intake disassembly on some layouts",
+      "check": "Is intake removal already included in starter replacement?"
+    },
+    {
+      "operations": [
+        "head gasket",
+        "timing components"
+      ],
+      "sharedAccess": "cylinder head and applicable timing drive teardown",
+      "check": "What timing parts are actually removed under this procedure?"
+    }
+  ],
+  "feeScreeningRules": [
+    {
+      "type": "fee_percentage",
+      "basis": "labor",
+      "examplePercent": 5,
+      "exampleCap": 45,
+      "currency": "USD",
+      "status": "illustrative_only",
+      "note": "A hypothetical 5% of labor capped at USD 45 demonstrates cap arithmetic; not a legal limit, national median or recommended charge."
+    },
+    {
+      "type": "fee_percentage",
+      "basis": "labor",
+      "examplePercent": 5,
+      "exampleCap": 60,
+      "currency": "CAD",
+      "status": "illustrative_only",
+      "note": "A separate hypothetical CAD fee policy, not a conversion or legal limit."
+    },
+    {
+      "type": "checklist",
+      "note": "Ask whether the shop computes supplies as a percentage of labor, parts, subtotal, or a flat fee and whether it applies a minimum, maximum, tax, or policy-specific exclusions."
+    }
+  ],
+  "limitations": [
+    "No inferred duplication from dollar amounts alone; explicit shop operations and combined hours are required.",
+    "Do not subtract a hypothetical overlap discount from a shop's combined-time allowance.",
+    "Percentages shown in calculator are arithmetic only; taxes and credits are excluded.",
+    "Check current jurisdiction-specific rules and shop policies for fee legality."
+  ],
+  "references": [
+    {
+      "title": "FTC Auto Repair Basics",
+      "url": "https://consumer.ftc.gov/articles/0211-auto-repair-basics"
+    },
+    {
+      "title": "NHTSA recalls",
+      "url": "https://www.nhtsa.gov/recalls"
+    },
+    {
+      "title": "Repository overlap guide",
+      "url": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/overlapping-labor-pairs/"
+    }
+  ]
+}
