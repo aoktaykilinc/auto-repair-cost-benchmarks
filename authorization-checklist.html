@@ -1,0 +1,77 @@
+---
+layout: default
+title: "Repair Authorization Checklist Before You Approve Work | USD/CAD"
+description: "Build, copy and print a private repair-authorization checklist covering written totals, parts, old-part requests, warranty and diagnostic credits."
+permalink: /authorization-checklist.html
+---
+<style>
+.ra{max-width:820px;margin:auto}.ra fieldset,.ra .panel{border:1px solid #bac8d7;border-radius:12px;padding:1rem;margin:1rem 0}.ra legend{font-weight:700;padding:0 .4rem}.ra label{display:block;margin:.65rem 0;cursor:pointer}.ra input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:middle;margin-right:.5rem}.ra select{max-width:330px;width:100%;padding:.65rem;border:1px solid #697b8c;border-radius:8px;font:inherit}.ra button{border:0;background:#164a82;color:white;padding:.7rem 1rem;margin:.3rem .4rem .3rem 0;border-radius:8px;font:inherit;cursor:pointer}.ra button.secondary{background:#475569}.ra button:focus-visible,.ra select:focus-visible,.ra a:focus-visible{outline:3px solid #e4a300;outline-offset:3px}.ra pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f6f8fb;padding:1rem;border-radius:8px}.ra .muted{color:#475569}.ra .small{font-size:.92rem}@media print{header,footer,.ra .controls,.ra .links{display:none!important}.ra pre{background:white;padding:0;border:0}} 
+</style>
+<section class="ra" aria-label="Repair authorization checklist">
+<h1>Repair authorization checklist: before you approve the work</h1>
+<p>Choose the details you want confirmed. The checklist is generated entirely in your browser—no sign-in, quote upload, storage, or server request. Ask the shop to explain safety-critical items and any written authorization rules that apply where you live.</p>
+<div class="controls">
+<fieldset><legend>What should be confirmed in writing?</legend>
+<label><input type="checkbox" value="cap" checked>Written maximum authorized total, including taxes and fees</label>
+<label><input type="checkbox" value="oldpart" checked>Request return or inspection of replaced parts, when available</label>
+<label><input type="checkbox" value="tier" checked>OEM, aftermarket, used or remanufactured replacement part tier</label>
+<label><input type="checkbox" value="warranty" checked>Parts and workmanship warranty terms</label>
+<label><input type="checkbox" value="diagnostic" checked>Whether diagnostic charges are credited toward approved work</label>
+<label><input type="checkbox" value="labor">Combined labor allowances for related operations</label>
+<label><input type="checkbox" value="approval">Approval procedure for added work or estimate changes</label>
+<label><input type="checkbox" value="timing">Expected completion time and handling of delays</label>
+</fieldset>
+<fieldset><legend>Estimate currency</legend><label for="currency">Choose the currency shown on your estimate</label>
+<select id="currency"><option value="USD">USD</option><option value="CAD">CAD</option></select>
+<p class="small muted">This tool does not calculate prices or convert USD and CAD. Enter a total only on the written estimate supplied by the shop.</p>
+</fieldset>
+<button type="button" id="make">Generate authorization checklist</button>
+</div>
+<div class="panel">
+<h2>Your printable checklist</h2>
+<pre id="result" aria-live="polite">Choose your topics, then generate the checklist.</pre>
+<div class="controls"><button type="button" id="copy">Copy checklist</button><button type="button" class="secondary" id="print">Print checklist</button><span id="feedback" aria-live="polite"></span></div>
+</div>
+<p class="small">An old-part return request may be limited by core-exchange requirements, warranty procedures or local rules. Shops may have different diagnostic credit policies; ask for the written policy rather than assuming a credit applies. A written total should also describe what happens if new issues are found. These prompts are not a repair diagnosis or a price verdict.</p>
+<div class="links"><p><a href="{{ '/service-advisor-questions.html' | relative_url }}">Build polite questions for your service advisor</a> · <a href="{{ '/estimate-term-translator.html' | relative_url }}">Translate estimate terms</a></p>
+<p><a href="https://quoteshield.seeitasone.com/try">QuoteShield free browser preview ($0; two previews per 24 hours)</a> · <a href="https://apps.apple.com/app/id6829528970">QuoteShield: Auto Repair AI on iOS</a></p></div>
+<p class="small muted"><strong>Disclosure:</strong> Maintained by QuoteShield's founder. QuoteShield offers a free line-item preview and optional USD $9.99 single audit or USD $29.99/year Annual Pro (up to 2,000 audits per rolling 30 days). Paid fair-price benchmark comparisons apply to USD/CAD estimates; no currency conversion is provided. Confirm checkout terms before purchase.</p>
+</section>
+<script>
+(function(){
+"use strict";
+const entries={
+cap:"Please write down the maximum total I am authorizing, including stated taxes and fees, and ask before exceeding it.",
+oldpart:"May I inspect or receive replaced parts if permitted? Please explain any core-return or warranty-related exception.",
+tier:"Please identify each replacement part as OEM, aftermarket, used or remanufactured, including brand or part number where available.",
+warranty:"Please confirm the duration, mileage or other limits, and coverage for both parts and workmanship, including exclusions.",
+diagnostic:"Please show whether the diagnostic charge is separate, credited toward this repair, or non-creditable, and what the written policy says.",
+labor:"For related operations, please show the combined labor allowance and any separate incremental labor time.",
+approval:"Please contact me for my approval before additional work or any change to the authorized total.",
+timing:"Please confirm the estimated completion date or time and how you will communicate any delay."
+};
+const $=id=>document.getElementById(id);
+let text="";
+function build(){
+const selected=Array.from(document.querySelectorAll('.ra input[type=checkbox]:checked')).map(el=>el.value);
+const currency=$("currency").value;
+const lines=["REPAIR AUTHORIZATION CHECKLIST ("+currency+")","","For the service advisor: I appreciate your explanation. Could we confirm the following items in writing before I approve the repair?",""];
+if(!selected.length)lines.push("No checklist items selected. Please select at least one topic.");
+else selected.forEach((key,i)=>lines.push("[ ] "+(i+1)+". "+entries[key]));
+lines.push("","Vehicle / repair scope (to complete with the shop): __________________________","Shop's written maximum authorized total ("+currency+"): ______________________","Date and agreed authorization method: ______________________________________","", "Please call before changing the scope or the approved amount.");
+text=lines.join("\n");
+$("result").textContent=text;
+$("feedback").textContent="";
+}
+$("make").addEventListener("click",build);
+$("copy").addEventListener("click",async()=>{
+if(!text){$("feedback").textContent="Generate the checklist first.";return;}
+try{await navigator.clipboard.writeText(text);$("feedback").textContent="Copied.";}
+catch(e){$("feedback").textContent="Clipboard unavailable; select the checklist text to copy.";}
+});
+$("print").addEventListener("click",()=>{if(!text){$("feedback").textContent="Generate the checklist first.";return;}window.print();});
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Repair Authorization Checklist","url":"https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/authorization-checklist.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"description":"No-account client-side checklist for written auto-repair authorization, parts, warranty, diagnostic-fee credits and approved totals for U.S. and Canadian drivers.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"QuoteShield","url":"https://quoteshield.seeitasone.com/"}}
+</script>
