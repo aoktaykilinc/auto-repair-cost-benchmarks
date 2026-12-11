@@ -22,6 +22,7 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [Live NHTSA pre-repair safety recall screener](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html) | Free year/make/model lookup with repair-system highlights; official VIN verification required. |
 | [Repair authorization checklist](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/authorization-checklist.html) | Private copy/print checklist for written total caps, old-part requests, part grades, warranties and diagnostic credits. |
 | [45-term repair estimate translator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-term-translator.html) | Searchable plain-English invoice terms with calm service-advisor questions and structured definitions. |
 | [Advisor questions dataset (CC BY 4.0)](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/advisor-questions-2026.json) | Open JSON mapping nine repair topics and four clarification priorities to polite questions. |
