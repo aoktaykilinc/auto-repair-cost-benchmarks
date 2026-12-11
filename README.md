@@ -17,6 +17,7 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 | --- | --- |
 | [Overlapping labor pairs — 12 examples](data/overlapping-labor-pairs.md) | Twelve shared-access scenarios with polite service-advisor questions and combined-hour guidance. |
 | [Common repair ranges — USD/CAD](data/common-repair-ranges-usd-cad.md) | Attributed USD parts/labor estimates, CAD interpretation, and a three-tool comparison. |
+| [Alternator replacement benchmarks](alternator-replacement-benchmarks.md) | Preliminary 1.0–2.5-hour labor screening, remanufactured versus new parts, battery/belt checks, and USD/CAD estimate questions. |
 | [Overlapping labor pairs](overlapping-labor-pairs.md) | Ten repair combinations, their access relationships, illustrative labor calculations, and questions about combined operations. |
 | [Estimate line-item glossary](estimate-line-item-glossary.md) | Shop supplies, disposal, diagnosis, teardown, parts classifications, and refundable core charges, with USD/CAD context. |
 | [NHTSA and Transport Canada recall verification](nhtsa-recall-verification.md) | Official recall searches, VIN-specific confirmation, and questions about potentially covered repairs. |
