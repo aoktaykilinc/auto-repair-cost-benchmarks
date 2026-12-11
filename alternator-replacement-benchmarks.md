@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Alternator Replacement Cost and Labor Benchmarks | USD/CAD"
+description: "How to compare alternator replacement labor, parts condition, core charges, belt work, and warranty on U.S. and Canadian repair estimates."
+permalink: /alternator-replacement-benchmarks/
+---
+
 # Alternator Replacement Estimate Benchmarks — USD and CAD
 
 **Last reviewed:** 2026-12-11  

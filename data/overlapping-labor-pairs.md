@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Twelve Common Overlapping Auto Repair Labor Pairs"
+description: "Twelve educational examples of shared access between vehicle repairs and calm questions to check combined labor allowances."
+permalink: /data/overlapping-labor-pairs/
+---
+
 # Overlapping labor in automotive repairs: 12 common pairs
 
 **Reviewed:** 2026-12-08 · **Scope:** North American passenger vehicles and light trucks (United States and Canada; USD/CAD repair context).

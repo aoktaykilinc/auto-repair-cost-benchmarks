@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Overlapping Labor in Auto Repair Estimates | USD/CAD"
+description: "Understand combined repair operations, shared access work, incremental labor, and questions for a service advisor."
+permalink: /overlapping-labor-pairs/
+---
+
 # Overlapping Labor in Auto Repair Estimates
 
 **Last reviewed:** 2026-12-06  

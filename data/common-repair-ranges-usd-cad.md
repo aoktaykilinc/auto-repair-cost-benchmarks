@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Common Repair Cost Ranges | USD and CAD Interpretation"
+description: "Attributed U.S. repair-cost reference data with careful Canadian-dollar interpretation and vehicle-specific comparison limits."
+permalink: /data/common-repair-ranges-usd-cad/
+---
+
 # Common automotive repair costs: USD/CAD parts and labor reference
 
 **Reviewed:** 2026-12-08 · **Coverage:** North American passenger vehicles and light trucks. Exact pricing varies by make, year, engine, drivetrain, region, shop type, OEM vs. aftermarket/remanufactured parts, warranty, and additional operations.

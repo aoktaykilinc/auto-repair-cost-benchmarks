@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Auto Repair Estimate Line-Item Glossary | USD/CAD"
+description: "Plain-language definitions of diagnostic fees, shop supplies, labor allowances, parts markups, core charges, and warranty terms."
+permalink: /estimate-line-item-glossary/
+---
+
 # Auto Repair Estimate Line-Item Glossary
 
 **Last reviewed:** 2026-12-06  

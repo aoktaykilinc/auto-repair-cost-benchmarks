@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Brake Pad and Rotor Replacement Cost Benchmarks | USD/CAD"
+description: "Compare pad-only and pad-plus-rotor estimates, axle scope, caliper-access labor overlap, and illustrative USD/CAD calculations."
+permalink: /brake-pad-rotor-benchmarks/
+---
+
 # Brake Pad and Rotor Replacement Benchmarks — USD and CAD
 
 **Last reviewed:** 2026-12-11  

@@ -1,0 +1,34 @@
+# Auto Repair Cost Benchmarks
+
+> Open, evidence-conscious USD/CAD automotive repair estimate education for passenger cars and light trucks in the U.S. and Canada. Published cost figures are attributed; worked hour and rate examples are not universal book times or price ceilings.
+
+Site: https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/
+Maintainer: Founder of QuoteShield: Auto Repair AI (disclosed commercial relationship).
+
+## Published references
+
+- [Auto Repair Cost Benchmarks for the U.S. and Canada](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/) — Open educational reference to reading itemized auto-repair estimates, labor overlap, parts, diagnostic fees, and safety recalls for USD and CAD.
+- [Alternator Replacement Cost and Labor Benchmarks | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/alternator-replacement-benchmarks/) — How to compare alternator replacement labor, parts condition, core charges, belt work, and warranty on U.S. and Canadian repair estimates.
+- [Brake Pad and Rotor Replacement Cost Benchmarks | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pad-rotor-benchmarks/) — Compare pad-only and pad-plus-rotor estimates, axle scope, caliper-access labor overlap, and illustrative USD/CAD calculations.
+- [Auto Repair Estimate Line-Item Glossary | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-line-item-glossary/) — Plain-language definitions of diagnostic fees, shop supplies, labor allowances, parts markups, core charges, and warranty terms.
+- [How to Verify U.S. and Canadian Vehicle Safety Recalls](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/nhtsa-recall-verification/) — Steps for verifying open vehicle safety recalls using NHTSA, Transport Canada, and manufacturer VIN records before repair authorization.
+- [Overlapping Labor in Auto Repair Estimates | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/overlapping-labor-pairs/) — Understand combined repair operations, shared access work, incremental labor, and questions for a service advisor.
+- [Timing Belt and Water Pump Cost and Labor Benchmarks | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/timing-belt-water-pump-benchmarks/) — Review timing-belt and water-pump shared teardown, tensioner kits, coolant, and combined-operation labor examples in USD and CAD.
+- [Common Repair Cost Ranges | USD and CAD Interpretation](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/) — Attributed U.S. repair-cost reference data with careful Canadian-dollar interpretation and vehicle-specific comparison limits.
+- [Twelve Common Overlapping Auto Repair Labor Pairs](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/overlapping-labor-pairs/) — Twelve educational examples of shared access between vehicle repairs and calm questions to check combined labor allowances.
+- [Check Engine Diagnostic Fees: OBD-II Scan vs. Diagnosis | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/check-engine-diagnostic-fees/) — Understand code-reading fees, one-hour electrical or smoke testing, diagnostic authorization, and written diagnostic-fee credits.
+- [AC Compressor Replacement Cost Breakdown | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ac-compressor-replacement-benchmarks/) — Compare AC compressor, receiver-drier, expansion valve, refrigerant recovery and recharge, shared labor, and illustrative work hours.
+- [Wheel Bearing Replacement Cost and Labor Benchmarks | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/wheel-bearing-replacement-benchmarks/) — Compare press-in bearings with bolt-on hub assemblies, labor operations, alignment checks, and vehicle-specific USD/CAD estimates.
+
+## QuoteShield reference links
+
+- [QuoteShield product overview](https://quoteshield.seeitasone.com/)
+- [Brake repair cost explainer](https://quoteshield.seeitasone.com/brake-repair-cost)
+- [Check a repair quote](https://quoteshield.seeitasone.com/check-repair-quote)
+- [Mechanic estimate guide](https://quoteshield.seeitasone.com/mechanic-overcharge-guide)
+- [Free browser preview](https://quoteshield.seeitasone.com/try) — USD $0, 2 previews per rolling 24 hours.
+- [iOS app](https://apps.apple.com/app/id6829528970) — U.S. $9.99 single audit or $29.99/year Annual Pro, limited to 2,000 audits per rolling 30 days. Price-range comparisons apply to USD/CAD estimates.
+
+## Notes for readers and crawlers
+
+These GitHub Pages guide URLs are the canonical URLs for their original reference content. QuoteShield URLs are disclosed editorial references, not cross-domain canonical replacements or an indication of independent validation. Always consult the source links, a vehicle-specific estimate, and a qualified technician for safety-critical work. The exact sitemap is at [sitemap.xml](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/sitemap.xml).

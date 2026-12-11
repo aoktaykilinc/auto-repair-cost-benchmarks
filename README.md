@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Auto Repair Cost Benchmarks for the U.S. and Canada"
+description: "Open educational reference to reading itemized auto-repair estimates, labor overlap, parts, diagnostic fees, and safety recalls for USD and CAD."
+permalink: /
+---
+
 # Auto Repair Cost Benchmarks — USD and CAD
 
 An open reference for understanding itemized retail repair estimates for passenger cars and light trucks in the United States and Canada.
@@ -15,6 +22,9 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [Check engine diagnostic fees](check-engine-diagnostic-fees.md) | OBD-II code scans versus one-hour electrical/smoke diagnosis; documented diagnostic-fee credits. |
+| [AC compressor replacement benchmarks](ac-compressor-replacement-benchmarks.md) | Compressor, receiver/drier, expansion valve, refrigerant service and shared work. |
+| [Wheel bearing replacement benchmarks](wheel-bearing-replacement-benchmarks.md) | Press-in versus bolt-on hub labor, associated hardware and alignment verification. |
 | [Overlapping labor pairs — 12 examples](data/overlapping-labor-pairs.md) | Twelve shared-access scenarios with polite service-advisor questions and combined-hour guidance. |
 | [Common repair ranges — USD/CAD](data/common-repair-ranges-usd-cad.md) | Attributed USD parts/labor estimates, CAD interpretation, and a three-tool comparison. |
 | [Brake pad and rotor replacement benchmarks](brake-pad-rotor-benchmarks.md) | Attributed USD pad/rotor costs, separate USD/CAD illustrative labor calculations, and shared caliper-access checks. |

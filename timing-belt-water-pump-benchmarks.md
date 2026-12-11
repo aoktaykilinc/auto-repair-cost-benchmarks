@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Timing Belt and Water Pump Cost and Labor Benchmarks | USD/CAD"
+description: "Review timing-belt and water-pump shared teardown, tensioner kits, coolant, and combined-operation labor examples in USD and CAD."
+permalink: /timing-belt-water-pump-benchmarks/
+---
+
 # Timing Belt and Water Pump Replacement Benchmarks — USD and CAD
 
 **Last reviewed:** 2026-12-11  

@@ -1,0 +1,19 @@
+title: "Auto Repair Cost Benchmarks"
+description: "Open, evidence-conscious guidance for itemized auto repair estimates, labor overlap, and USD/CAD pricing context in the U.S. and Canada."
+url: "https://aoktaykilinc.github.io"
+baseurl: "/auto-repair-cost-benchmarks"
+lang: "en-US"
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default

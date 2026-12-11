@@ -1,3 +1,10 @@
+---
+layout: default
+title: "How to Verify U.S. and Canadian Vehicle Safety Recalls"
+description: "Steps for verifying open vehicle safety recalls using NHTSA, Transport Canada, and manufacturer VIN records before repair authorization."
+permalink: /nhtsa-recall-verification/
+---
+
 # Verify Safety Recalls Before Paying for a Repair
 
 **Scope:** U.S. NHTSA and Transport Canada safety-recall verification for passenger vehicles and light trucks.  
