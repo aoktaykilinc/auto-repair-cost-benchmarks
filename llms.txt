@@ -22,6 +22,8 @@ Maintainer: Founder of QuoteShield: Auto Repair AI (disclosed commercial relatio
 
 ## New 2026 reference tools and guides
 
+- [Live NHTSA pre-repair safety recall screener](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html) — Browser-only NHTSA year/make/model campaign lookup, related-system keyword screening, and official VIN verification links; U.S. data, not a VIN-specific open-recall finding.
+
 - [Repair authorization checklist](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/authorization-checklist.html) — Private copy/print checklist for written total caps, old-part requests, part grades, warranties and diagnostic credits.
 - [45-term repair estimate translator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-term-translator.html) — Searchable plain-English invoice terms with calm service-advisor questions and structured definitions.
 - [Advisor questions dataset (CC BY 4.0)](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/advisor-questions-2026.json) — Open JSON mapping nine repair topics and four clarification priorities to polite questions.
