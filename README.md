@@ -22,7 +22,7 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
-| [Repair estimate and labor-overlap calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) | Private-in-browser USD/CAD arithmetic, fee percentages and combined-labor questions. |
+| [Private service-advisor question builder](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html) | Choose estimate items and generate up to five polite questions locally, then copy or print without uploading the quote. |\n| [Repair estimate and labor-overlap calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) | Private-in-browser USD/CAD arithmetic, fee percentages and combined-labor questions. |
 | [Catalytic converter replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/catalytic-converter-replacement-benchmarks/) | Emissions-compliant converter choices, diagnosis and oxygen-sensor labor checks. |
 | [Transmission diagnosis, fluid service and rebuild guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/transmission-fluid-vs-rebuild-benchmarks/) | Separates fault isolation, fluid service, internal rebuild and remanufactured transmission. |
 | [Head gasket repair guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/head-gasket-repair-benchmarks/) | Cylinder-head teardown, machining, diagnosis and timing-component labor checks. |
