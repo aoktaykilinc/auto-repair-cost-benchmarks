@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Service Advisor Clarification Questions — 2026",
+  "published": "2026-12-11",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "QuoteShield: Auto Repair AI (founder-maintained benchmark reference)",
+  "source": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html",
+  "scope": {
+    "countries": [
+      "US",
+      "CA"
+    ],
+    "currencies": [
+      "USD",
+      "CAD"
+    ],
+    "note": "No vehicle-specific price, labor-time or repair necessity determination. USD and CAD are not converted."
+  },
+  "usage": "Choose one priority, then up to four applicable categories; ask the service advisor to confirm vehicle-specific details. Questions are discussion prompts, not findings.",
+  "categories": [
+    {
+      "id": "brakes",
+      "label": "Brake pads or rotors",
+      "question": "For the pads and rotors, is the quote for one wheel or the whole axle, and does it already use combined labor for shared caliper access?"
+    },
+    {
+      "id": "timing",
+      "label": "Timing belt or water pump",
+      "question": "If the belt and water pump are both included, is this pump driven by the timing belt, and what incremental labor is charged for the second operation?"
+    },
+    {
+      "id": "electrical",
+      "label": "Alternator, starter, or battery",
+      "question": "Which tests confirmed the charging, starting, or battery fault, and is any belt or access work already included in the replacement labor?"
+    },
+    {
+      "id": "diagnostic",
+      "label": "Check-engine diagnosis or testing",
+      "question": "What testing is included beyond reading the fault codes, and is any diagnostic charge credited if I approve the repair?"
+    },
+    {
+      "id": "suspension",
+      "label": "Struts, shocks, or wheel bearings",
+      "question": "Is this quote per side or per pair, and are alignment and separate access operations included or billed distinctly?"
+    },
+    {
+      "id": "transmission",
+      "label": "Transmission work",
+      "question": "Which findings support a fluid service, component repair, or rebuild, and what are the alternatives and warranty terms?"
+    },
+    {
+      "id": "parts",
+      "label": "Replacement parts",
+      "question": "Can you confirm the replacement part brand, part number, new/remanufactured condition, and the parts-and-labor warranty?"
+    },
+    {
+      "id": "fees",
+      "label": "Shop supplies or extra fees",
+      "question": "How are shop supplies and disposal charges calculated, and do the written estimate and shop policy include a minimum or cap?"
+    },
+    {
+      "id": "recall",
+      "label": "Possible U.S. safety recall",
+      "question": "Could this concern be related to a manufacturer safety recall, and may I verify the VIN and remedy coverage with an authorized dealer first?"
+    }
+  ],
+  "priorities": [
+    {
+      "id": "scope",
+      "label": "What work is necessary right now?",
+      "question": "Which items are necessary for safe operation now, and which could be scheduled later?"
+    },
+    {
+      "id": "labor",
+      "label": "How are related labor tasks billed?",
+      "question": "Can you show the vehicle-specific labor allowances and whether related tasks share access time?"
+    },
+    {
+      "id": "total",
+      "label": "What will I authorize and pay?",
+      "question": "Could you confirm the full amount including fees and taxes, and call me before any additional work?"
+    },
+    {
+      "id": "warranty",
+      "label": "What is included in the warranty?",
+      "question": "What parts-and-labor warranty applies, and what exclusions or authorization conditions should I know?"
+    }
+  ],
+  "closingQuestion": "May I have the itemized scope, approved total, and any changes in writing before work begins?",
+  "disclosure": "Maintained by the founder of QuoteShield; no manufacturer or government endorsement."
+}
