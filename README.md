@@ -22,7 +22,11 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
-| [Private service-advisor question builder](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html) | Choose estimate items and generate up to five polite questions locally, then copy or print without uploading the quote. |\n| [Repair estimate and labor-overlap calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) | Private-in-browser USD/CAD arithmetic, fee percentages and combined-labor questions. |
+| [Repair authorization checklist](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/authorization-checklist.html) | Private copy/print checklist for written total caps, old-part requests, part grades, warranties and diagnostic credits. |
+| [45-term repair estimate translator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-term-translator.html) | Searchable plain-English invoice terms with calm service-advisor questions and structured definitions. |
+| [Advisor questions dataset (CC BY 4.0)](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/advisor-questions-2026.json) | Open JSON mapping nine repair topics and four clarification priorities to polite questions. |
+| [Private service-advisor question builder](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html) | Choose estimate items and generate up to five polite questions locally, then copy or print without uploading the quote. |
+| [Repair estimate and labor-overlap calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) | Private-in-browser USD/CAD arithmetic, fee percentages and combined-labor questions. |
 | [Catalytic converter replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/catalytic-converter-replacement-benchmarks/) | Emissions-compliant converter choices, diagnosis and oxygen-sensor labor checks. |
 | [Transmission diagnosis, fluid service and rebuild guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/transmission-fluid-vs-rebuild-benchmarks/) | Separates fault isolation, fluid service, internal rebuild and remanufactured transmission. |
 | [Head gasket repair guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/head-gasket-repair-benchmarks/) | Cylinder-head teardown, machining, diagnosis and timing-component labor checks. |
