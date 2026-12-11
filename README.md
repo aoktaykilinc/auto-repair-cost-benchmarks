@@ -17,6 +17,8 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 | --- | --- |
 | [Overlapping labor pairs — 12 examples](data/overlapping-labor-pairs.md) | Twelve shared-access scenarios with polite service-advisor questions and combined-hour guidance. |
 | [Common repair ranges — USD/CAD](data/common-repair-ranges-usd-cad.md) | Attributed USD parts/labor estimates, CAD interpretation, and a three-tool comparison. |
+| [Brake pad and rotor replacement benchmarks](brake-pad-rotor-benchmarks.md) | Attributed USD pad/rotor costs, separate USD/CAD illustrative labor calculations, and shared caliper-access checks. |
+| [Timing belt and water pump benchmarks](timing-belt-water-pump-benchmarks.md) | Timing-drive shared-teardown questions, belt/tensioner/pump kit contents, coolant items, and USD/CAD interpretation. |
 | [Alternator replacement benchmarks](alternator-replacement-benchmarks.md) | Preliminary 1.0–2.5-hour labor screening, remanufactured versus new parts, battery/belt checks, and USD/CAD estimate questions. |
 | [Overlapping labor pairs](overlapping-labor-pairs.md) | Ten repair combinations, their access relationships, illustrative labor calculations, and questions about combined operations. |
 | [Estimate line-item glossary](estimate-line-item-glossary.md) | Shop supplies, disposal, diagnosis, teardown, parts classifications, and refundable core charges, with USD/CAD context. |
