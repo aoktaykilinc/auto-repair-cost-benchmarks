@@ -1,0 +1,106 @@
+---
+layout: default
+title: "Repair Estimate & Labor Overlap Calculator | USD/CAD"
+description: "Free, private-in-browser arithmetic for parts, labor, shop supplies, labor overlap questions, and repair estimates in USD or CAD."
+permalink: /calculator.html
+---
+<style>
+.qsc{max-width:900px;margin:1.5rem auto;font:inherit;color:inherit}.qsc *, .qsc *:before{box-sizing:border-box}.qsc .panel{border:1px solid #cbd5e1;border-radius:14px;padding:1.2rem;margin:1rem 0}.qsc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}.qsc label{display:block;font-weight:650;margin-bottom:.3rem}.qsc input,.qsc select{width:100%;padding:.75rem;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit;font:inherit}.qsc .metric{font-size:1.4rem;font-weight:700}.qsc .muted{color:#475569}.qsc .cta{display:inline-block;padding:.8rem 1rem;margin:.3rem .5rem .3rem 0;border-radius:8px;background:#1e40af;color:white;text-decoration:none}.qsc .cta.secondary{background:#334155}.qsc output{display:block}.qsc .small{font-size:.92rem}.qsc :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media(prefers-color-scheme:dark){.qsc .muted{color:#cbd5e1}.qsc .panel{border-color:#64748b}}
+</style>
+<section class="qsc" aria-label="Repair estimate calculator">
+<h1>Repair estimate & shared-labor calculator</h1>
+<p>Enter the amounts from an itemized quote. This free calculator performs arithmetic <strong>in your browser</strong>; it does not transmit or upload these amounts. It does not determine whether a charge is fair, whether a repair is required, or whether labor has been duplicated.</p>
+<div class="panel fields">
+<div><label for="repair">Repair category</label><select id="repair"><option value="front-brakes">Front Brakes</option><option value="rear-brakes">Rear Brakes</option><option value="alternator">Alternator</option><option value="timing-belt-water-pump">Timing Belt + Water Pump</option><option value="check-engine">Check-Engine Diagnostic</option><option value="ac-compressor">A/C Compressor</option><option value="wheel-bearing">Wheel Bearing</option><option value="catalytic-converter">Catalytic Converter</option><option value="struts-shocks">Struts/Shocks</option><option value="starter">Starter Motor</option></select></div>
+<div><label for="currency">Estimate currency</label><select id="currency"><option value="USD">USD</option><option value="CAD">CAD</option></select></div>
+<div><label for="parts">Parts amount</label><input id="parts" type="number" min="0" max="1000000" step="0.01" value="0" inputmode="decimal"></div>
+<div><label for="labor">Labor amount</label><input id="labor" type="number" min="0" max="1000000" step="0.01" value="0" inputmode="decimal"></div>
+<div><label for="fees">Shop supplies / fees</label><input id="fees" type="number" min="0" max="1000000" step="0.01" value="0" inputmode="decimal"></div>
+<div><label for="operation">Additional related operation (optional)</label><select id="operation"><option value="">None / not specified</option><option value="related">A related repair is separately billed</option><option value="separate">Only an independent operation is billed</option></select></div>
+</div>
+<div class="panel" aria-live="polite" aria-atomic="true">
+<h2>Screening summary</h2><p class="metric" id="total"></p>
+<div class="fields"><p><strong>Parts / labor share</strong><output id="split"></output></p><p><strong>Fees as % of labor</strong><output id="feeLabor"></output></p><p><strong>Fees as % of parts + labor</strong><output id="feeSubtotal"></output></p></div>
+<p id="flag"></p><p class="small muted" id="hours"></p><p class="small muted">Totals exclude tax, discounts, credits and deposits unless entered above. A zero denominator is shown as N/A. Fee percentage is descriptive, not a legal cap. A related repair does not prove duplicate labor.</p>
+</div>
+<p><a class="cta" href="https://quoteshield.seeitasone.com/try">Scan an estimate — free $0 browser preview</a><a class="cta secondary" href="https://apps.apple.com/app/id6829528970">Get QuoteShield for iOS</a></p>
+<p class="small">QuoteShield offers a USD $9.99 single audit or USD $29.99/year Annual Pro (up to 2,000 audits per rolling 30 days). Paid fair-price context applies to USD/CAD repair estimates. The browser preview is free ($0); review current terms before purchasing.</p>
+<p class="small">Preliminary open reference: <a href="{{ '/data/benchmarks-2026.json' | relative_url }}">2026 dataset (JSON, CC BY 4.0)</a>. Confirm the exact model, engine, operation, region, warranty, and shop labor allowance. A stand-alone operation may already include reduced combined-time labor.</p>
+</section>
+<script>
+(function(){
+"use strict";
+const repairs=[{"id":"front-brakes","name":"Front Brakes","hours":[0.8,2.5],"pair":"pads + rotors","note":"Caliper/wheel access may be shared between pads and rotors; verify same axle and any reduced add-on."},{"id":"rear-brakes","name":"Rear Brakes","hours":[0.8,3],"pair":"pads + rotors","note":"Parking brake service or electronic service mode can add steps; ask for combined-axle scope."},{"id":"alternator","name":"Alternator","hours":[1,2.5],"pair":"alternator + belt","note":"Accessory belt release may already be included in alternator access; verify incremental belt work."},{"id":"timing-belt-water-pump","name":"Timing Belt + Water Pump","hours":[3,8],"pair":"timing belt + belt-driven pump","note":"Shared timing-cover access only if this engine's pump is driven by the timing belt."},{"id":"check-engine","name":"Check-Engine Diagnostic","hours":[0.5,2],"pair":"code scan + diagnosis","note":"Code retrieval and fault isolation are different tasks; ask which tests and credits are included."},{"id":"ac-compressor","name":"A/C Compressor","hours":[1.5,5],"pair":"compressor + refrigerant service","note":"Check recovery, evacuation and recharge scope before treating separated charges as overlap."},{"id":"wheel-bearing","name":"Wheel Bearing","hours":[1,4],"pair":"hub/bearing + brake access","note":"Hub operations can share caliper/rotor removal, but press-in and bolt-on assemblies differ."},{"id":"catalytic-converter","name":"Catalytic Converter","hours":[1,5],"pair":"converter + oxygen sensor","note":"Exhaust and sensor access may overlap, but sensor testing/replacement is independently justified."},{"id":"struts-shocks","name":"Struts/Shocks","hours":[1.5,5],"pair":"strut + alignment","note":"Strut access can be shared per side; alignment is a distinct measurement/adjustment operation."},{"id":"starter","name":"Starter Motor","hours":[1,4],"pair":"starter + intake access","note":"Starter removal can share intake/undertray access; test battery, cables and control circuit first."}];
+const $=id=>document.getElementById(id);
+const money=(n,c)=>new Intl.NumberFormat("en-US",{style:"currency",currency:c}).format(n);
+const pct=(n,d)=>d>0?(100*n/d).toFixed(1)+"%":"N/A";
+function recalc(){
+const c=$("currency").value;
+const amount=id=>{const x=Number($(id).value);return Number.isFinite(x)&&x>=0&&x<=1000000?x:0;};
+const p=amount("parts"),l=amount("labor"),f=amount("fees");
+const r=repairs.find(x=>x.id===$("repair").value)||repairs[0];
+$("total").textContent="Entered subtotal: "+money(p+l+f,c);
+$("split").textContent=(p+l>0?pct(p,p+l)+" parts / "+pct(l,p+l)+" labor":"N/A (enter parts or labor)");
+$("feeLabor").textContent=pct(f,l);
+$("feeSubtotal").textContent=pct(f,p+l);
+$("hours").textContent="Preliminary discussion range: "+r.hours[0]+"–"+r.hours[1]+" hours (editorial heuristic only; not vehicle-specific book time). "+r.note;
+$("flag").textContent=$("operation").value==="related"?"Shared-access question ("+r.pair+"): ask whether the stated labor already uses a combined-operation allowance. This is a question, not a duplicate-charge finding.":$("operation").value==="separate"?"No shared labor is established by the entered information. Check the distinct work scope.":"No overlapping-labor conclusion can be drawn without another operation and the shop's task breakdown.";
+}
+["repair","currency","parts","labor","fees","operation"].forEach(id=>$(id).addEventListener("input",recalc));
+recalc();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Repair Estimate & Shared Labor Screening Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any modern browser",
+  "url": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free no-upload USD/CAD repair estimate arithmetic and labor-overlap discussion prompts. Not a repair diagnosis or certified price valuation.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "QuoteShield",
+    "url": "https://quoteshield.seeitasone.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this calculator tell me whether a mechanic overcharged me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It performs arithmetic and offers neutral shared-labor questions, not a price verdict or diagnosis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare USD and CAD estimates directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Enter the currency printed on the quote. The calculator does not convert currencies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a separate shop-supplies charge automatically excessive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Verify the fee basis, minimum, cap, and local rules; no universal fee cap is asserted."
+      }
+    }
+  ]
+}
+</script>
