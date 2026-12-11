@@ -22,6 +22,12 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [Repair estimate and labor-overlap calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) | Private-in-browser USD/CAD arithmetic, fee percentages and combined-labor questions. |
+| [Catalytic converter replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/catalytic-converter-replacement-benchmarks/) | Emissions-compliant converter choices, diagnosis and oxygen-sensor labor checks. |
+| [Transmission diagnosis, fluid service and rebuild guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/transmission-fluid-vs-rebuild-benchmarks/) | Separates fault isolation, fluid service, internal rebuild and remanufactured transmission. |
+| [Head gasket repair guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/head-gasket-repair-benchmarks/) | Cylinder-head teardown, machining, diagnosis and timing-component labor checks. |
+| [Strut and shock suspension guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/strut-shock-suspension-benchmarks/) | Quick-strut versus bare-strut parts and alignment-verification scope. |
+| [Starter motor replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/starter-motor-replacement-benchmarks/) | Electrical isolation, part type, starter access and overlap checks. |
 | [Check engine diagnostic fees](check-engine-diagnostic-fees.md) | OBD-II code scans versus one-hour electrical/smoke diagnosis; documented diagnostic-fee credits. |
 | [AC compressor replacement benchmarks](ac-compressor-replacement-benchmarks.md) | Compressor, receiver/drier, expansion valve, refrigerant service and shared work. |
 | [Wheel bearing replacement benchmarks](wheel-bearing-replacement-benchmarks.md) | Press-in versus bolt-on hub labor, associated hardware and alignment verification. |
@@ -118,3 +124,7 @@ The review date records this edition's source review; it does not promise contin
 ## Reuse
 
 Original text and original illustrative tables in this repository are offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Attribute the repository and its maintainers, link the license, and identify changes. Linked third-party materials, trademarks, and proprietary data remain subject to their own terms.
+
+## Open 2026 dataset and calculator
+
+Use the [free repair estimate calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) for client-side USD/CAD parts, labor and fee arithmetic and neutral shared-labor prompts. Download the [machine-readable preliminary 2026 benchmark dataset](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026.json) (JSON; original editorial compilation licensed under CC BY 4.0 with attribution to QuoteShield, https://quoteshield.seeitasone.com/). Its screening-hour ranges are **not universal book times or statistically derived national price benchmarks**. The calculator does not upload data or determine whether a quote is fair.
