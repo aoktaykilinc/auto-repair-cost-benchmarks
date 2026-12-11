@@ -1,0 +1,96 @@
+---
+layout: default
+title: "Free NHTSA Vehicle Safety Recall Screener Before Repair | QuoteShield"
+description: "Check NHTSA safety recall campaigns by year, make, model and repair system. Free browser lookup; verify open recall status by VIN with NHTSA."
+permalink: /recall-checker.html
+---
+<style>
+.rc{max-width:900px;margin:0 auto}.rc *{box-sizing:border-box}.rc .panel{border:1px solid #b7c8d8;border-radius:12px;padding:1.1rem;margin:1.1rem 0}.rc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}.rc label{font-weight:650;display:block;margin-bottom:.3rem}.rc input,.rc select{width:100%;padding:.75rem;border-radius:8px;border:1px solid #64748b;font:inherit;background:#fff;color:#233142}.rc button,.rc .cta{display:inline-block;background:#164a82;color:#fff;border:0;border-radius:8px;padding:.75rem 1rem;margin:.35rem .5rem .35rem 0;font:inherit;text-decoration:none;cursor:pointer}.rc button:disabled{opacity:.55;cursor:wait}.rc .secondary{background:#334155}.rc .muted{color:#475569}.rc .small{font-size:.92rem}.rc .notice{border-left:4px solid #b45309;padding:.6rem 1rem;background:#fffaf0}.rc .result{border:1px solid #cbd5e1;border-radius:10px;padding:1rem;margin:1rem 0}.rc .match{border-left:5px solid #2563eb}.rc :focus-visible{outline:3px solid #d97706;outline-offset:3px}.rc h3{margin-bottom:.4rem}.rc p{overflow-wrap:anywhere}@media(prefers-color-scheme:dark){.rc .notice{color:#233142}.rc input,.rc select{color:#233142}}
+</style>
+<section class="rc" aria-label="NHTSA vehicle safety recall screening">
+<h1>Check safety recalls before approving an auto repair</h1>
+<p>Enter the vehicle's model year, make and model, then choose the system named on your repair estimate. This free screener requests <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">live U.S. NHTSA recall campaign data</a>. It highlights potentially related campaign descriptions but cannot establish whether your particular vehicle has an <em>open</em> recall.</p>
+<div class="panel">
+<form id="recall-form">
+<div class="fields">
+<div><label for="rc-year">Model year</label><input id="rc-year" name="modelYear" type="number" inputmode="numeric" min="1950" max="2028" step="1" placeholder="e.g. 2018" required></div>
+<div><label for="rc-make">Make</label><input id="rc-make" name="make" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Honda" required></div>
+<div><label for="rc-model">Model</label><input id="rc-model" name="model" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Civic" required></div>
+<div><label for="rc-system">Quoted repair system</label><select id="rc-system" name="system">
+<option value="electrical">Electrical / Alternator</option><option value="brakes">Brakes</option><option value="cooling">Engine / Cooling</option><option value="fuel">Fuel System</option><option value="steering">Steering / Suspension</option><option value="airbags">Airbags / Safety</option><option value="other">Other / All systems</option>
+</select></div>
+</div>
+<button id="rc-search" type="submit">Search NHTSA recalls</button>
+<p class="small muted">No account, VIN entry, analytics, local storage or QuoteShield server required. Year, make and model are sent directly from your browser to the U.S. NHTSA API for this lookup. NHTSA may process request metadata under its own policies. Results are not saved here.</p>
+</form>
+</div>
+<div class="notice" role="note"><strong>Before authorizing work:</strong> Year/make/model results include campaigns that may not affect your exact vehicle, may already be remedied, or may not relate to your quoted work. Confirm the vehicle's 17-character VIN using the <a href="https://www.nhtsa.gov/recalls">official NHTSA recall lookup</a>. For Canadian vehicles, check <a href="https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/vehicle-recalls">Transport Canada</a> and the manufacturer. A technical service bulletin (TSB) is not the same as a safety recall; a recall remedy is generally provided at no charge by an authorized dealer, subject to applicable rules and eligibility. Urgent safety instructions take priority over estimate comparison.</div>
+<div class="panel" id="rc-results" aria-live="polite" aria-busy="false"><h2>Live screening results</h2><p id="rc-status">Enter vehicle details to begin. No lookup has been made.</p><div id="rc-list"></div></div>
+<h2>Review the written repair estimate</h2>
+<p>If a campaign appears related, ask the dealer or manufacturer whether the precise VIN and quoted operation qualify for recall coverage. A campaign match does not establish that a shop's proposed charge is incorrect.</p>
+<p><a class="cta" href="https://quoteshield.seeitasone.com/try">Scan the itemized quote — free browser preview</a><a class="cta secondary" href="https://apps.apple.com/app/id6829528970">Get QuoteShield on iOS</a></p>
+<p class="small">The free browser preview permits 2 previews per rolling 24 hours. QuoteShield's paid audit adds USD/CAD fair-price context: USD $9.99 single audit, or USD $29.99/year Annual Pro (up to 2,000 audits per rolling 30 days). QuoteShield is independent of NHTSA and Transport Canada; neither agency endorses this tool.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does this show whether my VIN has an open recall?</h3><p>No. It screens campaigns by model year, make and model, not VIN. Use the official VIN lookup to confirm applicability and completion status.</p>
+<h3>Are technical service bulletins free safety recalls?</h3><p>No. TSBs provide service information and do not by themselves establish a free safety recall remedy.</p>
+<h3>Can I use this with a Canadian repair estimate?</h3><p>The API covers U.S. NHTSA campaigns. Canadian vehicles should be checked with Transport Canada and the vehicle manufacturer. QuoteShield's paid repair estimate benchmarks cover USD and CAD.</p>
+</section>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const tokens={
+electrical:["electrical","alternator","generator","battery","starter","charging","wiring","power","fuse","ignition switch"],
+brakes:["brake","abs","antilock","anti-lock","hydraulic","master cylinder","caliper","parking brake"],
+cooling:["engine","cooling","radiator","coolant","water pump","thermostat","temperature","overheat","timing"],
+fuel:["fuel","injector","gasoline","diesel","tank","pump","fire","leak","evaporat"],
+steering:["steering","suspension","tie rod","ball joint","control arm","strut","shock","power steering","wheel"],
+airbags:["airbag","air bag","seat belt","seatbelt","restraint","occupant","crash","safety"]
+};
+const safe=(value,limit=2400)=>String(value??"").slice(0,limit);
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function matches(c,system){if(system==="other")return true;const corpus=[c.Component,c.Summary,c.Consequence,c.Remedy].map(x=>safe(x,3000).toLowerCase()).join(" ");return (tokens[system]||[]).some(t=>corpus.includes(t));}
+function card(c,related){
+ const box=el("article","result"+(related?" match":""));
+ box.append(el("h3","",safe(c.Component||"Safety campaign",220)));
+ box.append(el("p","",related?"Potential system-related match (keyword screen; not VIN confirmation).":"Other campaign reported for this vehicle description."));
+ const campaign=safe(c.NHTSACampaignNumber||"Not supplied",80);
+ box.append(el("p","", "NHTSA campaign: "+campaign));
+ for(const [label,key] of [["Summary","Summary"],["Safety consequence","Consequence"],["Manufacturer remedy","Remedy"]]){
+  if(c[key]){const p=el("p");const strong=el("strong","",label+": ");p.append(strong,document.createTextNode(safe(c[key],1800)));box.append(p);}
+ }
+ return box;
+}
+const form=$("recall-form"),button=$("rc-search"),status=$("rc-status"),list=$("rc-list"),area=$("rc-results");
+let controller=null;
+form.addEventListener("submit",async function(e){
+ e.preventDefault();
+ const year=Number($("rc-year").value),make=$("rc-make").value.trim(),model=$("rc-model").value.trim(),system=$("rc-system").value;
+ if(!Number.isInteger(year)||year<1950||year>2028||!make||!model){status.textContent="Enter a valid model year, make and model.";return;}
+ if(controller)controller.abort();controller=new AbortController();const current=controller;const timer=setTimeout(()=>current.abort(),12000);
+ button.disabled=true;list.replaceChildren();area.setAttribute("aria-busy","true");status.textContent="Checking live NHTSA campaign data…";
+ const url="https://api.nhtsa.gov/recalls/recallsByVehicle?"+new URLSearchParams({make,model,modelYear:String(year)});
+ try{
+  const response=await fetch(url,{signal:current.signal,headers:{Accept:"application/json"},cache:"no-store"});
+  if(!response.ok)throw Error("HTTP "+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.results))throw Error("Unexpected API response");
+  const results=data.results.slice(0,300),related=results.filter(c=>matches(c,system)),others=results.filter(c=>!matches(c,system));
+  status.textContent=results.length===0?"NHTSA returned no campaigns for this year/make/model combination. This does not confirm that the VIN has no open recall.":results.length+" campaign(s) returned; "+related.length+" keyword-related to the selected repair system. Matching is approximate and does not determine coverage, fault or repair necessity.";
+  for(const c of related)list.append(card(c,true));
+  if(others.length){const d=el("details");const s=el("summary","",others.length+" other campaign(s) — review all systems");d.append(s);others.forEach(c=>d.append(card(c,false)));list.append(d);}
+  if(data.results.length>300)list.append(el("p","", "Additional campaigns omitted from this display. Confirm using official NHTSA records."));
+ }catch(err){
+  if(current!==controller)return;
+  status.textContent="The NHTSA API lookup could not be completed from this browser (network, browser cross-origin restrictions or service availability). No result or safety clearance can be inferred. Use the official NHTSA VIN lookup instead.";
+  const p=el("p");const a=el("a","", "Open official NHTSA recall search");a.href="https://www.nhtsa.gov/recalls";p.append(a);list.append(p);
+ }finally{clearTimeout(timer);if(current===controller){button.disabled=false;area.setAttribute("aria-busy","false");}}
+});
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","@id":"https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html#app","name":"NHTSA Pre-Repair Safety Recall Screener","url":"https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html","description":"Free browser tool screening U.S. NHTSA year/make/model safety campaigns against a quoted repair system. VIN confirmation required.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://quoteshield.seeitasone.com/#organization"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this show whether my VIN has an open recall?","acceptedAnswer":{"@type":"Answer","text":"No. This screens campaigns by model year, make and model. Confirm applicability and completion status using the official NHTSA VIN recall lookup."}},{"@type":"Question","name":"Are technical service bulletins free safety recalls?","acceptedAnswer":{"@type":"Answer","text":"No. Technical service bulletins provide service guidance and do not by themselves establish a free safety recall remedy."}},{"@type":"Question","name":"Can I use this with a Canadian repair estimate?","acceptedAnswer":{"@type":"Answer","text":"This tool uses U.S. NHTSA data. Check Canadian vehicles with Transport Canada and the manufacturer. QuoteShield's paid estimate benchmarks cover USD and CAD."}}]}
+</script>
