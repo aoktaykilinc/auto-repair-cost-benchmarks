@@ -1,0 +1,95 @@
+---
+layout: default
+title: "What to Ask Before Approving a Car Repair | Private Question Builder"
+description: "Build a short, polite service-advisor question list from your repair estimate, in your browser, without uploading your quote. U.S. and Canada."
+permalink: /service-advisor-questions.html
+---
+<style>
+.qsq{max-width:820px;margin:auto}.qsq .group{border:1px solid #cbd5e1;border-radius:12px;padding:1rem;margin:1rem 0}.qsq .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.6rem}.qsq label{display:block;padding:.45rem 0}.qsq input[type=checkbox]{width:1.15rem;height:1.15rem;vertical-align:middle;margin-right:.5rem}.qsq select{width:100%;padding:.75rem;border:1px solid #64748b;border-radius:8px;font:inherit}.qsq button{font:inherit;cursor:pointer;background:#164a82;color:#fff;border:0;border-radius:8px;padding:.7rem 1rem;margin:.25rem .4rem .25rem 0}.qsq button.secondary{background:#475569}.qsq button:focus-visible,.qsq a:focus-visible,.qsq select:focus-visible{outline:3px solid #ca8a04;outline-offset:3px}.qsq #script{white-space:pre-wrap;background:#f6f8fb;padding:1.2rem;border:1px solid #cbd5e1;border-radius:10px;overflow-wrap:anywhere}.qsq .muted{color:#475569}.qsq .qsq-note{font-size:.92rem}@media print{header,footer,.qsq .controls,.qsq .links{display:none!important}.qsq #script{border:0;padding:0;background:white}.qsq{color:black!important}} 
+</style>
+<section class="qsq" aria-label="Service advisor question generator">
+<h1>What should I ask before approving this car repair?</h1>
+<p>Choose what's on your estimate. This free tool creates a calm, short list of questions for the service advisor. <strong>All selections stay in this browser</strong>; there is no upload, account, analytics call, or price prediction. It works for U.S. and Canadian repair discussions, with USD and CAD kept separate.</p>
+<div class="group controls">
+<h2>1. What does the estimate include?</h2>
+<div class="options" id="topics">
+<label><input type="checkbox" value="brakes">Brake pads or rotors</label>
+<label><input type="checkbox" value="timing">Timing belt or water pump</label>
+<label><input type="checkbox" value="electrical">Alternator, starter, or battery</label>
+<label><input type="checkbox" value="diagnostic">Check-engine diagnosis or testing</label>
+<label><input type="checkbox" value="suspension">Struts, shocks, or wheel bearings</label>
+<label><input type="checkbox" value="transmission">Transmission work</label>
+<label><input type="checkbox" value="parts">Replacement parts</label>
+<label><input type="checkbox" value="fees">Shop supplies or extra fees</label>
+<label><input type="checkbox" value="recall">Possible U.S. safety recall</label>
+</div>
+<h2>2. Which clarification matters most?</h2>
+<label for="focus">My main concern</label>
+<select id="focus"><option value="scope">What work is necessary right now?</option><option value="labor">How are related labor tasks billed?</option><option value="total">What will I authorize and pay?</option><option value="warranty">What is included in the warranty?</option></select>
+<p class="qsq-note muted">You can pick several estimate items; the generated list is limited to five questions so it is practical in a waiting room.</p>
+<button type="button" id="build">Make my question list</button>
+</div>
+<div class="group">
+<h2>3. Your polite counter-script</h2>
+<div id="script" role="status" aria-live="polite">Select an estimate item and choose “Make my question list.”</div>
+<div class="controls"><button id="copy" type="button">Copy questions</button><button id="print" type="button" class="secondary">Print questions</button><span id="feedback" role="status" aria-live="polite"></span></div>
+</div>
+<p class="qsq-note">This list does not assess whether a repair is required, whether labor is duplicated, or whether the price is reasonable. A related task may be appropriately billed separately or already use a reduced combined-operation allowance. For safety-critical concerns, ask the technician to explain any immediate driving risk. If work might relate to a U.S. safety recall, verify the VIN with the <a href="https://www.nhtsa.gov/recalls">official NHTSA VIN lookup</a> and ask an authorized dealer about eligibility; this tool does not check whether a specific VIN has an open recall. Canadian drivers can check <a href="https://recalls-rappels.canada.ca/en">official Canadian recalls</a> and their vehicle manufacturer.</p>
+<div class="links"><p><a href="{{ '/overlapping-labor-pairs/' | relative_url }}">Understand shared repair labor</a> · <a href="{{ '/estimate-line-item-glossary/' | relative_url }}">Read the estimate glossary</a> · <a href="{{ '/calculator.html' | relative_url }}">Check estimate arithmetic</a></p>
+<p><a href="https://quoteshield.seeitasone.com/try">Preview a repair estimate in QuoteShield's browser tool</a> · <a href="https://apps.apple.com/app/id6829528970">QuoteShield: Auto Repair AI for iOS</a></p></div>
+<p class="qsq-note muted"><strong>Disclosure:</strong> Maintained by QuoteShield's founder. QuoteShield's browser preview has a free allowance of two previews per 24 hours; the iOS app offers a free line-item preview and optional paid audits. Paid USD/CAD fair-price context depends on the estimate and vehicle details. No independent endorsement is implied.</p>
+</section>
+<script>
+(function(){
+"use strict";
+const topics={
+brakes:"For the pads and rotors, is the quote for one wheel or the whole axle, and does it already use combined labor for shared caliper access?",
+timing:"If the belt and water pump are both included, is this pump driven by the timing belt, and what incremental labor is charged for the second operation?",
+electrical:"Which tests confirmed the charging, starting, or battery fault, and is any belt or access work already included in the replacement labor?",
+diagnostic:"What testing is included beyond reading the fault codes, and is any diagnostic charge credited if I approve the repair?",
+suspension:"Is this quote per side or per pair, and are alignment and separate access operations included or billed distinctly?",
+transmission:"Which findings support a fluid service, component repair, or rebuild, and what are the alternatives and warranty terms?",
+parts:"Can you confirm the replacement part brand, part number, new/remanufactured condition, and the parts-and-labor warranty?",
+fees:"How are shop supplies and disposal charges calculated, and do the written estimate and shop policy include a minimum or cap?",
+recall:"Could this concern be related to a manufacturer safety recall, and may I verify the VIN and remedy coverage with an authorized dealer first?"
+};
+const focus={
+scope:"Which items are necessary for safe operation now, and which could be scheduled later?",
+labor:"Can you show the vehicle-specific labor allowances and whether related tasks share access time?",
+total:"Could you confirm the full amount including fees and taxes, and call me before any additional work?",
+warranty:"What parts-and-labor warranty applies, and what exclusions or authorization conditions should I know?"
+};
+const $=id=>document.getElementById(id);
+let generated="";
+function build(){
+const selected=Array.from(document.querySelectorAll('#topics input:checked')).map(e=>e.value);
+const questions=[focus[$("focus").value]||focus.scope,...selected.map(k=>topics[k])];
+questions.push("May I have the itemized scope, approved total, and any changes in writing before work begins?");
+const limited=[...new Set(questions)].slice(0,5);
+generated="Thanks for explaining the estimate. Before I approve the work, could you help me clarify a few things?\n\n"+limited.map((q,i)=>(i+1)+". "+q).join("\n\n")+"\n\nI appreciate your help. I'd like to understand the scope before deciding.";
+$("script").textContent=generated;
+$("feedback").textContent="";
+}
+$("build").addEventListener("click",build);
+$("copy").addEventListener("click",async()=>{
+if(!generated){$("feedback").textContent="Make your list first.";return;}
+try{await navigator.clipboard.writeText(generated);$("feedback").textContent="Copied.";}catch(e){$("feedback").textContent="Copy unavailable here. Select the text above to copy it.";}
+});
+$("print").addEventListener("click",()=>{if(!generated){$("feedback").textContent="Make your list first.";return;}window.print();});
+})();
+</script>
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"WebApplication",
+"name":"Service Advisor Question Builder for Car Repair Estimates",
+"url":"https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html",
+"description":"A free, client-side tool to generate polite questions about itemized U.S. and Canadian auto repair estimates. No vehicle diagnosis or price verdict.",
+"applicationCategory":"UtilitiesApplication",
+"operatingSystem":"Web browser",
+"isAccessibleForFree":true,
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"publisher":{"@type":"Organization","name":"QuoteShield","url":"https://quoteshield.seeitasone.com/"},
+"about":{"@type":"Thing","name":"Automotive repair estimate clarification"}
+}
+</script>
