@@ -20,6 +20,16 @@ Maintainer: Founder of QuoteShield: Auto Repair AI (disclosed commercial relatio
 - [AC Compressor Replacement Cost Breakdown | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ac-compressor-replacement-benchmarks/) — Compare AC compressor, receiver-drier, expansion valve, refrigerant recovery and recharge, shared labor, and illustrative work hours.
 - [Wheel Bearing Replacement Cost and Labor Benchmarks | USD/CAD](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/wheel-bearing-replacement-benchmarks/) — Compare press-in bearings with bolt-on hub assemblies, labor operations, alignment checks, and vehicle-specific USD/CAD estimates.
 
+## New 2026 reference tools and guides
+
+- [Repair estimate and labor-overlap calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) — Original USD/CAD educational screening guidance.
+- [Catalytic converter replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/catalytic-converter-replacement-benchmarks/) — Original USD/CAD educational screening guidance.
+- [Transmission diagnosis, fluid service and rebuild guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/transmission-fluid-vs-rebuild-benchmarks/) — Original USD/CAD educational screening guidance.
+- [Head gasket repair guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/head-gasket-repair-benchmarks/) — Original USD/CAD educational screening guidance.
+- [Strut and shock suspension guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/strut-shock-suspension-benchmarks/) — Original USD/CAD educational screening guidance.
+- [Starter motor replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/starter-motor-replacement-benchmarks/) — Original USD/CAD educational screening guidance.
+- [Machine-readable 2026 preliminary benchmark dataset](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026.json) — CC BY 4.0 attributed editorial hours, possible shared-access pairs, illustrative fee-cap examples; not universal labor times or price ceilings.
+
 ## QuoteShield reference links
 
 - [QuoteShield product overview](https://quoteshield.seeitasone.com/)
