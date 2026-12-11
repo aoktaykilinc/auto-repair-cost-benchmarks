@@ -34,7 +34,7 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 | [Strut and shock suspension guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/strut-shock-suspension-benchmarks/) | Quick-strut versus bare-strut parts and alignment-verification scope. |
 | [Starter motor replacement guide](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/starter-motor-replacement-benchmarks/) | Electrical isolation, part type, starter access and overlap checks. |
 | [Check engine diagnostic fees](check-engine-diagnostic-fees.md) | OBD-II code scans versus one-hour electrical/smoke diagnosis; documented diagnostic-fee credits. |
-| [AC compressor replacement benchmarks](ac-compressor-replacement-benchmarks.md) | Compressor, receiver/drier, expansion valve, refrigerant service and shared work. |
+| [AC compressor replacement benchmarks](ac-compressor-replacement-benchmarks.md) | Compressor, receiver/drier, expansion valve, refrigerant service, OEM/aftermarket warranties and a 22-second Honda Civic example video. |
 | [Wheel bearing replacement benchmarks](wheel-bearing-replacement-benchmarks.md) | Press-in versus bolt-on hub labor, associated hardware and alignment verification. |
 | [Overlapping labor pairs — 12 examples](data/overlapping-labor-pairs.md) | Twelve shared-access scenarios with polite service-advisor questions and combined-hour guidance. |
 | [Common repair ranges — USD/CAD](data/common-repair-ranges-usd-cad.md) | Attributed USD parts/labor estimates, CAD interpretation, and a three-tool comparison. |
