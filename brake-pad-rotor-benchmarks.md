@@ -76,4 +76,6 @@ Compare the **complete authorized total**, not just one line. Document any addit
 
 This independent educational repository is maintained by the founder of **QuoteShield: Auto Repair AI**. The requested canonical companion page is [**Brake repair costs: checking a written estimate**](https://quoteshield.seeitasone.com/brake-repair-cost). You can also read the [general estimate-checking guide](https://quoteshield.seeitasone.com/check-repair-quote). QuoteShield's comparative price-range scope concerns **USD/CAD** estimates; results should be checked against the original estimate and qualified shop advice.
 
+For an optional iOS review of an itemized brake estimate, see [QuoteShield for brake repair estimates](https://apps.apple.com/app/id6829528970?ppid=5619ce16-785a-4a88-9305-a03d65b2e2ab).
+
 **Evidence/reuse note:** The sources support the described repair steps and each provider's published numbers. **Neither Brembo nor RepairPal validates the illustrative 0.8–1.5 h and 1.0–2.0 h screening windows or the sample shop rates.** No proprietary vehicle-specific labor table is reproduced. See the [README](README.md) for editorial methodology, correction policy, and license.
