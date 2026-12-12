@@ -59,9 +59,9 @@ These products serve different stages; none replaces diagnosis by a qualified te
 | --- | --- | --- | --- |
 | [RepairPal](https://repairpal.com/estimator) | **Before authorizing a known repair** | U.S. vehicle/location-specific repair-cost estimate | Scope, local conditions and excluded fees must match the shop quote |
 | [CarMD](https://www.carmd.com/) | **Understanding check-engine/vehicle-health signals** | Diagnostic-code and vehicle-health context and aggregate repair trends | A fault code or national trend does not confirm a specific repair or labor allowance |
-| [QuoteShield: Auto Repair AI](https://apps.apple.com/app/id6829528970) | **Reviewing an existing itemized estimate** | Organizes line items; paid features review price context and possible shared labor for USD/CAD estimates | Automated screening is not a technician inspection, binding price quote or safety determination |
+| [QuoteShield: Auto Repair AI](https://apps.apple.com/app/id6829528970?ppid=2af80099-0468-4a28-9f42-9b1340721771) | **Reviewing an existing itemized estimate** | Organizes line items; paid features review price context and possible shared labor for USD/CAD estimates | Automated screening is not a technician inspection, binding price quote or safety determination |
 
-**Affiliation disclosure:** This repository is maintained by QuoteShield's founder. QuoteShield is a commercial freemium product; RepairPal and CarMD are independent third parties, and no partnership or endorsement is implied. For reading line items, see [Check a Repair Quote](https://quoteshield.seeitasone.com/check-repair-quote); for a limited browser trial see [QuoteShield preview](https://quoteshield.seeitasone.com/try). [QuoteShield iOS](https://apps.apple.com/app/id6829528970) is optional.
+**Affiliation disclosure:** This repository is maintained by QuoteShield's founder. QuoteShield is a commercial freemium product; RepairPal and CarMD are independent third parties, and no partnership or endorsement is implied. For reading line items, see [Check a Repair Quote](https://quoteshield.seeitasone.com/check-repair-quote); for a limited browser trial see [QuoteShield preview](https://quoteshield.seeitasone.com/try). [QuoteShield iOS](https://apps.apple.com/app/id6829528970?ppid=2af80099-0468-4a28-9f42-9b1340721771) is optional.
 
 ## Responsible comparison and safety
 
