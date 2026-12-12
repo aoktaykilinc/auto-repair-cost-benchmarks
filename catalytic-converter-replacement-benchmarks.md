@@ -34,7 +34,7 @@ Sensor removal may be necessary to handle the converter, but a separately billed
 
 Separate quoted parts, labor, shop supplies, disposal, taxes, refundable core deposits and diagnostic credits. If supplies are percentage-based, request the calculation basis, minimum and cap; a shop policy is not automatically a legal cap. USD and CAD are **not interchangeable**; no currency conversion or universal price ceiling is inferred.
 
-Use the [free browser preview ($0)](https://quoteshield.seeitasone.com/try) to inspect line items, or [QuoteShield for iOS](https://apps.apple.com/app/id6829528970). U.S. pricing: USD $9.99 for one paid audit, or USD $29.99/year for Annual Pro (up to 2,000 audits per rolling 30 days). Price-range comparisons apply to USD/CAD retail estimates; verify the original document and available shop specifics.
+Use the [free browser preview ($0)](https://quoteshield.seeitasone.com/try) to inspect line items, or [QuoteShield for iOS](https://apps.apple.com/app/id6829528970?ppid=2af80099-0468-4a28-9f42-9b1340721771). U.S. pricing: USD $9.99 for one paid audit, or USD $29.99/year for Annual Pro (up to 2,000 audits per rolling 30 days). Price-range comparisons apply to USD/CAD retail estimates; verify the original document and available shop specifics.
 
 ## Related reading and sources
 
