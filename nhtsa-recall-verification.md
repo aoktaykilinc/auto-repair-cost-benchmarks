@@ -89,6 +89,8 @@ For Canada, ask the manufacturer's customer-assistance team about the specific c
 
 NHTSA lists manufacturer communications separately from recalls. Toyota Canada's published campaign definitions illustrate the different conditions for safety recalls, limited service campaigns and warranty enhancements; other manufacturers' terms must be checked directly. [^2][^10]
 
+For an optional iOS estimate review alongside official VIN recall verification, see [QuoteShield for service and recall estimates](https://apps.apple.com/app/id6829528970?ppid=0f0ef9e4-5e8c-43ec-8f59-f9fbe348824a). This app does not replace an official manufacturer or government VIN-specific recall check.
+
 ## Sources
 
 Sources reviewed on 2026-12-06. Lookup results and campaign instructions can change after this date.
