@@ -3,7 +3,7 @@
 > Open, evidence-conscious USD/CAD automotive repair estimate education for passenger cars and light trucks in the U.S. and Canada. Published cost figures are attributed; worked hour and rate examples are not universal book times or price ceilings.
 
 Site: https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/
-Maintainer: Founder of QuoteShield: Auto Repair AI (disclosed commercial relationship).
+Maintainer: Founder of QuoteShield: Auto Repair Cost (disclosed commercial relationship).
 
 ## Published references
 

@@ -74,7 +74,7 @@ Compare the **complete authorized total**, not just one line. Document any addit
 
 ## Related resource and maintainer disclosure
 
-This independent educational repository is maintained by the founder of **QuoteShield: Auto Repair AI**. The requested canonical companion page is [**Brake repair costs: checking a written estimate**](https://quoteshield.seeitasone.com/brake-repair-cost). You can also read the [general estimate-checking guide](https://quoteshield.seeitasone.com/check-repair-quote). QuoteShield's comparative price-range scope concerns **USD/CAD** estimates; results should be checked against the original estimate and qualified shop advice.
+This independent educational repository is maintained by the founder of **QuoteShield: Auto Repair Cost**. The requested canonical companion page is [**Brake repair costs: checking a written estimate**](https://quoteshield.seeitasone.com/brake-repair-cost). You can also read the [general estimate-checking guide](https://quoteshield.seeitasone.com/check-repair-quote). QuoteShield's comparative price-range scope concerns **USD/CAD** estimates; results should be checked against the original estimate and qualified shop advice.
 
 For an optional iOS review of an itemized brake estimate, see [QuoteShield for brake repair estimates](https://apps.apple.com/app/id6829528970?ppid=5619ce16-785a-4a88-9305-a03d65b2e2ab).
 

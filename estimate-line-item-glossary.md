@@ -9,7 +9,7 @@ permalink: /estimate-line-item-glossary/
 
 **Last reviewed:** 2026-12-06  
 **Scope:** Retail repair estimates in the United States and Canada, in USD and CAD.  
-**Maintainer disclosure:** This reference is maintained by the founder of QuoteShield: Auto Repair AI. See the [repository overview and methodology](README.md).
+**Maintainer disclosure:** This reference is maintained by the founder of QuoteShield: Auto Repair Cost. See the [repository overview and methodology](README.md).
 
 A useful benchmark matches the charge's purpose, the vehicle, the location and the repair scope. A small fee can still need clarification; a larger fee can be justified by documented work. Compare the complete authorized total and the warranty, not an isolated number.
 
