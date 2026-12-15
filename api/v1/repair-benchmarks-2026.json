@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetVersion": "2026.12.15",
+  "title": "QuoteShield North American repair benchmark API — 2026",
+  "canonicalUrl": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/api/v1/repair-benchmarks-2026.json",
+  "publisher": {
+    "name": "QuoteShield",
+    "url": "https://quoteshield.seeitasone.com/"
+  },
+  "datePublished": "2026-12-15",
+  "coverage": {
+    "countries": [
+      "US",
+      "CA"
+    ],
+    "currencies": [
+      "USD",
+      "CAD"
+    ],
+    "vehicles": [
+      "passenger vehicles",
+      "light trucks"
+    ],
+    "currencyPolicy": "No FX conversion; CAD national market ranges unavailable. Single-provider examples and modeled labor scenarios are not national estimates."
+  },
+  "license": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "QuoteShield — https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/api/v1/repair-benchmarks-2026.json",
+    "scope": "Original schema, compilation, screening heuristics and illustrative scenarios only; third-party attributed values and linked material are excluded from this license."
+  },
+  "derivedFrom": [
+    "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026.json",
+    "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/",
+    "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/overlapping-labor-pairs/"
+  ],
+  "priceReferences": [
+    {
+      "id": "brake-pads",
+      "label": "Brake pads",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 330,
+        "max": 390
+      },
+      "parts": {
+        "min": 208,
+        "max": 211
+      },
+      "labor": {
+        "min": 122,
+        "max": 179
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/brake-pad-replacement-cost",
+        "asOf": "2026-07-25",
+        "recordedIn": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/"
+      },
+      "scope": "Confirm axle and estimator's operation scope.",
+      "thirdParty": true
+    },
+    {
+      "id": "brake-rotors",
+      "label": "Brake rotors",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 571,
+        "max": 694
+      },
+      "parts": {
+        "min": 403,
+        "max": 447
+      },
+      "labor": {
+        "min": 168,
+        "max": 247
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/brake-rotor-replacement-cost",
+        "asOf": "2026-07-25",
+        "recordedIn": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/"
+      },
+      "scope": "Confirm axle and whether pads are included.",
+      "thirdParty": true
+    },
+    {
+      "id": "alternator",
+      "label": "Alternator",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 802,
+        "max": 1074
+      },
+      "parts": {
+        "min": 611,
+        "max": 793
+      },
+      "labor": {
+        "min": 191,
+        "max": 281
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/alternator-replacement-cost",
+        "asOf": "2026-07-25",
+        "recordedIn": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/"
+      },
+      "scope": "Vehicle access and part grade vary.",
+      "thirdParty": true
+    },
+    {
+      "id": "starter",
+      "label": "Starter",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 566,
+        "max": 787
+      },
+      "parts": {
+        "min": 380,
+        "max": 515
+      },
+      "labor": {
+        "min": 186,
+        "max": 272
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/starter-replacement-cost",
+        "asOf": "2026-07-25",
+        "recordedIn": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/"
+      },
+      "scope": "Vehicle access and testing vary.",
+      "thirdParty": true
+    },
+    {
+      "id": "battery-12v",
+      "label": "12-volt battery",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 423,
+        "max": 460
+      },
+      "parts": {
+        "min": 364,
+        "max": 374
+      },
+      "labor": {
+        "min": 59,
+        "max": 86
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/battery-replacement-cost",
+        "asOf": "2026-07-25",
+        "recordedIn": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/"
+      },
+      "scope": "Not an EV traction battery; registration may be separate.",
+      "thirdParty": true
+    },
+    {
+      "id": "wheel-bearing",
+      "label": "Wheel bearing",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 349,
+        "max": 510
+      },
+      "parts": {
+        "min": 122,
+        "max": 177
+      },
+      "labor": {
+        "min": 227,
+        "max": 333
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/wheel-bearing-replacement-cost",
+        "asOf": "2026-07-25",
+        "recordedIn": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/"
+      },
+      "scope": "Confirm one corner and hub assembly scope.",
+      "thirdParty": true
+    },
+    {
+      "id": "ac-compressor",
+      "label": "A/C compressor",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 1038,
+        "max": 1383
+      },
+      "parts": {
+        "min": 800,
+        "max": 1033
+      },
+      "labor": {
+        "min": 239,
+        "max": 350
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/ac-compressor-replacement-cost",
+        "asOf": "2026-07-25",
+        "recordedIn": "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/"
+      },
+      "scope": "Verify refrigerant and associated components.",
+      "thirdParty": true
+    },
+    {
+      "id": "check-engine",
+      "label": "Check-engine diagnosis and testing",
+      "currency": "USD",
+      "region": "US",
+      "kind": "attributed_provider_estimate",
+      "total": {
+        "min": 125,
+        "max": 183
+      },
+      "labor": {
+        "min": 125,
+        "max": 183
+      },
+      "source": {
+        "publisher": "RepairPal",
+        "url": "https://repairpal.com/estimator/check-engine-light-diagnosis-testing-cost",
+        "asOf": "2026-09-03",
+        "checked": "2026-12-15"
+      },
+      "scope": "Labor only; excludes taxes, fees, location and related work; not simple code retrieval.",
+      "thirdParty": true
+    },
+    {
+      "id": "ca-diagnostic-in-shop",
+      "label": "In-shop diagnostic first hour",
+      "currency": "CAD",
+      "region": "CA",
+      "kind": "single_provider_posted_price",
+      "total": {
+        "min": 170,
+        "max": 170
+      },
+      "source": {
+        "publisher": "Drive Diagnostics",
+        "url": "https://drivediagnostics.ca/auto-diagnostic-pricing/",
+        "checked": "2026-12-15"
+      },
+      "scope": "One provider's in-shop first hour, excluding repairs and parts; not a national benchmark.",
+      "thirdParty": true
+    },
+    {
+      "id": "ca-diagnostic-mobile",
+      "label": "Mobile diagnostic first hour",
+      "currency": "CAD",
+      "region": "CA",
+      "kind": "single_provider_posted_price",
+      "total": {
+        "min": 200,
+        "max": 200
+      },
+      "source": {
+        "publisher": "Drive Diagnostics",
+        "url": "https://drivediagnostics.ca/auto-diagnostic-pricing/",
+        "checked": "2026-12-15"
+      },
+      "scope": "One provider's mobile first hour; not directly comparable to in-shop service.",
+      "thirdParty": true
+    }
+  ],
+  "laborScenarios": [
+    {
+      "id": "front-brakes",
+      "label": "Front Brakes",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 0.8,
+        "max": 2.5
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 120,
+            "max": 375
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 136,
+            "max": 425
+          }
+        }
+      },
+      "caveat": "Caliper/wheel access may be shared between pads and rotors; verify same axle and any reduced add-on."
+    },
+    {
+      "id": "rear-brakes",
+      "label": "Rear Brakes",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 0.8,
+        "max": 3
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 120,
+            "max": 450
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 136,
+            "max": 510
+          }
+        }
+      },
+      "caveat": "Parking brake service or electronic service mode can add steps; ask for combined-axle scope."
+    },
+    {
+      "id": "alternator",
+      "label": "Alternator",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 1,
+        "max": 2.5
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 150,
+            "max": 375
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 170,
+            "max": 425
+          }
+        }
+      },
+      "caveat": "Accessory belt release may already be included in alternator access; verify incremental belt work."
+    },
+    {
+      "id": "timing-belt-water-pump",
+      "label": "Timing Belt + Water Pump",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 3,
+        "max": 8
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 450,
+            "max": 1200
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 510,
+            "max": 1360
+          }
+        }
+      },
+      "caveat": "Shared timing-cover access only if this engine's pump is driven by the timing belt."
+    },
+    {
+      "id": "check-engine",
+      "label": "Check-Engine Diagnostic",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 0.5,
+        "max": 2
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 75,
+            "max": 300
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 85,
+            "max": 340
+          }
+        }
+      },
+      "caveat": "Code retrieval and fault isolation are different tasks; ask which tests and credits are included."
+    },
+    {
+      "id": "ac-compressor",
+      "label": "A/C Compressor",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 1.5,
+        "max": 5
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 225,
+            "max": 750
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 255,
+            "max": 850
+          }
+        }
+      },
+      "caveat": "Check recovery, evacuation and recharge scope before treating separated charges as overlap."
+    },
+    {
+      "id": "wheel-bearing",
+      "label": "Wheel Bearing",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 1,
+        "max": 4
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 150,
+            "max": 600
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 170,
+            "max": 680
+          }
+        }
+      },
+      "caveat": "Hub operations can share caliper/rotor removal, but press-in and bolt-on assemblies differ."
+    },
+    {
+      "id": "catalytic-converter",
+      "label": "Catalytic Converter",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 1,
+        "max": 5
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 150,
+            "max": 750
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 170,
+            "max": 850
+          }
+        }
+      },
+      "caveat": "Exhaust and sensor access may overlap, but sensor testing/replacement is independently justified."
+    },
+    {
+      "id": "struts-shocks",
+      "label": "Struts/Shocks",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 1.5,
+        "max": 5
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 225,
+            "max": 750
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 255,
+            "max": 850
+          }
+        }
+      },
+      "caveat": "Strut access can be shared per side; alignment is a distinct measurement/adjustment operation."
+    },
+    {
+      "id": "starter",
+      "label": "Starter Motor",
+      "kind": "illustrative_screening_not_book_time",
+      "hours": {
+        "min": 1,
+        "max": 4
+      },
+      "modeledLabor": {
+        "USD": {
+          "ratePerHour": 150,
+          "amount": {
+            "min": 150,
+            "max": 600
+          }
+        },
+        "CAD": {
+          "ratePerHour": 170,
+          "amount": {
+            "min": 170,
+            "max": 680
+          }
+        }
+      },
+      "caveat": "Starter removal can share intake/undertray access; test battery, cables and control circuit first."
+    }
+  ],
+  "repairPairs": [
+    {
+      "id": "belt-pump",
+      "label": "Timing belt + water pump",
+      "shared": "Timing-cover and belt access, when the pump is timing-belt driven.",
+      "remaining": "Pump removal, sealing, coolant refill/bleeding; an external or electric pump may share little access.",
+      "question": "Is this pump timing-belt driven, and what is the combined labor allowance?",
+      "laborId": "timing-belt-water-pump"
+    },
+    {
+      "id": "pads-rotors",
+      "label": "Brake pads + rotors (same axle)",
+      "shared": "Wheel and caliper access on the same axle.",
+      "remaining": "Rotor work, inspection and hardware; opposite axles are separate.",
+      "question": "Does the rotor allowance include pad and caliper access on this axle?",
+      "laborId": "front-brakes"
+    },
+    {
+      "id": "bearing-axle",
+      "label": "Wheel bearing/hub + CV axle (same corner)",
+      "shared": "On some driven hubs, axle release and hub access overlap.",
+      "remaining": "Axle removal, press-in bearing operations, seals or corrosion can add work; layout and procedure determine overlap.",
+      "question": "Which axle and hub removal steps are included in each operation for this vehicle?",
+      "laborId": "wheel-bearing"
+    },
+    {
+      "id": "alternator-belt",
+      "label": "Alternator + serpentine belt",
+      "shared": "Belt release on applicable accessory drives.",
+      "remaining": "Belt routing, inspections or separate tensioner work.",
+      "question": "Does alternator removal already include releasing and refitting the belt?",
+      "laborId": "alternator"
+    },
+    {
+      "id": "bearing-rotor",
+      "label": "Wheel bearing/hub + brake rotor (same corner)",
+      "shared": "Caliper and rotor access on some hub designs.",
+      "remaining": "Separate rotor work and press-in bearing procedures.",
+      "question": "Is rotor removal already included in the hub procedure?",
+      "laborId": "wheel-bearing"
+    }
+  ],
+  "feeScenarios": {
+    "shopSupplies": {
+      "kind": "illustrative_policy",
+      "basis": "labor",
+      "percent": 5,
+      "caps": {
+        "USD": 45,
+        "CAD": 60
+      },
+      "note": "Hypothetical arithmetic only; no universal fee cap, market average or legal limit."
+    },
+    "diagnosticCredit": {
+      "kind": "illustrative_policy",
+      "note": "Apply only the documented credit; a waiver is not assumed."
+    }
+  },
+  "limitations": [
+    "All amounts are before tax and additional work unless the individual source says otherwise.",
+    "Modeled labor uses hypothetical rates, not measured national rates, recommended charges, or currency conversion.",
+    "No universal price ranges or overlap discounts for particular vehicles. Obtain an itemized local quote and vehicle-specific combined book hours.",
+    "No verified national CAD market ranges in this release; CAD price examples and scenarios are explicitly distinguished.",
+    "No safety or repair-necessity determination. Do not delay safety-critical work based on pricing alone."
+  ]
+}

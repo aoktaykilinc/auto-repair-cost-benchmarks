@@ -22,6 +22,8 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [Shop fee & overlapping labor sanity check](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/fee-and-overlap-calculator.html) | Compare a disclosed fee base, percentage and cap, documented diagnostic credit, and five specific repair pairs; no upload. |
+| [Versioned repair benchmark API (JSON)](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/api/v1/repair-benchmarks-2026.json) | Structured USD provider reference prices, CAD single-provider examples, modeled labor in both currencies, provenance and CC BY 4.0 original compilation. |
 | [Live NHTSA pre-repair safety recall screener](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html) | Free year/make/model lookup with repair-system highlights; official VIN verification required. |
 | [Repair authorization checklist](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/authorization-checklist.html) | Private copy/print checklist for written total caps, old-part requests, part grades, warranties and diagnostic credits. |
 | [45-term repair estimate translator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-term-translator.html) | Searchable plain-English invoice terms with calm service-advisor questions and structured definitions. |
