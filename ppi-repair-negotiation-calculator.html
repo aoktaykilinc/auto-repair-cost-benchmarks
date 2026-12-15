@@ -1,0 +1,76 @@
+---
+layout: default
+title: "Pre-Purchase Inspection (PPI) Repair Negotiation Calculator | USD/CAD"
+description: "Turn itemized used-car inspection findings into a repair-adjusted offer range in USD or CAD. Separate safety findings from routine wear, with attributed cost examples."
+permalink: /ppi-repair-negotiation-calculator.html
+---
+<style>
+.qcalc{max-width:900px;margin:auto}.qcalc *{box-sizing:border-box}.qcalc .panel{border:1px solid #d5dfe8;border-radius:12px;padding:1rem;margin:1rem 0}.qcalc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.8rem}.qcalc .grid>*{min-width:0}.qcalc label{display:block;font-weight:650;margin-bottom:.3rem}.qcalc input:not([type=checkbox]),.qcalc select,.qcalc button{width:100%;min-width:0;max-width:100%;font:inherit;padding:.6rem;border:1px solid #8093a8;border-radius:7px;background:white;color:#233142}.qcalc button{width:auto;min-height:44px;cursor:pointer;background:#f3f6f9;font-weight:650;white-space:normal}.qcalc .actions{display:flex;flex-wrap:wrap;gap:.5rem}.qcalc .cta{display:inline-block;background:#174a7a;color:white;padding:.65rem .85rem;border-radius:8px;text-decoration:none;max-width:100%}.qcalc .secondary{background:#334155}.qcalc .muted{color:#485a6e;font-size:.92rem}.qcalc .answer{border-left:4px solid #2f6589;background:#f3f6f9;padding:.8rem 1rem}.qcalc .table-wrap{max-width:100%;overflow-x:auto}.qcalc table{display:table;min-width:500px;overflow:visible}.qcalc th,.qcalc td{padding:.35rem .5rem}.qcalc output{display:block;white-space:pre-line;font-weight:650;overflow-wrap:anywhere}.qcalc .finding{border:1px solid #d5dfe8;border-radius:9px;padding:.65rem;margin:.75rem 0;min-width:0}.qcalc .finding legend{font-weight:650}.qcalc :focus-visible{outline:3px solid #b45309;outline-offset:3px}.qcalc h2{margin-top:1.3rem}@media(max-width:480px){.qcalc .panel{padding:.8rem}.qcalc .grid{grid-template-columns:minmax(0,1fr)}.qcalc table{min-width:450px}.qcalc .actions>*{flex:1 1 100%;text-align:center}}
+</style>
+<article class="qcalc">
+<h1>How much should I negotiate after a pre-purchase inspection (PPI)?</h1>
+<p>Subtract documented, non-overlapping repair costs from the seller's asking price to explore a repair-adjusted offer range. This is negotiation arithmetic, not a vehicle valuation or a safety clearance.</p>
+<h2>How much do common pre-purchase inspection repairs cost in USD and CAD?</h2>
+<div class="table-wrap" role="region" aria-label="PPI repair cost references; scroll horizontally if needed" tabindex="0">
+<table><thead><tr><th scope="col">Finding or service</th><th scope="col">USD: RepairPal estimates</th><th scope="col">CAD: Leslieville Auto, Toronto</th></tr></thead><tbody>
+<tr><th scope="row">PPI itself</th><td><a href="https://repairpal.com/estimator/pre-purchase-car-inspection-cost">$186–273</a></td><td>From $100</td></tr>
+<tr><th scope="row">Brake pads</th><td><a href="https://repairpal.com/estimator/brake-pad-replacement-cost">$335–394</a></td><td>From $150, front or rear, parts included</td></tr>
+<tr><th scope="row">Valve cover gasket</th><td><a href="https://repairpal.com/estimator/valve-cover-gasket-replacement-cost">$375–514</a></td><td>Get a local quote</td></tr>
+<tr><th scope="row">Stabilizer bushings</th><td><a href="https://repairpal.com/estimator/stabilizer-bushing-replacement-cost">$215–293</a></td><td>Get a local quote</td></tr>
+<tr><th scope="row">12 V battery</th><td><a href="https://repairpal.com/estimator/battery-replacement-cost">$456–493</a></td><td>From $30 installation only; battery extra</td></tr>
+<tr><th scope="row">New tires</th><td>Get a local quote</td><td>Get a local quote</td></tr>
+</tbody></table></div>
+<p class="muted">Checked Dec 15, 2026. RepairPal published U.S. estimates exclude taxes, fees, local adjustments and related work. <a href="https://leslievilleauto.ca/prices/">Leslieville's posted starting prices</a> (Nov 15, 2026) are one Toronto shop's examples, not Canadian national ranges or comparable installed totals for every row. Confirm scope and vehicle; oil leaks and suspension faults require diagnosis.</p>
+<div class="actions"><a class="cta" href="https://quoteshield.seeitasone.com/try">Try the free estimate preview</a><a class="cta secondary" href="https://apps.apple.com/app/id6829528970">Open QuoteShield on iPhone</a></div>
+<p class="answer"><strong>Safety first:</strong> Have the inspector identify repairs required before driving or purchase. If the vehicle is unsafe, do not drive it; arrange repair or transport, or walk away. A lower price does not resolve a safety defect.</p>
+<section class="panel">
+<h2>How do I calculate a repair-adjusted used-car offer?</h2>
+<div class="grid"><div><label for="p-currency">Currency</label><select id="p-currency"><option>USD</option><option>CAD</option></select></div><div><label for="p-ask">Seller's asking price</label><input id="p-ask" type="number" min="0.01" max="1000000" step=".01" inputmode="decimal" placeholder="12000"></div></div>
+<p class="muted">Use one currency throughout. Switching currency clears amounts (no conversion). Enter written local low/high repair totals including the same tax and fee treatment. Do not count the paid inspection itself, seller-completed repairs, covered work or overlapping operations twice.</p>
+<div id="p-findings"></div>
+<div class="actions"><button type="button" id="p-add">Add finding</button><button type="button" id="p-example">Load illustrative example</button><button type="button" id="p-reset">Clear worksheet</button></div>
+<p><label><input id="p-routine" type="checkbox"> Include routine maintenance in negotiation arithmetic</label></p>
+<div class="answer"><output id="p-result" aria-live="polite">Enter the asking price and findings.</output></div>
+<p class="muted">Offer lower bound = asking price minus high included repairs; upper bound = asking price minus low included repairs. Values floor at zero, not a recommendation to offer zero. Unpriced findings prevent a complete calculation. Market value, history, taxes on purchase and future repairs are separate considerations.</p>
+</section>
+<noscript><p>Enable JavaScript to use the worksheet; the references and questions remain readable.</p></noscript>
+<section class="panel"><h2>Which PPI repairs matter most for negotiation?</h2><ul><li><strong>Safety-critical:</strong> inspector-confirmed unsafe brakes, tires, steering or suspension. Require resolution before use; obtain a written repair plan.</li><li><strong>Near-term repair:</strong> diagnosed oil leak, failed battery or worn components the inspector says need repair soon. Ask for the confirmed scope and timing.</li><li><strong>Routine maintenance:</strong> scheduled maintenance or ordinary wear that the inspector confirms is not urgent. Decide whether this is already reflected in the asking price.</li></ul><p>Priority depends on the inspector's findings, not the name of the part. Ask: “Could you separate the safety issues, repairs due soon, and normal maintenance, with a written estimate for each?”</p></section>
+<h2>Can I use a PPI report to negotiate a used-car price?</h2><p>Yes: the <a href="https://consumer.ftc.gov/articles/buying-used-car-dealer">FTC's U.S. used-car buying guidance</a> recommends independent inspection and a written repair estimate as a basis for negotiation. A seller need not accept your offer. Compare comparable vehicles and condition, request documented repairs, or decline the purchase. Canadian provincial sale and inspection requirements vary.</p>
+<h2>Should I subtract the entire repair estimate from the asking price?</h2><p>Only as a starting scenario. The asking price may already reflect condition; routine wear is not necessarily a dollar-for-dollar discount. Ask whether the estimate includes parts, labor, alignment and taxes, and avoid counting a bundled operation twice.</p>
+<p>QuoteShield's founder maintains this independent educational reference. The optional browser preview extracts itemized estimates for free; the iOS app offers free line-item extraction and optional paid USD/CAD price context. The worksheet itself stays in your browser and does not upload entries. See the <a href="fee-and-overlap-calculator.html">fee and labor overlap calculator</a>, <a href="adas-calibration-cost-guide.html">ADAS calibration guide</a>, and <a href="api/v1/repair-benchmarks-2026.json">versioned dataset</a>.</p>
+</article>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pre-Purchase Inspection Repair Negotiation Calculator","url":"https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-repair-negotiation-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://quoteshield.seeitasone.com/#organization"},"description":"Estimate a repair-adjusted used-car negotiation range using itemized USD or CAD repair costs and inspector-assigned priorities."}
+</script>
+<script>
+(()=>{"use strict";
+const by=id=>document.getElementById("p-"+id), rows=by("findings");let serial=0;
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:by("currency").value,currencyDisplay:"code"}).format(n/100);
+const cents=e=>e.value.trim()!==""&&e.validity.valid&&Number.isFinite(e.valueAsNumber)?Math.round(e.valueAsNumber*100):null;
+const names=["Worn brakes","Oil leak (diagnosed)","Suspension bushings","12 V battery","Tires","Other repair"];
+function add(name="",priority="near",lo="",hi=""){
+ if(rows.children.length>=30)return;
+ const i=++serial, field=document.createElement("fieldset");field.className="finding";
+ field.innerHTML='<legend>Finding</legend><div class="grid"><div><label for="pn'+i+'">Repair finding</label><input id="pn'+i+'" class="name" list="p-suggestions" maxlength="100" placeholder="e.g. worn brake pads"></div><div><label for="pp'+i+'">Inspector priority</label><select id="pp'+i+'" class="priority"><option value="safety">Safety-critical</option><option value="near">Near-term repair</option><option value="routine">Routine maintenance</option><option value="unknown">Not yet confirmed</option></select></div><div><label for="pl'+i+'">Low repair estimate</label><input id="pl'+i+'" class="lo" type="number" min="0" max="1000000" step=".01" inputmode="decimal"></div><div><label for="ph'+i+'">High repair estimate</label><input id="ph'+i+'" class="hi" type="number" min="0" max="1000000" step=".01" inputmode="decimal"></div></div><p><button type="button" class="remove">Remove finding</button></p>';
+ field.querySelector(".name").value=name;field.querySelector(".priority").value=priority;field.querySelector(".lo").value=lo;field.querySelector(".hi").value=hi;field.querySelector(".remove").addEventListener("click",()=>{field.remove();renumber();render();});rows.append(field);renumber();render();
+}
+function renumber(){[...rows.children].forEach((f,i)=>f.querySelector("legend").textContent="Finding "+(i+1));by("add").disabled=rows.children.length>=30;}
+const list=document.createElement("datalist");list.id="p-suggestions";names.forEach(n=>{const o=document.createElement("option");o.value=n;list.append(o);});rows.after(list);
+function render(){
+ const ask=cents(by("ask")), sums={safety:[0,0],near:[0,0],routine:[0,0]}, items=[];let invalid=0,safety=0;
+ for(const f of rows.children){const name=f.querySelector(".name").value.trim(),p=f.querySelector(".priority").value,l=f.querySelector(".lo"),h=f.querySelector(".hi");if(!name&&!l.value&&!h.value&&!l.validity.badInput&&!h.validity.badInput)continue;const low=cents(l),high=cents(h);if(p==="safety")safety++;if(!name||low===null||high===null||high<low||p==="unknown"){invalid++;continue;}sums[p][0]+=low;sums[p][1]+=high;items.push({p,name,low,high});}
+ const range=a=>money(a[0])+" – "+money(a[1]);const included=[0,1].map(i=>sums.safety[i]+sums.near[i]+(by("routine").checked?sums.routine[i]:0));
+ let output=items.sort((a,b)=>["safety","near","routine"].indexOf(a.p)-["safety","near","routine"].indexOf(b.p)).map(x=>({safety:"Safety",near:"Near-term",routine:"Routine"}[x.p]+": "+x.name+" — "+range([x.low,x.high]))).join("\n");
+ output+=(output?"\n\n":"")+"Safety-critical subtotal: "+range(sums.safety)+"\nNear-term subtotal: "+range(sums.near)+"\nRoutine subtotal: "+range(sums.routine)+(by("routine").checked?" (included)":" (excluded)");
+ if(invalid)output+="\n"+invalid+" incomplete or unconfirmed finding(s); complete them before calculating an offer.";
+ else if(!items.length||ask===null)output+="\nEnter a valid asking price and at least one complete finding.";
+ else{output+="\nIncluded repair costs: "+range(included)+"\nRepair-adjusted offer range: "+range([Math.max(0,ask-included[1]),Math.max(0,ask-included[0])]);if(included[1]>=ask)output+="\nRepair costs may meet or exceed the asking price; consider declining the purchase.";}
+ if(safety)output+="\nSafety-critical finding: obtain professional clearance or arrange repair/transport before driving.";
+ by("result").textContent=output;
+}
+function reset(){rows.replaceChildren();by("ask").value="";by("routine").checked=false;add();}
+by("add").addEventListener("click",()=>add());by("reset").addEventListener("click",reset);by("example").addEventListener("click",()=>{rows.replaceChildren();by("ask").value=12000;by("routine").checked=false;add("Worn brakes","safety",400,600);add("Confirmed oil leak","near",250,450);add("Routine service","routine",100,200);});
+by("currency").addEventListener("change",()=>{by("ask").value="";rows.querySelectorAll("input[type=number]").forEach(e=>e.value="");render();});
+document.querySelector(".qcalc").addEventListener("input",render);document.querySelector(".qcalc").addEventListener("change",render);reset();
+})();
+</script>

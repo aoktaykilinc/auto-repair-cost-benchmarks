@@ -6,16 +6,17 @@ permalink: /fee-and-overlap-calculator.html
 ---
 <style>
 .foc{max-width:900px;margin:auto}.foc *{box-sizing:border-box}.foc .panel{border:1px solid #d5dfe8;border-radius:12px;padding:1.2rem;margin:1.1rem 0}.foc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem}.foc label{display:block;font-weight:650;margin-bottom:.3rem}.foc input,.foc select{width:100%;font:inherit;padding:.65rem;border:1px solid #8093a8;border-radius:7px;background:white;color:#233142}.foc output{display:block;margin:.7rem 0;font-weight:600;white-space:pre-line}.foc .muted{color:#485a6e;font-size:.95rem}.foc .cta{display:inline-block;background:#174a7a;color:white;padding:.7rem 1rem;margin:.25rem .4rem .25rem 0;border-radius:8px;text-decoration:none}.foc .secondary{background:#334155}.foc :focus-visible{outline:3px solid #b45309;outline-offset:3px}.foc .answer{border-left:4px solid #2f6589;background:#f3f6f9;padding:.8rem 1rem}.foc h2{margin-top:1.35rem}
+.foc .fields>*{min-width:0}.foc input,.foc select,.foc .cta{min-width:0;max-width:100%}.foc .table-wrap{max-width:100%;overflow-x:auto}.foc .table-wrap table{display:table;min-width:470px;overflow:visible}@media(max-width:480px){.foc .panel{padding:.8rem}.foc .fields{grid-template-columns:minmax(0,1fr)}.foc .cta{display:block;text-align:center;margin:.4rem 0}}
 </style>
 <article class="foc">
 <h1>Are my shop supplies fees and overlapping labor charges reasonable?</h1>
 <p>Check an itemized repair quote against a disclosed shop policy and vehicle-dependent shared access. Free, private browser arithmetic; no estimate upload, account, or automatic price verdict.</p>
 <h2>How much are diagnostic fees and shop supplies fees in USD and CAD?</h2>
-<table><thead><tr><th>Reference</th><th>USD</th><th>CAD</th></tr></thead><tbody>
+<div class="table-wrap" role="region" aria-label="Fee benchmark table; scroll horizontally if needed" tabindex="0"><table><thead><tr><th>Reference</th><th>USD</th><th>CAD</th></tr></thead><tbody>
 <tr><td>Check-engine diagnosis and testing</td><td><strong>$125–$183</strong> (RepairPal U.S. estimate, Sept 3, 2026)</td><td><strong>$170</strong> in-shop first hour; <strong>$200</strong> mobile first hour (one Canadian provider)</td></tr>
 <tr><td>Shop supplies example only</td><td>5% of labor, capped at $45</td><td>5% of labor, capped at $60</td></tr>
 <tr><td>Example labor for two hours</td><td>$300 at hypothetical $150/h</td><td>$340 at hypothetical $170/h</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p class="muted">Sources: <a href="https://repairpal.com/estimator/check-engine-light-diagnosis-testing-cost">RepairPal diagnosis and testing</a>; <a href="https://drivediagnostics.ca/auto-diagnostic-pricing/">Drive Diagnostics posted prices</a> (checked Dec 15, 2026); <a href="data/benchmarks-2026.json">QuoteShield illustrative fee policy</a>. CAD examples are not a national market range or a conversion from USD. The shop supplies figures are hypothetical, not a legal limit or average.</p>
 <p class="answer"><strong>Before authorizing:</strong> confirm the fee basis and cap, whether a diagnostic credit is documented, and whether paired labor uses a combined operation. Safety-critical work should not be delayed because of this tool.</p>
 <div class="panel"><label for="fc-currency">Estimate currency</label><select id="fc-currency"><option>USD</option><option>CAD</option></select><p class="muted">Changing currency re-labels amounts and resets the example cap; it does not convert your numbers.</p></div>

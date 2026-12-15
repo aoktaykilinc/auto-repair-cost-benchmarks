@@ -1,54 +1,79 @@
-name: Submit December 15 benchmark assets to IndexNow
+name: Project-scoped benchmark release and IndexNow
 on:
   push:
     branches: [main]
     paths:
-      - 'd77d85b73a071e7671a0b4dc97e8beb0.txt'
+      - 'ppi-repair-negotiation-calculator.html'
+      - 'adas-calibration-cost-guide.html'
+      - '.github/workflows/indexnow-2026-12-15.yml'
 permissions:
   contents: read
 jobs:
   verify-and-submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
-      - name: Verify published project key and URLs, then submit once
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser for mobile checks
+        run: |
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install chromium --with-deps
+      - name: Wait for project-scoped Pages deployment
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, time, urllib.request, urllib.error
+          import json, time, urllib.request, xml.etree.ElementTree as ET
           base = "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/"
           key = "d77d85b73a071e7671a0b4dc97e8beb0"
-          key_url = base + "d77d85b73a071e7671a0b4dc97e8beb0.txt"
-          urls = [base, base + "fee-and-overlap-calculator.html", base + "api/v1/repair-benchmarks-2026.json"]
-          def fetch(url):
-              req = urllib.request.Request(url, headers={"User-Agent":"QuoteShield-Benchmark-Release/1.0"})
+          ppi = "ppi-repair-negotiation-calculator.html"
+          adas = "adas-calibration-cost-guide.html"
+          def fetch(path):
+              req = urllib.request.Request(base + path, headers={"User-Agent":"QuoteShield-Benchmark-Release/1.1","Cache-Control":"no-cache"})
               with urllib.request.urlopen(req, timeout=15) as result:
+                  assert result.status == 200
                   return result.read().decode("utf-8")
           for attempt in range(24):
               try:
-                  if fetch(key_url).strip() != key:
-                      raise ValueError("project key not published")
-                  home, page, data = [fetch(url) for url in urls]
-                  if "fee-and-overlap-calculator.html" not in home or "FAQPage" not in page or "WebApplication" not in page:
-                      raise ValueError("new content not deployed")
-                  if json.loads(data)["schemaVersion"] != "1.0.0":
-                      raise ValueError("new JSON schema not deployed")
-                  print("PASS: live project key, homepage, calculator and JSON dataset")
+                  assert fetch(key+".txt").strip()==key
+                  home, ppi_page, adas_page, fee = [fetch(path) for path in ["",ppi,adas,"fee-and-overlap-calculator.html"]]
+                  assert ppi in home and adas in home
+                  assert "p-findings" in ppi_page and "a-method" in adas_page and "table-wrap" in fee
+                  dataset = json.loads(fetch("api/v1/repair-benchmarks-2026.json"))
+                  assert dataset["schemaVersion"] == "1.1.0"
+                  assert {x["url"] for x in dataset["calculators"]} == {base+ppi,base+adas}
+                  locations = {x.text for x in ET.fromstring(fetch("sitemap.xml")).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+                  assert base+ppi in locations and base+adas in locations
+                  assert all(x.startswith(base) for x in locations)
+                  print("PASS: live project key, homepage, all three calculators, sitemap and JSON v1.1.0")
                   break
-              except (OSError, ValueError) as error:
-                  print("Waiting on Pages deployment:", type(error).__name__)
-                  if attempt == 23:
-                      raise SystemExit("Pages verification did not finish; no submission sent")
+              except (OSError,ValueError,AssertionError,KeyError,ET.ParseError) as error:
+                  print("Waiting on Pages deployment:",type(error).__name__)
+                  if attempt==23: raise SystemExit("Pages verification did not finish; no submission sent")
                   time.sleep(10)
-          payload = json.dumps({"host":"aoktaykilinc.github.io","key":key,"keyLocation":key_url,"urlList":urls}).encode()
-          request = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"QuoteShield-Benchmark-Release/1.0"}, method="POST")
+          PY
+      - name: Verify mobile layout and calculation behavior
+        run: node scripts/release-mobile-check.mjs
+      - name: Submit changed project URLs once
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,urllib.error
+          base="https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/"
+          key="d77d85b73a071e7671a0b4dc97e8beb0"
+          urls=[base,base+"fee-and-overlap-calculator.html",base+"ppi-repair-negotiation-calculator.html",base+"adas-calibration-cost-guide.html",base+"api/v1/repair-benchmarks-2026.json"]
+          payload=json.dumps({"host":"aoktaykilinc.github.io","key":key,"keyLocation":base+key+".txt","urlList":urls}).encode()
+          req=urllib.request.Request("https://api.indexnow.org/indexnow",data=payload,headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"QuoteShield-Benchmark-Release/1.1"},method="POST")
           try:
-              with urllib.request.urlopen(request, timeout=20) as result:
-                  print("IndexNow response:", result.status)
-                  if result.status not in (200, 202):
-                      raise SystemExit("Unexpected IndexNow response")
+              with urllib.request.urlopen(req,timeout=20) as result:
+                  print("IndexNow response:",result.status)
+                  if result.status not in (200,202): raise SystemExit("Unexpected IndexNow response")
           except urllib.error.HTTPError as error:
-              raise SystemExit("IndexNow rejected the submission: HTTP " + str(error.code))
-          print("Submitted URLs:", *urls, sep="\n")
+              raise SystemExit("IndexNow rejected the submission: HTTP "+str(error.code))
+          print("Submitted URLs:",*urls,sep="\n")
           print("200 = received; 202 = key verification pending. Neither is confirmed indexing.")
           PY

@@ -22,6 +22,8 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [PPI repair negotiation calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-repair-negotiation-calculator.html) | Itemized safety, near-term and routine repairs; repair-adjusted offer arithmetic in USD/CAD. |
+| [ADAS & windshield calibration cost comparator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/adas-calibration-cost-guide.html) | Static, dynamic and dual procedure price context, same-scope quote comparison and safety-first verification questions. |
 | [Shop fee & overlapping labor sanity check](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/fee-and-overlap-calculator.html) | Compare a disclosed fee base, percentage and cap, documented diagnostic credit, and five specific repair pairs; no upload. |
 | [Versioned repair benchmark API (JSON)](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/api/v1/repair-benchmarks-2026.json) | Structured USD provider reference prices, CAD single-provider examples, modeled labor in both currencies, provenance and CC BY 4.0 original compilation. |
 | [Live NHTSA pre-repair safety recall screener](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html) | Free year/make/model lookup with repair-system highlights; official VIN verification required. |
