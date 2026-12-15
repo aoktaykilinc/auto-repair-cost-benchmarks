@@ -22,6 +22,7 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [OEM vs. aftermarket parts price & warranty comparator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/oem-vs-aftermarket-parts-guide.html) | Compare same-scope USD/CAD installed totals, parts-price ratios and written parts/labor warranty terms; attributed price context and no upload. |
 | [PPI repair negotiation calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-repair-negotiation-calculator.html) | Itemized safety, near-term and routine repairs; repair-adjusted offer arithmetic in USD/CAD. |
 | [ADAS & windshield calibration cost comparator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/adas-calibration-cost-guide.html) | Static, dynamic and dual procedure price context, same-scope quote comparison and safety-first verification questions. |
 | [Shop fee & overlapping labor sanity check](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/fee-and-overlap-calculator.html) | Compare a disclosed fee base, percentage and cap, documented diagnostic credit, and five specific repair pairs; no upload. |

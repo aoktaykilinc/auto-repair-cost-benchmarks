@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/alternator-replacement-benchmarks/</loc></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pad-rotor-benchmarks/</loc></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-line-item-glossary/</loc></url>
@@ -25,7 +25,8 @@
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html</loc></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pads-rotors-fluid-flush-estimate/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/fee-and-overlap-calculator.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/api/v1/repair-benchmarks-2026.json</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/api/v1/repair-benchmarks-2026.json</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-repair-negotiation-calculator.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/adas-calibration-cost-guide.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/oem-vs-aftermarket-parts-guide.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

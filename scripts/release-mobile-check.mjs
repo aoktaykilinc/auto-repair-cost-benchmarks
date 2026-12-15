@@ -1,18 +1,9 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 const base='https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/';
-const pages=['fee-and-overlap-calculator.html','ppi-repair-negotiation-calculator.html','adas-calibration-cost-guide.html'];
+const pages=['fee-and-overlap-calculator.html','ppi-repair-negotiation-calculator.html','adas-calibration-cost-guide.html','oem-vs-aftermarket-parts-guide.html'];
 const browser=await chromium.launch({headless:true});
 try {
- const oldBody=execFileSync('git',['show','HEAD^:fee-and-overlap-calculator.html'],{encoding:'utf8'}).split('---',3)[2];
- const oldLayout=execFileSync('git',['show','HEAD^:_layouts/default.html'],{encoding:'utf8'}).replace('{% seo %}','').replace("{{ '/' | relative_url }}",base);
- for(const width of [375,390]){
-  const page=await browser.newPage({viewport:{width,height:844}});
-  await page.setContent(oldLayout.replace('{{ content }}',oldBody));
-  const result=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,tableClient:document.querySelector('table').clientWidth,tableScroll:document.querySelector('table').scrollWidth,overflowControls:[...document.querySelectorAll('input,select,button,.cta,.fields')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.id||e.className)}));
-  console.log('BASELINE fee calculator',width,JSON.stringify(result));await page.close();
- }
  for(const path of pages) for(const width of [375,390,960]){
   const page=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
@@ -23,6 +14,8 @@ try {
    return {viewport:innerWidth,scrollWidth:root.scrollWidth,
     controls:[...document.querySelectorAll('input,select,button,.cta,.fields,.grid')].filter(e=>{const r=e.getBoundingClientRect();return r.width && (r.right>innerWidth+1||r.left< -1);}).map(e=>e.id||e.className),
     tableWrappers:[...document.querySelectorAll('.table-wrap')].map(e=>({client:e.clientWidth,scroll:e.scrollWidth,right:e.getBoundingClientRect().right})),
+    documentHeight:root.scrollHeight,
+    tableTopPct:100*(document.querySelector('table').getBoundingClientRect().top+scrollY)/root.scrollHeight,
     tableBottomPct:100*(document.querySelector('table').getBoundingClientRect().bottom+scrollY)/root.scrollHeight};
   });
   assert(metrics.scrollWidth<=width+1,JSON.stringify(metrics));
@@ -50,6 +43,27 @@ try {
    assert.match(await page.locator('#a-result').innerText(),/CAD\s*50\.00 above/);
    await page.locator('#a-system').selectOption('radar');
    assert.match(await page.locator('#a-result').innerText(),/No directly comparable reference/);
+  }else if(path.startsWith('oem')){
+   assert.equal(metrics.scrollWidth,width,JSON.stringify(metrics));
+   assert(metrics.tableBottomPct<=30,'OEM table bottom exceeds first 30%: '+metrics.tableBottomPct);
+   await page.locator('#opc-example').click();
+   assert.match(await page.locator('#opc-total').innerText(),/USD\s*320\.00 lower/);
+   assert.match(await page.locator('#opc-total').innerText(),/2\.00×/);
+   assert.match(await page.locator('#opc-ratio').innerText(),/1\.20× basis; difference from retail reference \+20\.00%/);
+   assert.match(await page.locator('#opc-warranty').innerText(),/Alternative is 12 months longer/);
+   await page.locator('#opc-match').uncheck();
+   assert.match(await page.locator('#opc-total').innerText(),/Confirm same scope/);
+   await page.locator('#opc-basis').selectOption('cost');
+   await page.locator('#o-ref').fill('400');
+   assert.match(await page.locator('#opc-ratio').innerText(),/markup on documented cost \+50\.00%/);
+   await page.locator('#o-ref').fill('0');
+   assert.match(await page.locator('#opc-ratio').innerText(),/positive matching basis/);
+   await page.locator('#opc-currency').selectOption('CAD');
+   assert.match(await page.locator('#opc-total').innerText(),/Incomplete/);
+   await page.locator('#opc-example').click();
+   assert.match(await page.locator('#opc-total').innerText(),/CAD\s*320\.00 lower/);
+   await page.locator('#opc-reset').click();
+   assert.match(await page.locator('#opc-total').innerText(),/Incomplete/);
   }else {
    await page.locator('#fc-base').fill('600');await page.locator('#fc-fee').fill('40');
    assert.match(await page.locator('#fc-fee-result').innerText(),/USD\s*30\.00/);
