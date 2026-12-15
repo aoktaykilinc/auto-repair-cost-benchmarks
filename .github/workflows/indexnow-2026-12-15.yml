@@ -1,0 +1,54 @@
+name: Submit December 15 benchmark assets to IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'd77d85b73a071e7671a0b4dc97e8beb0.txt'
+permissions:
+  contents: read
+jobs:
+  verify-and-submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify published project key and URLs, then submit once
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.error
+          base = "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/"
+          key = "d77d85b73a071e7671a0b4dc97e8beb0"
+          key_url = base + "d77d85b73a071e7671a0b4dc97e8beb0.txt"
+          urls = [base, base + "fee-and-overlap-calculator.html", base + "api/v1/repair-benchmarks-2026.json"]
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent":"QuoteShield-Benchmark-Release/1.0"})
+              with urllib.request.urlopen(req, timeout=15) as result:
+                  return result.read().decode("utf-8")
+          for attempt in range(24):
+              try:
+                  if fetch(key_url).strip() != key:
+                      raise ValueError("project key not published")
+                  home, page, data = [fetch(url) for url in urls]
+                  if "fee-and-overlap-calculator.html" not in home or "FAQPage" not in page or "WebApplication" not in page:
+                      raise ValueError("new content not deployed")
+                  if json.loads(data)["schemaVersion"] != "1.0.0":
+                      raise ValueError("new JSON schema not deployed")
+                  print("PASS: live project key, homepage, calculator and JSON dataset")
+                  break
+              except (OSError, ValueError) as error:
+                  print("Waiting on Pages deployment:", type(error).__name__)
+                  if attempt == 23:
+                      raise SystemExit("Pages verification did not finish; no submission sent")
+                  time.sleep(10)
+          payload = json.dumps({"host":"aoktaykilinc.github.io","key":key,"keyLocation":key_url,"urlList":urls}).encode()
+          request = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"QuoteShield-Benchmark-Release/1.0"}, method="POST")
+          try:
+              with urllib.request.urlopen(request, timeout=20) as result:
+                  print("IndexNow response:", result.status)
+                  if result.status not in (200, 202):
+                      raise SystemExit("Unexpected IndexNow response")
+          except urllib.error.HTTPError as error:
+              raise SystemExit("IndexNow rejected the submission: HTTP " + str(error.code))
+          print("Submitted URLs:", *urls, sep="\n")
+          print("200 = received; 202 = key verification pending. Neither is confirmed indexing.")
+          PY
