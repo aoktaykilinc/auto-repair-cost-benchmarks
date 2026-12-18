@@ -1,0 +1,144 @@
+name: Synthetic benchmark dataset release and IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/benchmarks-2026.json'
+      - 'data/benchmarks-2026.csv'
+      - 'data/README.md'
+permissions:
+  contents: read
+jobs:
+  verify-and-submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate synthetic dataset and sitemap
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv, json, math, re
+          from pathlib import Path
+          from decimal import Decimal, ROUND_FLOOR, ROUND_CEILING
+          import xml.etree.ElementTree as ET
+          
+          base = "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/"
+          dataset = json.loads(Path("data/benchmarks-2026.json").read_text(encoding="utf-8"))
+          rows = dataset["operations"]
+          metadata = dataset["synthetic_dataset"]
+          assert metadata["row_count"] == len(rows) == 20
+          assert metadata["kind"] == "synthetic_illustrative_reference_ranges"
+          ids = set()
+          with Path("data/benchmarks-2026.csv").open(newline="", encoding="utf-8") as file:
+              reader = csv.DictReader(file)
+              csv_rows = list(reader)
+              assert reader.fieldnames == list(rows[0])
+          assert len(csv_rows) == len(rows)
+          for row, csv_row in zip(rows, csv_rows):
+              op = row["operation_id"]
+              assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", op) and op not in ids
+              ids.add(op)
+              assert type(row["safety_critical"]) is bool
+              assert row["license"] == "CC-BY-4.0"
+              assert row["data_kind"] == "synthetic_illustrative_reference_range_not_observed"
+              assert all(row[field] for field in ("category", "operation_label", "overlapping_labor_notes", "cad_reference_notes", "source_attribution"))
+              hours = row["typical_labor_hours_range"]
+              assert 0 < hours["min"] <= hours["max"]
+              assert hours["unit"] == "hours" and hours["status"] == "synthetic_illustrative_not_book_time"
+              assert 0 <= row["synthetic_non_labor_usd_min"] <= row["synthetic_non_labor_usd_max"]
+              for end, rounding in (("min", ROUND_FLOOR), ("max", ROUND_CEILING)):
+                  raw = Decimal(str(hours[end])) * Decimal(metadata["synthetic_usd_hourly_rate_" + end]) + Decimal(row["synthetic_non_labor_usd_" + end])
+                  expected = int((raw / 10).to_integral_value(rounding=rounding) * 10)
+                  assert type(row["usd_range_" + end]) is int and row["usd_range_" + end] == expected, op
+              assert 0 < row["usd_range_min"] <= row["usd_range_max"]
+              for field, value in row.items():
+                  parsed = json.loads(csv_row[field]) if isinstance(value, (dict, bool, int)) else csv_row[field]
+                  assert parsed == value, (op, field)
+          locations = [x.text for x in ET.parse("sitemap.xml").getroot().findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          assert len(locations) == len(set(locations))
+          assert all(url.startswith(base) for url in locations)
+          assert {base, base + "data/benchmarks-2026/", base + "data/benchmarks-2026.json"}.issubset(locations)
+          assert base + "data/benchmarks-2026/" in Path("README.md").read_text(encoding="utf-8")
+          readme = Path("data/README.md").read_text(encoding="utf-8")
+          assert "permalink: /data/benchmarks-2026/" in readme
+          for url in (base + "data/benchmarks-2026.json", base + "data/benchmarks-2026.csv", "https://quoteshield.seeitasone.com/try", "https://apps.apple.com/app/id6829528970", "https://creativecommons.org/licenses/by/4.0/"):
+              assert url in readme
+          print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity and project sitemap")
+          PY
+      - name: Verify published edition and ping project-scoped IndexNow
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re, time, urllib.error, urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          
+          base = "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/"
+          # Reuse the pre-existing public root-of-project verification file; never log the key.
+          keys = []
+          for path in Path(".").glob("*.txt"):
+              if re.fullmatch(r"[a-fA-F0-9]{32}", path.stem) and path.read_text(encoding="utf-8").strip() == path.stem:
+                  keys.append(path)
+          if len(keys) != 1:
+              raise SystemExit("IndexNow configuration missing or ambiguous; no submission sent")
+          key_file = keys[0]
+          key = key_file.stem
+          paths = ["", "data/benchmarks-2026/", "data/benchmarks-2026.json", "data/benchmarks-2026.csv"]
+          urls = [base + path for path in paths]
+          json_bytes = Path("data/benchmarks-2026.json").read_bytes()
+          csv_bytes = Path("data/benchmarks-2026.csv").read_bytes()
+          edition = json.loads(json_bytes)["synthetic_dataset"]["dataset_version"]
+          
+          class Canonical(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "link" and "canonical" in attrs.get("rel", "").split():
+                      self.links.append(attrs.get("href"))
+          
+          def fetch(path):
+              req = urllib.request.Request(base + path, headers={"User-Agent":"QuoteShield-Benchmark-Dataset/1.0", "Cache-Control":"no-cache"})
+              with urllib.request.urlopen(req, timeout=15) as result:
+                  assert result.status == 200 and result.geturl().startswith(base)
+                  return result.read()
+          
+          for attempt in range(24):
+              try:
+                  # Match the checked-out version, not an earlier cached Pages deployment.
+                  assert fetch(key_file.name).decode("utf-8").strip() == key
+                  assert json.loads(fetch(paths[2])) == json.loads(json_bytes)
+                  assert fetch(paths[3]) == csv_bytes
+                  landing = fetch(paths[1]).decode("utf-8")
+                  parser = Canonical()
+                  parser.feed(landing)
+                  assert parser.links == [urls[1]]
+                  assert edition in landing and "synthetic" in landing.lower() and "CC BY 4.0" in landing
+                  assert urls[2] in landing and urls[3] in landing
+                  assert urls[1] in fetch("").decode("utf-8")
+                  locations = {x.text for x in ET.fromstring(fetch("sitemap.xml")).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+                  assert {urls[0], urls[1], urls[2]}.issubset(locations) and all(url.startswith(base) for url in locations)
+                  print("PASS: live project key, exact JSON and CSV, canonical landing, homepage link and sitemap")
+                  break
+              except (OSError, ValueError, AssertionError, KeyError, ET.ParseError) as error:
+                  print("Waiting on Pages deployment:", type(error).__name__)
+                  if attempt == 23:
+                      raise SystemExit("Live verification timed out; no IndexNow submission sent")
+                  time.sleep(10)
+          
+          payload = json.dumps({"host":"aoktaykilinc.github.io","key":key,"keyLocation":base + key_file.name,"urlList":urls}).encode("utf-8")
+          request = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"QuoteShield-Benchmark-Dataset/1.0"}, method="POST")
+          try:
+              with urllib.request.urlopen(request, timeout=20) as result:
+                  status = result.status
+          except urllib.error.HTTPError as error:
+              raise SystemExit("IndexNow rejected submission: HTTP " + str(error.code))
+          if status not in (200, 202):
+              raise SystemExit("Unexpected IndexNow response: HTTP " + str(status))
+          print("IndexNow response:", status)
+          print("Submitted project URLs:", *urls, sep="\n")
+          print("200 = received; 202 = key verification pending. Neither is confirmed indexing.")
+          PY
