@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embeddable repair-quote sanity checker | Auto Repair Cost Benchmarks</title>
+  <meta name="description" content="Free, embeddable shop-supplies and labor-overlap checker using 20 synthetic repair scenarios. USD illustrative references and CAD quote arithmetic.">
+  <link rel="canonical" href="https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/widgets/embed-demo.html">
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; color:#183345; background:#edf3f4; font:16px/1.55 system-ui,sans-serif; }
+    main { max-width:860px; padding:24px 16px 48px; margin:auto; }
+    a { color:#075d78; }
+    h1 { margin:18px 0 8px; font-size:clamp(27px,5vw,40px); line-height:1.12; letter-spacing:-.02em; }
+    h2 { font-size:21px; margin:0 0 8px; }
+    p { margin:0 0 14px; }
+    .intro { max-width:65ch; }
+    .embed { background:#fff; border:1px solid #c8d6dd; border-radius:14px; padding:20px; margin-top:20px; }
+    textarea { display:block; font:14px/1.5 ui-monospace,monospace; width:100%; min-height:130px; resize:vertical; border:1px solid #9aafb9; border-radius:8px; padding:10px; color:#183345; background:#f7fafb; }
+    button { font:inherit; font-weight:600; color:white; background:#106878; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; margin:12px 0 6px; }
+    :focus-visible { outline:3px solid #168c8a; outline-offset:3px; }
+    .small { font-size:14px; color:#3e5868; }
+  </style>
+  <script src="quote-sanity-widget.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Breadcrumb"><a href="../">Auto Repair Cost Benchmarks</a></nav>
+    <h1>Embed a repair-quote sanity checker</h1>
+    <p class="intro">Help readers understand shop-supplies fees and shared labor in an itemized repair estimate. Select one of 20 hypothetical bundled repair scenarios; no quote upload, account, or paid API required.</p>
+    <div data-quoteshield-widget>
+      <p>Loading the synthetic reference checker. If scripts are unavailable, see the <a href="../data/benchmarks-2026/">dataset and methodology</a>.</p>
+      <a href="https://quoteshield.seeitasone.com/try" target="_blank" rel="noopener">Powered by QuoteShield</a>
+    </div>
+    <section class="embed" aria-labelledby="embed-title">
+      <h2 id="embed-title">Copy the embed snippet</h2>
+      <p>Paste into an HTML block on your website. It supports multiple checker containers on the same page.</p>
+      <label for="embed-snippet">HTML snippet</label>
+      <textarea id="embed-snippet" data-quoteshield-snippet readonly rows="5" spellcheck="false">&lt;div data-quoteshield-widget&gt;
+  &lt;a href="https://quoteshield.seeitasone.com/try" target="_blank" rel="noopener"&gt;Powered by QuoteShield&lt;/a&gt;
+&lt;/div&gt;
+&lt;script src="https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/widgets/quote-sanity-widget.js" defer&gt;&lt;/script&gt;</textarea>
+      <button type="button" data-quoteshield-copy>Copy embed code</button>
+      <p data-quoteshield-copy-status role="status" class="small"></p>
+      <p class="small">See the <a href="https://github.com/aoktaykilinc/auto-repair-cost-benchmarks/blob/main/widgets/README.md">integration and CSP notes</a> for a sandboxed iframe alternative and attribution requirements.</p>
+    </section>
+    <section class="embed" aria-labelledby="method-title">
+      <h2 id="method-title">Scope and interpretation</h2>
+      <p>All 20 scenario figures are synthetic, illustrative reference ranges, not observed market prices, provider quotes, or vehicle-specific book labor. USD model bounds exclude taxes and separate fees; CAD mode uses only amounts you enter, with the same hypothetical hours and overlap questions. No currency conversion or Canadian dollar benchmarks.</p>
+      <p>Use the checker as an educational conversation aid, not a diagnosis or authorization decision. Confirm exact operations, part grade, fee policy, and warranty with a qualified shop. See <a href="../data/benchmarks-2026/">dataset methodology</a> and the <a href="../fee-and-overlap-calculator.html">detailed fee and overlap calculator</a>.</p>
+      <p class="small">QuoteShield original hypothetical arithmetic, adapted for this widget. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://quoteshield.seeitasone.com/try" target="_blank" rel="noopener">Powered by QuoteShield</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

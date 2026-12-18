@@ -6,6 +6,7 @@ on:
       - 'data/benchmarks-2026.json'
       - 'data/benchmarks-2026.csv'
       - 'data/README.md'
+      - 'widgets/**'
 permissions:
   contents: read
 jobs:
@@ -14,11 +15,14 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Validate synthetic dataset and sitemap
+        with:
+          fetch-depth: 0
+      - name: Validate synthetic dataset, widget and sitemap
         shell: bash
         run: |
           python3 - <<'PY'
-          import csv, json, math, re
+          import csv, json, math, re, subprocess
+          from html.parser import HTMLParser
           from pathlib import Path
           from decimal import Decimal, ROUND_FLOOR, ROUND_CEILING
           import xml.etree.ElementTree as ET
@@ -64,13 +68,45 @@ jobs:
           assert "permalink: /data/benchmarks-2026/" in readme
           for url in (base + "data/benchmarks-2026.json", base + "data/benchmarks-2026.csv", "https://quoteshield.seeitasone.com/try", "https://apps.apple.com/app/id6829528970", "https://creativecommons.org/licenses/by/4.0/"):
               assert url in readme
-          print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity and project sitemap")
+          demo = "widgets/embed-demo.html"
+          assert base + demo in locations
+          assert base + demo in Path("README.md").read_text(encoding="utf-8")
+          js = Path("widgets/quote-sanity-widget.js")
+          subprocess.run(["node", "--check", str(js)], check=True)
+          snapshot = json.loads(re.search(r"^  const FALLBACK = (.+);$", js.read_text(encoding="utf-8"), re.M).group(1))
+          assert snapshot["synthetic_dataset"] == {k: metadata[k] for k in snapshot["synthetic_dataset"]}
+          assert snapshot["operations"] == [{k: row[k] for k in snap} for row, snap in zip(rows, snapshot["operations"])]
+          assert len(snapshot["operations"]) == len(rows)
+          class Demo(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canonicals, self.scripts = [], []
+                  self.container = self.snippet = self.attribution = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "link" and "canonical" in attrs.get("rel", "").split():
+                      self.canonicals.append(attrs.get("href"))
+                  if tag == "script":
+                      self.scripts.append(attrs.get("src"))
+                  if "data-quoteshield-widget" in attrs:
+                      self.container = True
+                  if tag == "textarea" and "data-quoteshield-snippet" in attrs:
+                      self.snippet = True
+                  if tag == "a" and attrs.get("href") == "https://quoteshield.seeitasone.com/try" and "noopener" in attrs.get("rel", "").split():
+                      self.attribution = True
+          parser = Demo()
+          parser.feed(Path(demo).read_text(encoding="utf-8"))
+          assert parser.canonicals == [base + demo] and parser.scripts == ["quote-sanity-widget.js"]
+          assert parser.container and parser.snippet and parser.attribution
+          print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity, widget snapshot/JS/HTML and project sitemap")
           PY
       - name: Verify published edition and ping project-scoped IndexNow
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, re, time, urllib.error, urllib.request
+          import json, os, re, subprocess, time, urllib.error, urllib.request
           from html.parser import HTMLParser
           from pathlib import Path
           import xml.etree.ElementTree as ET
@@ -87,6 +123,19 @@ jobs:
           key = key_file.stem
           paths = ["", "data/benchmarks-2026/", "data/benchmarks-2026.json", "data/benchmarks-2026.csv"]
           urls = [base + path for path in paths]
+          demo = "widgets/embed-demo.html"
+          script = "widgets/quote-sanity-widget.js"
+          before = os.environ.get("BEFORE_SHA", "")
+          if re.fullmatch(r"[a-fA-F0-9]{40}", before) and before != "0" * 40:
+              changed = subprocess.check_output(["git", "diff", "--name-only", before, "HEAD"], text=True).splitlines()
+          else:
+              changed = paths[1:] + [demo, script]
+          submit_paths = [""]
+          if any(path.startswith("data/") for path in changed):
+              submit_paths += paths[1:]
+          if any(path.startswith("widgets/") for path in changed):
+              submit_paths.append(demo)
+          submit_urls = [base + path for path in submit_paths]
           json_bytes = Path("data/benchmarks-2026.json").read_bytes()
           csv_bytes = Path("data/benchmarks-2026.csv").read_bytes()
           edition = json.loads(json_bytes)["synthetic_dataset"]["dataset_version"]
@@ -120,8 +169,15 @@ jobs:
                   assert urls[2] in landing and urls[3] in landing
                   assert urls[1] in fetch("").decode("utf-8")
                   locations = {x.text for x in ET.fromstring(fetch("sitemap.xml")).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-                  assert {urls[0], urls[1], urls[2]}.issubset(locations) and all(url.startswith(base) for url in locations)
-                  print("PASS: live project key, exact JSON and CSV, canonical landing, homepage link and sitemap")
+                  assert {urls[0], urls[1], urls[2], base + demo}.issubset(locations) and all(url.startswith(base) for url in locations)
+                  assert fetch(script) == Path(script).read_bytes()
+                  live_demo = fetch(demo)
+                  assert live_demo == Path(demo).read_bytes()
+                  demo_parser = Canonical()
+                  demo_parser.feed(live_demo.decode("utf-8"))
+                  assert demo_parser.links == [base + demo]
+                  assert base + demo in fetch("").decode("utf-8")
+                  print("PASS: live project key, exact JSON/CSV/widget assets, canonical pages, homepage links and sitemap")
                   break
               except (OSError, ValueError, AssertionError, KeyError, ET.ParseError) as error:
                   print("Waiting on Pages deployment:", type(error).__name__)
@@ -129,7 +185,7 @@ jobs:
                       raise SystemExit("Live verification timed out; no IndexNow submission sent")
                   time.sleep(10)
           
-          payload = json.dumps({"host":"aoktaykilinc.github.io","key":key,"keyLocation":base + key_file.name,"urlList":urls}).encode("utf-8")
+          payload = json.dumps({"host":"aoktaykilinc.github.io","key":key,"keyLocation":base + key_file.name,"urlList":submit_urls}).encode("utf-8")
           request = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"QuoteShield-Benchmark-Dataset/1.0"}, method="POST")
           try:
               with urllib.request.urlopen(request, timeout=20) as result:
@@ -139,6 +195,6 @@ jobs:
           if status not in (200, 202):
               raise SystemExit("Unexpected IndexNow response: HTTP " + str(status))
           print("IndexNow response:", status)
-          print("Submitted project URLs:", *urls, sep="\n")
+          print("Submitted project URLs:", *submit_urls, sep="\n")
           print("200 = received; 202 = key verification pending. Neither is confirmed indexing.")
           PY
