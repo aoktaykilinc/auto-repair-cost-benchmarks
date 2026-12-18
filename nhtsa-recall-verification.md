@@ -7,6 +7,8 @@ permalink: /nhtsa-recall-verification/
 
 # Verify Safety Recalls Before Paying for a Repair
 
+> **Looking for an NHTSA recall check in Canada?** [Open the free recall checker]({{ '/recall-checker.html' | relative_url }}) to screen U.S. NHTSA API campaigns by year, make and model. For Canadian-market vehicles, use [Transport Canada's recall resources](https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/vehicle-recalls) and follow its manufacturer directory to the Canadian VIN lookup for open-recall confirmation. The U.S. screening result is not proof of Canadian VIN eligibility.
+
 **Scope:** U.S. NHTSA and Transport Canada safety-recall verification for passenger vehicles and light trucks.  
 **Last source review:** 2026-12-06.  
 **Related guides:** [Repository overview](README.md) · [Estimate line-item glossary](estimate-line-item-glossary.md) · [Overlapping labor pairs](overlapping-labor-pairs.md)
