@@ -22,6 +22,7 @@ This repository explains labor allowances, shared teardown, parts pricing, addit
 
 | Guide | What it covers |
 | --- | --- |
+| [Five auto repair questions: fees, brake fluid, ADAS, timing belts and parts](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/faq-repair-questions.html) | Answer-first FAQ with advisor verification questions, synthetic USD scenarios and local CAD quote interpretation; no CAD price ranges or conversion. |
 | [OEM vs. aftermarket parts price & warranty comparator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/oem-vs-aftermarket-parts-guide.html) | Compare same-scope USD/CAD installed totals, parts-price ratios and written parts/labor warranty terms; attributed price context and no upload. |
 | [Used-car PPI negotiation checklist](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html) | Private printable worksheet: separate safety-critical findings from inspector-confirmed deferred maintenance, calculate a repair-credit request using local USD/CAD quotes or explicitly synthetic USD bounds; no CAD reference prices or conversion. |
 | [PPI repair negotiation calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-repair-negotiation-calculator.html) | Itemized safety, near-term and routine repairs; repair-adjusted offer arithmetic in USD/CAD. |

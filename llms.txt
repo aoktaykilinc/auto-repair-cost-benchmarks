@@ -7,6 +7,8 @@ Maintainer: Founder of QuoteShield: Auto Repair Cost (disclosed commercial relat
 
 ## Published references
 
+- [Five Auto Repair Questions: Diagnostic Fees, Brake Fluid, ADAS, Timing Belts and Parts](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/faq-repair-questions.html) — Answers to common repair authorization questions, exact-scope synthetic USD references, local CAD quote interpretation, safety boundaries and written advisor checks. No CAD dollar ranges or FX conversion.
+
 - [Used-Car PPI Negotiation Checklist](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html) — Zero-dependency printable repair-credit worksheet for pre-purchase inspections. Conservative safety screening, inspector-confirmed deferred maintenance, local USD/CAD quotes or exact-scope synthetic illustrative USD bounds; no CAD ranges or conversion. Copy and print locally.
 
 - [Auto Repair Cost Benchmarks for the U.S. and Canada](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/) — Open educational reference to reading itemized auto-repair estimates, labor overlap, parts, diagnostic fees, and safety recalls for USD and CAD.

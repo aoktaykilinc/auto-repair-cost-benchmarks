@@ -8,6 +8,7 @@ on:
       - 'data/README.md'
       - 'widgets/**'
       - 'ppi-negotiation-checklist.html'
+      - 'faq-repair-questions.html'
 permissions:
   contents: read
 jobs:
@@ -18,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Validate synthetic dataset, widget, PPI worksheet and sitemap
+      - name: Validate synthetic dataset, widget, PPI worksheet, FAQ hub and sitemap
         shell: bash
         run: |
           python3 - <<'PY'
@@ -61,7 +62,7 @@ jobs:
                   parsed = json.loads(csv_row[field]) if isinstance(value, (dict, bool, int)) else csv_row[field]
                   assert parsed == value, (op, field)
           locations = [x.text for x in ET.parse("sitemap.xml").getroot().findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-          assert len(locations) == len(set(locations)) == 33
+          assert len(locations) == len(set(locations)) == 34
           assert all(url.startswith(base) for url in locations)
           assert {base, base + "data/benchmarks-2026/", base + "data/benchmarks-2026.json"}.issubset(locations)
           assert base + "data/benchmarks-2026/" in Path("README.md").read_text(encoding="utf-8")
@@ -144,7 +145,69 @@ jobs:
           scripts = [body for kind, _, body in worksheet.blocks if kind == "text/javascript"]
           assert len(scripts) == 1
           subprocess.run(["node", "--check"], input=scripts[0], text=True, check=True)
-          print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity, widget and PPI snapshots/JS/HTML, 33-URL project sitemap")
+          faq_page = "faq-repair-questions.html"
+          assert locations.count(base + faq_page) == 1
+          for name in ("README.md", "llms.txt"):
+              assert base + faq_page in Path(name).read_text(encoding="utf-8")
+          class FAQHub(Worksheet):
+              def __init__(self):
+                  super().__init__()
+                  self.questions, self.answers, self.scenarios = [], [], {}
+                  self.capture = None
+                  self.row = None
+                  self.cell = None
+              def handle_starttag(self, tag, attrs):
+                  super().handle_starttag(tag, attrs)
+                  attrs = dict(attrs)
+                  if tag == "h2" and "data-faq-question" in attrs:
+                      self.capture = (self.questions, [])
+                  if tag == "p" and "data-faq-answer" in attrs:
+                      self.capture = (self.answers, [])
+                  if tag == "tr" and "data-operation-id" in attrs:
+                      self.row = attrs["data-operation-id"]
+                      assert self.row not in self.scenarios
+                      self.scenarios[self.row] = []
+                  if self.row and tag in ("th", "td"):
+                      self.cell = []
+              def handle_data(self, data):
+                  super().handle_data(data)
+                  if self.capture:
+                      self.capture[1].append(data)
+                  if self.cell is not None:
+                      self.cell.append(data)
+              def handle_endtag(self, tag):
+                  super().handle_endtag(tag)
+                  if tag in ("h2", "p") and self.capture:
+                      target, parts = self.capture
+                      target.append("".join(parts).strip())
+                      self.capture = None
+                  if self.row and tag in ("th", "td"):
+                      self.scenarios[self.row].append("".join(self.cell).strip())
+                      self.cell = None
+                  if tag == "tr":
+                      self.row = None
+          hub = FAQHub()
+          hub.feed(Path(faq_page).read_text(encoding="utf-8"))
+          hub.close()
+          assert hub.canonicals == [base + faq_page]
+          assert {"https://quoteshield.seeitasone.com/try", "https://apps.apple.com/app/id6829528970"} <= hub.links
+          assert len(hub.blocks) == 1 and hub.blocks[0][0] == "application/ld+json"
+          hub_schema = json.loads(hub.blocks[0][2])
+          assert hub_schema["@context"] == "https://schema.org" and hub_schema["@type"] == "FAQPage"
+          assert hub_schema["url"] == base + faq_page
+          entities = hub_schema["mainEntity"]
+          assert len(entities) == len(hub.questions) == len(hub.answers) == 5
+          for entity, question, answer in zip(entities, hub.questions, hub.answers):
+              assert entity == {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
+          expected_ids = {"check-engine-scan-targeted-test", "rear-brakes-fluid-exchange", "timing-belt-water-pump-kit"}
+          assert set(hub.scenarios) == expected_ids
+          for row in rows:
+              if row["operation_id"] not in expected_ids:
+                  continue
+              hours = row["typical_labor_hours_range"]
+              expected = [row["operation_label"], f'{hours["min"]:g}–{hours["max"]:g}', f'${row["usd_range_min"]:,}–${row["usd_range_max"]:,}', "No CAD range; obtain local same-scope quote."]
+              assert hub.scenarios[row["operation_id"]] == expected, row["operation_id"]
+          print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity, widget/PPI snapshots, FAQ schema and dataset parity, 34-URL project sitemap")
           PY
       - name: Verify published edition and ping project-scoped IndexNow
         env:
@@ -172,11 +235,12 @@ jobs:
           demo = "widgets/embed-demo.html"
           script = "widgets/quote-sanity-widget.js"
           checklist = "ppi-negotiation-checklist.html"
+          faq_page = "faq-repair-questions.html"
           before = os.environ.get("BEFORE_SHA", "")
           if re.fullmatch(r"[a-fA-F0-9]{40}", before) and before != "0" * 40:
               changed = subprocess.check_output(["git", "diff", "--name-only", before, "HEAD"], text=True).splitlines()
           else:
-              changed = paths[1:] + [demo, script, checklist]
+              changed = paths[1:] + [demo, script, checklist, faq_page]
           submit_paths = [""]
           if any(path.startswith("data/") for path in changed):
               submit_paths += paths[1:]
@@ -184,6 +248,8 @@ jobs:
               submit_paths.append(demo)
           if checklist in changed:
               submit_paths.append(checklist)
+          if faq_page in changed:
+              submit_paths.append(faq_page)
           submit_urls = [base + path for path in submit_paths]
           json_bytes = Path("data/benchmarks-2026.json").read_bytes()
           csv_bytes = Path("data/benchmarks-2026.csv").read_bytes()
@@ -218,7 +284,7 @@ jobs:
                   assert urls[2] in landing and urls[3] in landing
                   assert urls[1] in fetch("").decode("utf-8")
                   locations = {x.text for x in ET.fromstring(fetch("sitemap.xml")).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-                  assert len(locations) == 33 and {urls[0], urls[1], urls[2], base + demo, base + checklist}.issubset(locations) and all(url.startswith(base) for url in locations)
+                  assert len(locations) == 34 and {urls[0], urls[1], urls[2], base + demo, base + checklist, base + faq_page}.issubset(locations) and all(url.startswith(base) for url in locations)
                   assert fetch(script) == Path(script).read_bytes()
                   live_demo = fetch(demo)
                   assert live_demo == Path(demo).read_bytes()
@@ -232,7 +298,14 @@ jobs:
                   checklist_parser.feed(live_checklist.decode("utf-8"))
                   assert checklist_parser.links == [base + checklist]
                   assert base + checklist in fetch("").decode("utf-8")
-                  print("PASS: live project key, exact JSON/CSV/widget/PPI assets, canonical pages, homepage links and 33-URL sitemap")
+                  live_faq = fetch(faq_page)
+                  assert live_faq == Path(faq_page).read_bytes()
+                  faq_parser = Canonical()
+                  faq_parser.feed(live_faq.decode("utf-8"))
+                  assert faq_parser.links == [base + faq_page]
+                  assert base + faq_page in fetch("").decode("utf-8")
+                  assert base + faq_page in fetch("llms.txt").decode("utf-8")
+                  print("PASS: live project key, exact JSON/CSV/widget/PPI/FAQ assets, canonical pages, homepage and llms.txt links and 34-URL sitemap")
                   break
               except (OSError, ValueError, AssertionError, KeyError, ET.ParseError) as error:
                   print("Waiting on Pages deployment:", type(error).__name__)
