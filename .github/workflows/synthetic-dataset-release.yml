@@ -9,6 +9,18 @@ on:
       - 'widgets/**'
       - 'ppi-negotiation-checklist.html'
       - 'faq-repair-questions.html'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'widgets/**'
+      - 'ppi-negotiation-checklist.html'
+      - 'faq-repair-questions.html'
+      - '_layouts/default.html'
+      - '_config.yml'
+      - 'llms.txt'
+      - 'sitemap.xml'
+      - '.github/workflows/synthetic-dataset-release.yml'
 permissions:
   contents: read
 jobs:
@@ -62,9 +74,27 @@ jobs:
                   parsed = json.loads(csv_row[field]) if isinstance(value, (dict, bool, int)) else csv_row[field]
                   assert parsed == value, (op, field)
           locations = [x.text for x in ET.parse("sitemap.xml").getroot().findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-          assert len(locations) == len(set(locations)) == 34
-          assert all(url.startswith(base) for url in locations)
-          assert {base, base + "data/benchmarks-2026/", base + "data/benchmarks-2026.json"}.issubset(locations)
+          assert locations and len(locations) == len(set(locations)), "Empty or duplicate sitemap locations"
+          assert all(url and url.startswith(base) and "#" not in url and "?" not in url for url in locations)
+          required_paths = ("", "nhtsa-recall-verification/", "data/benchmarks-2026/", "data/benchmarks-2026.json",
+                            "fee-and-overlap-calculator.html", "api/v1/repair-benchmarks-2026.json",
+                            "ppi-repair-negotiation-calculator.html", "adas-calibration-cost-guide.html",
+                            "oem-vs-aftermarket-parts-guide.html", "widgets/embed-demo.html",
+                            "ppi-negotiation-checklist.html", "faq-repair-questions.html")
+          assert {base + path for path in required_paths}.issubset(locations)
+          discovery = Path("llms.txt").read_text(encoding="utf-8")
+          discovery_links = set(re.findall(r"\]\((https?://[^)]+)\)", discovery))
+          assert set(locations) <= discovery_links, "A sitemap resource is missing from llms.txt"
+          assert r"\n\n" not in discovery, "Literal escaped newlines in llms.txt"
+          layout = Path("_layouts/default.html").read_text(encoding="utf-8")
+          graph = json.loads(re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', layout, re.S).group(1))["@graph"]
+          app_id = "https://quoteshield.seeitasone.com/#software-application"
+          assert [node["@id"] for node in graph if node["@type"] == "SoftwareApplication"] == [app_id]
+          assert [node["about"]["@id"] for node in graph if node["@type"] == "WebSite"] == [app_id]
+          queue_path = "docs/pr29-reply-queue-2026.md"
+          assert re.search(r"(?m)^  - " + re.escape(queue_path) + r"$", Path("_config.yml").read_text(encoding="utf-8"))
+          assert queue_path not in discovery and all("pr29-reply-queue-2026" not in url for url in locations)
+          assert "posting status: HOLD for every record" in Path(queue_path).read_text(encoding="utf-8")
           assert base + "data/benchmarks-2026/" in Path("README.md").read_text(encoding="utf-8")
           readme = Path("data/README.md").read_text(encoding="utf-8")
           assert "permalink: /data/benchmarks-2026/" in readme
@@ -207,9 +237,11 @@ jobs:
               hours = row["typical_labor_hours_range"]
               expected = [row["operation_label"], f'{hours["min"]:g}–{hours["max"]:g}', f'${row["usd_range_min"]:,}–${row["usd_range_max"]:,}', "No CAD range; obtain local same-scope quote."]
               assert hub.scenarios[row["operation_id"]] == expected, row["operation_id"]
-          print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity, widget/PPI snapshots, FAQ schema and dataset parity, 34-URL project sitemap")
+          print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity, widget/PPI snapshots, FAQ schema and dataset parity, project sitemap and discovery parity", len(locations), "URLs")
           PY
       - name: Verify published edition and ping project-scoped IndexNow
+        # Pull requests run only offline validation: never submit URLs or wait for production.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           BEFORE_SHA: ${{ github.event.before }}
         shell: bash
@@ -283,8 +315,12 @@ jobs:
                   assert edition in landing and "synthetic" in landing.lower() and "CC BY 4.0" in landing
                   assert urls[2] in landing and urls[3] in landing
                   assert urls[1] in fetch("").decode("utf-8")
-                  locations = {x.text for x in ET.fromstring(fetch("sitemap.xml")).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-                  assert len(locations) == 34 and {urls[0], urls[1], urls[2], base + demo, base + checklist, base + faq_page}.issubset(locations) and all(url.startswith(base) for url in locations)
+                  locations = [x.text for x in ET.fromstring(fetch("sitemap.xml")).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+                  expected_locations = [x.text for x in ET.parse("sitemap.xml").getroot().findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+                  assert locations and len(locations) == len(set(locations))
+                  assert set(locations) == set(expected_locations) and len(expected_locations) == len(set(expected_locations))
+                  assert {urls[0], urls[1], urls[2], base + demo, base + checklist, base + faq_page}.issubset(locations)
+                  assert all(url and url.startswith(base) for url in locations)
                   assert fetch(script) == Path(script).read_bytes()
                   live_demo = fetch(demo)
                   assert live_demo == Path(demo).read_bytes()
@@ -305,7 +341,7 @@ jobs:
                   assert faq_parser.links == [base + faq_page]
                   assert base + faq_page in fetch("").decode("utf-8")
                   assert base + faq_page in fetch("llms.txt").decode("utf-8")
-                  print("PASS: live project key, exact JSON/CSV/widget/PPI/FAQ assets, canonical pages, homepage and llms.txt links and 34-URL sitemap")
+                  print("PASS: live project key, exact JSON/CSV/widget/PPI/FAQ assets, canonical pages, homepage and llms.txt links and matching sitemap", len(locations), "URLs")
                   break
               except (OSError, ValueError, AssertionError, KeyError, ET.ParseError) as error:
                   print("Waiting on Pages deployment:", type(error).__name__)
