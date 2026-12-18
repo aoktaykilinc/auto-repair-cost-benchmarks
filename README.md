@@ -143,3 +143,7 @@ Original text and original illustrative tables in this repository are offered un
 ## Open 2026 dataset and calculator
 
 Use the [free repair estimate calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) for client-side USD/CAD parts, labor and fee arithmetic and neutral shared-labor prompts. Download the [machine-readable 2026 benchmark dataset](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026.json) (JSON; original editorial compilation licensed under CC BY 4.0 with attribution to QuoteShield, https://quoteshield.seeitasone.com/). See the [synthetic 2026 dataset methodology and CSV](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026/). Its screening-hour ranges and new synthetic USD scenarios are **not universal book times or statistically derived national price benchmarks**. The calculator does not upload data or determine whether a quote is fair.
+
+## Operator draft queue (not a consumer guide)
+
+[PR #29 reply queue — internal/operator draft](https://github.com/aoktaykilinc/auto-repair-cost-benchmarks/blob/main/docs/pr29-reply-queue-2026.md) — unverified scenario templates and a human-review checklist only; no live leads or authorized replies. The repository is public; do not store private thread records or unredacted estimates here. This draft is excluded from the generated Pages site and is not a discovery/sitemap entry.

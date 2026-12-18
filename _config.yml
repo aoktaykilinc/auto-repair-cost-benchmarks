@@ -17,3 +17,7 @@ defaults:
       type: pages
     values:
       layout: default
+
+# Operator templates are repository-only, not generated Pages content.
+exclude:
+  - docs/pr29-reply-queue-2026.md
