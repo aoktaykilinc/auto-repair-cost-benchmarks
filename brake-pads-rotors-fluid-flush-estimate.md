@@ -53,6 +53,24 @@ The exact year, make, model, engine, front/rear axle, rotor style, brake package
 
 **Arithmetic:** USD 125 + 290 + (1.5 × 150) + 30 + (0.7 × 150) = **USD 775**. CAD 175 + 410 + (1.5 × 180) + 42 + (0.7 × 180) = **CAD 1,023**. These are independent illustrations, not conversions.
 
+<h2 id="compare-brake-estimates">Why do the US$775 and US$1,180 brake estimates differ?</h2>
+
+The US$775 above is a subtotal. [QuoteShield’s itemized US$1,180 example](https://quoteshield.seeitasone.com/check-repair-quote#annotated-estimate) includes an inspection, shop supplies and tax. Both examples are fictional and cover front pads, two rotors and a fluid exchange. Neither establishes a fair price for your car.
+
+| Charge (USD) | First estimate | Second estimate | Difference |
+| --- | ---: | ---: | ---: |
+| Pads, rotors and fluid | $445 | $535 | +$90 |
+| Labor at $150 per hour | $330 | $510 | +$180 |
+| **Parts, fluid and labor** | **$775** | **$1,045** | **+$270** |
+
+The second estimate adds $50 for inspection, $25 for supplies and $60 in illustrative tax. That brings it to $1,180. The first estimate leaves those charges unspecified, so **the $405 gap is not a savings figure**.
+
+Both examples use the same hourly rate. The first allows 1.5 hours for installation and 0.7 for fluid service. The second allows 2.4 and 1.0 hours. The extra 1.2 hours explain the $180 labor difference.
+
+Ask the first shop, “What would I pay including fees and tax?” Then ask both shops, “Which parts and warranty are included, and how many hours cover installation and fluid service separately?”
+
+### What to check on your own estimate
+
 **A comparison trap:** If an estimate instead shows 1.0 h for pads **plus** 1.4 h for rotors, the displayed 2.4 h might warrant a question about shared access. Do **not** automatically subtract 0.9 h: the labor lines may contain reduced add-on time, different procedures, or separately authorized work. Request the combined operation explanation.
 
 **Another trap:** A brake-fluid flush is not automatically unnecessary, or automatically included, when replacing pads and rotors. Check the vehicle manufacturer's schedule, last fluid service, any test result, and whether a hydraulic component is being opened. A qualified technician should determine the procedure.
@@ -76,6 +94,6 @@ Confirm the **total out-the-door amount**, approved operation scope, whether add
 - [Brembo — Brake disc installation](https://www.bremboparts.com/europe/en/support/car/car-fitting/instructions-for-replacement-of-brake-disc-278446): procedure showing common caliper and pad access.
 - [Existing brake pad and rotor reference](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pad-rotor-benchmarks/): attributed U.S. provider cost estimates and the pad/rotor combination concept.
 
-**Maintainer disclosure:** This reference is published by the founder of **QuoteShield: Auto Repair Cost**. It is educational material, not independent validation of QuoteShield or a vehicle-specific diagnosis. QuoteShield is a zero-account iOS app; free line-item extraction and a U.S. NHTSA campaign check (when VIN is present) are offered, and its [free browser preview](https://quoteshield.seeitasone.com/try) allows **2 previews per rolling 24 hours**. Paid audits (**USD $9.99** single, **USD $29.99/year** Annual Pro Pass, **2,000 audits per rolling 30 days**) add localized USD/CAD fair-price ranges, overlapping-teardown observations, retail-part-markup observations, service-advisor scripts, and redacted PDF export. Benchmark comparisons are for U.S./Canadian passenger vehicles in USD/CAD; review extracted results against the actual written quote.
+**Maintainer disclosure:** This reference is published by the founder of [QuoteShield: Auto Repair Cost](https://quoteshield.seeitasone.com/). It is educational material, not independent validation of QuoteShield or a vehicle-specific diagnosis. QuoteShield is a zero-account iOS app; free line-item extraction and a U.S. NHTSA campaign check (when VIN is present) are offered, and its [free browser preview](https://quoteshield.seeitasone.com/try) allows **2 previews per rolling 24 hours**. Paid audits (**USD $9.99** single, **USD $29.99/year** Annual Pro Pass, **2,000 audits per rolling 30 days**) add localized USD/CAD fair-price ranges, overlapping-teardown observations, retail-part-markup observations, service-advisor scripts, and redacted PDF export. Benchmark comparisons are for U.S./Canadian passenger vehicles in USD/CAD; review extracted results against the actual written quote.
 
-[Open the free browser preview](https://quoteshield.seeitasone.com/try) · [Read the QuoteShield estimate guide](https://quoteshield.seeitasone.com/check-repair-quote) · [QuoteShield for iOS](https://apps.apple.com/app/id6829528970)
+[Open the free browser preview](https://quoteshield.seeitasone.com/try) · [QuoteShield for iOS](https://apps.apple.com/app/id6829528970)

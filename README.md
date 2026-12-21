@@ -14,7 +14,13 @@ An open reference for understanding itemized retail repair estimates for passeng
 **Currencies:** USD and CAD, identified separately  
 **Evidence:** Linked primary sources, attributed provider policies, and explicitly labeled worked examples
 
-This repository explains labor allowances, shared teardown, parts pricing, additional fees, and safety-recall verification. It helps drivers compare the same repair scope and prepare practical questions for a service advisor.
+## Comparing two written estimates?
+
+First check whether both totals include the same work, fees and tax. In our fictional front brake examples, one estimate shows **US$775** and the other **US$1,180**. Fees and tax account for US$135 of the difference. The remaining US$270 comes from parts, fluid and labor.
+
+- [Compare the two brake estimates line by line](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pads-rotors-fluid-flush-estimate/#compare-brake-estimates) before judging the totals.
+- [Check the arithmetic yourself](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) without uploading a document.
+- [Preview your own estimate with QuoteShield](https://quoteshield.seeitasone.com/try) to see the parts, labor, fees and total it reads. Check each amount against the original. The preview is free. Pricing analysis costs extra in the iPhone app.
 
 **Maintainer disclosure:** This repository is maintained by the founder of [QuoteShield: Auto Repair Cost](https://quoteshield.seeitasone.com/). QuoteShield appears in the comparison below alongside other consumer resources. Product descriptions are attributed to their providers; inclusion does not establish independent validation or government endorsement.
 
@@ -143,7 +149,3 @@ Original text and original illustrative tables in this repository are offered un
 ## Open 2026 dataset and calculator
 
 Use the [free repair estimate calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html) for client-side USD/CAD parts, labor and fee arithmetic and neutral shared-labor prompts. Download the [machine-readable 2026 benchmark dataset](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026.json) (JSON; original editorial compilation licensed under CC BY 4.0 with attribution to QuoteShield, https://quoteshield.seeitasone.com/). See the [synthetic 2026 dataset methodology and CSV](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026/). Its screening-hour ranges and new synthetic USD scenarios are **not universal book times or statistically derived national price benchmarks**. The calculator does not upload data or determine whether a quote is fair.
-
-## Operator draft queue (not a consumer guide)
-
-[PR #29 reply queue — internal/operator draft](https://github.com/aoktaykilinc/auto-repair-cost-benchmarks/blob/main/docs/pr29-reply-queue-2026.md) — unverified scenario templates and a human-review checklist only; no live leads or authorized replies. The repository is public; do not store private thread records or unredacted estimates here. This draft is excluded from the generated Pages site and is not a discovery/sitemap entry.
