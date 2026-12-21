@@ -32,7 +32,7 @@ permalink: /ac-compressor-replacement-benchmarks/
   "name": "$1,171 Honda Civic A/C Repair Estimate — Fair Price or Aftermarket Compressor Markup?",
   "description": "A 22-second educational walkthrough of a sample USD $1,171.27 2018 Honda Civic EX 1.5T A/C repair estimate: USD $398 aftermarket compressor, illustrative USD $250–$325 comparison and calm service-advisor questions. U.S. sample; not an actual quotation or local price guarantee.",
   "thumbnailUrl": "https://i.ytimg.com/vi/70o-2HunYE0/maxresdefault.jpg",
-  "uploadDate": "2026-12-11",
+  "uploadDate": "2026-12-11T13:56:26-08:00",
   "duration": "PT22S",
   "embedUrl": "https://www.youtube.com/embed/70o-2HunYE0",
   "contentUrl": "https://www.youtube.com/watch?v=70o-2HunYE0",
