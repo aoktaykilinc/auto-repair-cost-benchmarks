@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Auto Repair Cost Benchmarks for the U.S. and Canada"
+title: "Repair Estimates (USD & CAD)"
 description: "Open educational reference to reading itemized auto-repair estimates, labor overlap, parts, diagnostic fees, and safety recalls for USD and CAD."
 permalink: /
 ---
