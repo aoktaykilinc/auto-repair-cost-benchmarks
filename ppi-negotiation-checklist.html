@@ -27,6 +27,12 @@
 <h1>Used-car PPI negotiation checklist</h1>
 <p>Turn your independent pre-purchase inspection into a repair-credit request. Select the findings that match your report, enter local written repair quotes and decide which inspector-approved maintenance to include.</p>
 <p class="warning"><strong>Safety is not negotiable.</strong> Do not defer inspector-confirmed safety-critical work. If the vehicle is unsafe, do not drive it; arrange repair or transport, or decline the purchase. A price adjustment does not make an unsafe vehicle safe. The worksheet cannot provide safety clearance.</p>
+<details>
+<summary style="cursor:pointer;padding-block:10px"><strong>Share a blank checklist with a buyer</strong></summary>
+<p>Include this link with an inspection report. It leaves out all selections, prices and notes.</p>
+<div class="row"><button id="copy-blank" type="button">Copy blank checklist link</button><span id="blank-status" role="status"></span></div>
+<p><a id="blank-link" style="overflow-wrap:anywhere" href="https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html" target="_blank" rel="noopener noreferrer">https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html</a></p>
+</details>
 <noscript><p class="warning">Enable JavaScript for the interactive worksheet. Use the linked dataset and written estimates for a manual checklist; print the safety notice and questions separately.</p></noscript>
 <section class="panel" aria-labelledby="setup-title">
 <h2 id="setup-title">1. Set your quote currency</h2>
@@ -80,7 +86,7 @@
 <p>No. Selections and arithmetic stay in the page; no report upload, account, storage or external service is required. Copy and print are initiated by you.</p>
 </section>
 </div>
-<section id="print-summary"><h1>Used-car PPI negotiation checklist</h1><pre id="print-text"></pre><p>Source: aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026/ — synthetic illustrative USD reference ranges, CC BY 4.0. No CAD benchmarks or conversion.</p></section>
+<section id="print-summary"><h1>Used-car PPI negotiation checklist</h1><pre id="print-text"></pre><p>Start a blank checklist<br><a href="https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html">https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html</a></p><p>Source: aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026/ — synthetic illustrative USD reference ranges, CC BY 4.0. No CAD benchmarks or conversion.</p></section>
 </main>
 <footer><div><a href="./">Return to benchmark guides</a> · North American passenger vehicles and light trucks · USD / CAD</div></footer>
 <script id="ppi-data" type="application/json">
@@ -168,6 +174,15 @@ function render(){
 document.addEventListener("input",render);document.addEventListener("change",render);
 by("currency").addEventListener("change",()=>{entries.forEach(e=>{e.amounts.forEach(a=>a.value="");e.mode.checked=false;});by("currency-note").textContent=by("currency").value==="CAD"?"CAD mode: enter local written CAD quotes only. No CAD reference ranges or currency conversion. Amounts and reference choices have been cleared.":"USD mode: enter local USD quotes or explicitly choose synthetic illustrative USD bounds for exact matching bundles. Amounts and reference choices have been cleared.";render();});
 by("reset").addEventListener("click",()=>{entries.forEach(e=>{e.select.checked=false;e.mode.checked=false;e.amounts.forEach(a=>a.value="");e.note.value="";if(!e.op.safety_critical)e.priority.value="unknown";});by("share").value="100";by("include-deferred").checked=false;by("copy-status").textContent="Worksheet cleared.";render();});
+by("copy-blank").addEventListener("click",async()=>{
+ const status=by("blank-status");
+ try{
+  await navigator.clipboard.writeText(by("blank-link").href);
+  status.textContent="Blank checklist link copied.";
+ }catch{
+  status.textContent="Automatic copying unavailable. Copy the link below.";
+ }
+});
 by("copy").addEventListener("click",async()=>{render();const area=by("worksheet-text");try{await navigator.clipboard.writeText(area.value);by("copy-status").textContent="Worksheet copied.";}catch{area.focus();area.select();by("copy-status").textContent="Automatic copying unavailable. The worksheet is selected; use your device’s Copy command."; }});
 by("print").addEventListener("click",()=>{render();window.print();});
 window.addEventListener("beforeprint",render);
