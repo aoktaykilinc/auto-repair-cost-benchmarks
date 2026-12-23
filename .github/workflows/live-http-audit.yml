@@ -1,4 +1,4 @@
-name: Live HTTP Step 5 audit
+name: Live HTTP Step 5 raw two-URL probe
 
 on:
   pull_request:
@@ -10,84 +10,20 @@ permissions:
   contents: read
 
 jobs:
-  live-http-audit:
+  raw-http-probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
-      - name: Run live HTTP, HTML, and crawler checks
+      - name: Capture unfiltered response headers and curl errors
         shell: bash
         run: |
-          set -euo pipefail
-
-          {
-            echo "## 1. Response headers"
-            echo
-            echo '```text'
-            urls=(
-              "https://quoteshield.seeitasone.com/try/"
-              "https://quoteshield.seeitasone.com/privacy"
-              "https://quoteshield.seeitasone.com/"
-              "http://quoteshield.seeitasone.com/"
-              "https://www.quoteshield.seeitasone.com/"
-              "https://quoteshield.seeitasone.com/v1/audit"
-              "https://quoteshield.seeitasone.com/robots.txt"
-              "https://quoteshield.seeitasone.com/sitemap.xml"
-              "https://quoteshield.seeitasone.com/llms.txt"
-              "https://quoteshield.seeitasone.com/2e0880a7cb78427ee7929b6e537c95de.txt"
-              "https://seeitasone.com/"
-              "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/d77d85b73a071e7671a0b4dc97e8beb0.txt"
-              "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/nhtsa-recall-verification"
-              "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/overlapping-labor-pairs"
-            )
-            for url in "${urls[@]}"; do
-              printf '\nURL: %s\n' "$url"
-              curl -sS -I -L --max-time 15 "$url" 2>&1 \
-                | grep -iE '^HTTP/|^location:|^content-type:|^x-robots-tag:|^cf-mitigated:' || true
-            done
-            echo '```'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
-
-          {
-            echo
-            echo "## 2. Live HTML checks"
-            echo
-            echo '```text'
-            echo 'URL: https://quoteshield.seeitasone.com/privacy'
-            curl -s --max-time 15 "https://quoteshield.seeitasone.com/privacy" \
-              | grep -iE 'canonical|trade repair|name="description"' \
-              | head -n 6 || true
-            echo
-            echo 'URL: https://quoteshield.seeitasone.com/'
-            curl -s --max-time 15 "https://quoteshield.seeitasone.com/" \
-              | grep -iE 'impressum|<footer|download-link' \
-              | head -n 15 || true
-            echo '```'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
-
-          {
-            echo
-            echo "## 3. Crawler user-agent headers"
-            echo
-            echo 'Spoofed UAs do not prove Cloudflare will not challenge real bots; these checks only show whether edge rules block these UAs.'
-            echo
-            echo '```text'
-            for url in \
-              "https://quoteshield.seeitasone.com/" \
-              "https://quoteshield.seeitasone.com/try"; do
-              printf '\nGooglebot/2.1 — %s\n' "$url"
-              curl -sS -I -L -A "Googlebot/2.1" --max-time 15 "$url" 2>&1 \
-                | grep -iE '^HTTP/|^location:|^cf-mitigated:|^content-type:' || true
-              printf '\nBingbot/2.0 — %s\n' "$url"
-              curl -sS -I -L -A "Bingbot/2.0" --max-time 15 "$url" 2>&1 \
-                | grep -iE '^HTTP/|^location:|^cf-mitigated:|^content-type:' || true
-            done
-            echo '```'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
-
-          {
-            echo
-            echo "## 4. IndexNow isolation"
-            echo
-            echo 'NOT RUN by this workflow: it performs only HTTP HEAD/GET probes and has no IndexNow endpoint, POST request, token, secret, or indexing action.'
-            echo 'The existing IndexNow push workflow is restricted to pushes on main; the synthetic-dataset-release PR path filter does not include this audit workflow file.'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          urls=(
+            "https://www.quoteshield.seeitasone.com/"
+            "https://seeitasone.com/"
+          )
+          for url in "${urls[@]}"; do
+            printf '\n===== URL: %s =====\n' "$url"
+            curl -sSL -D - -o /dev/null --max-time 15 "$url" 2>&1 || echo "EXIT=$?"
+            printf '===== END URL =====\n'
+          done
