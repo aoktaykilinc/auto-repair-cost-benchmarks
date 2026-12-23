@@ -40,12 +40,12 @@ jobs:
               "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/overlapping-labor-pairs"
             )
             for url in "${urls[@]}"; do
-              printf '\nURL: %s\n' "$$url"
-              curl -sS -I -L --max-time 15 "$$url" 2>&1 \
+              printf '\nURL: %s\n' "$url"
+              curl -sS -I -L --max-time 15 "$url" 2>&1 \
                 | grep -iE '^HTTP/|^location:|^content-type:|^x-robots-tag:|^cf-mitigated:' || true
             done
             echo '```'
-          } | tee -a "$$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
           {
             echo
@@ -62,7 +62,7 @@ jobs:
               | grep -iE 'impressum|<footer|download-link' \
               | head -n 15 || true
             echo '```'
-          } | tee -a "$$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
           {
             echo
@@ -74,15 +74,15 @@ jobs:
             for url in \
               "https://quoteshield.seeitasone.com/" \
               "https://quoteshield.seeitasone.com/try"; do
-              printf '\nGooglebot/2.1 — %s\n' "$$url"
-              curl -sS -I -L -A "Googlebot/2.1" --max-time 15 "$$url" 2>&1 \
+              printf '\nGooglebot/2.1 — %s\n' "$url"
+              curl -sS -I -L -A "Googlebot/2.1" --max-time 15 "$url" 2>&1 \
                 | grep -iE '^HTTP/|^location:|^cf-mitigated:|^content-type:' || true
-              printf '\nBingbot/2.0 — %s\n' "$$url"
-              curl -sS -I -L -A "Bingbot/2.0" --max-time 15 "$$url" 2>&1 \
+              printf '\nBingbot/2.0 — %s\n' "$url"
+              curl -sS -I -L -A "Bingbot/2.0" --max-time 15 "$url" 2>&1 \
                 | grep -iE '^HTTP/|^location:|^cf-mitigated:|^content-type:' || true
             done
             echo '```'
-          } | tee -a "$$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
           {
             echo
@@ -90,4 +90,4 @@ jobs:
             echo
             echo 'NOT RUN by this workflow: it performs only HTTP HEAD/GET probes and has no IndexNow endpoint, POST request, token, secret, or indexing action.'
             echo 'The existing IndexNow push workflow is restricted to pushes on main; the synthetic-dataset-release PR path filter does not include this audit workflow file.'
-          } | tee -a "$$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
