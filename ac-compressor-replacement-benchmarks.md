@@ -35,7 +35,6 @@ permalink: /ac-compressor-replacement-benchmarks/
   "uploadDate": "2026-12-11T13:56:26-08:00",
   "duration": "PT22S",
   "embedUrl": "https://www.youtube.com/embed/70o-2HunYE0",
-  "contentUrl": "https://www.youtube.com/watch?v=70o-2HunYE0",
   "author": {"@type": "Organization", "name": "QuoteShield", "url": "https://quoteshield.seeitasone.com/"}
 }
 </script>
