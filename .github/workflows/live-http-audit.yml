@@ -22,7 +22,7 @@ jobs:
           {
             echo "## 1. Response headers"
             echo
-            echo '``@@BT@text'
+            echo '```text'
             urls=(
               "https://quoteshield.seeitasone.com/try/"
               "https://quoteshield.seeitasone.com/privacy"
@@ -40,18 +40,18 @@ jobs:
               "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/overlapping-labor-pairs"
             )
             for url in "${urls[@]}"; do
-              printf '\nURL: %s\n' "$url"
-              curl -sS -I -L --max-time 15 "$url" 2>&1 \
+              printf '\nURL: %s\n' "$$url"
+              curl -sS -I -L --max-time 15 "$$url" 2>&1 \
                 | grep -iE '^HTTP/|^location:|^content-type:|^x-robots-tag:|^cf-mitigated:' || true
             done
-            echo '``@@BT@'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '```'
+          } | tee -a "$$GITHUB_STEP_SUMMARY"
 
           {
             echo
             echo "## 2. Live HTML checks"
             echo
-            echo '``@@BT@text'
+            echo '```text'
             echo 'URL: https://quoteshield.seeitasone.com/privacy'
             curl -s --max-time 15 "https://quoteshield.seeitasone.com/privacy" \
               | grep -iE 'canonical|trade repair|name="description"' \
@@ -61,8 +61,8 @@ jobs:
             curl -s --max-time 15 "https://quoteshield.seeitasone.com/" \
               | grep -iE 'impressum|<footer|download-link' \
               | head -n 15 || true
-            echo '``@@BT@'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '```'
+          } | tee -a "$$GITHUB_STEP_SUMMARY"
 
           {
             echo
@@ -70,19 +70,19 @@ jobs:
             echo
             echo 'Spoofed UAs do not prove Cloudflare will not challenge real bots; these checks only show whether edge rules block these UAs.'
             echo
-            echo '``@@BT@text'
+            echo '```text'
             for url in \
               "https://quoteshield.seeitasone.com/" \
               "https://quoteshield.seeitasone.com/try"; do
-              printf '\nGooglebot/2.1 — %s\n' "$url"
-              curl -sS -I -L -A "Googlebot/2.1" --max-time 15 "$url" 2>&1 \
+              printf '\nGooglebot/2.1 — %s\n' "$$url"
+              curl -sS -I -L -A "Googlebot/2.1" --max-time 15 "$$url" 2>&1 \
                 | grep -iE '^HTTP/|^location:|^cf-mitigated:|^content-type:' || true
-              printf '\nBingbot/2.0 — %s\n' "$url"
-              curl -sS -I -L -A "Bingbot/2.0" --max-time 15 "$url" 2>&1 \
+              printf '\nBingbot/2.0 — %s\n' "$$url"
+              curl -sS -I -L -A "Bingbot/2.0" --max-time 15 "$$url" 2>&1 \
                 | grep -iE '^HTTP/|^location:|^cf-mitigated:|^content-type:' || true
             done
-            echo '``@@BT@'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '```'
+          } | tee -a "$$GITHUB_STEP_SUMMARY"
 
           {
             echo
@@ -90,4 +90,4 @@ jobs:
             echo
             echo 'NOT RUN by this workflow: it performs only HTTP HEAD/GET probes and has no IndexNow endpoint, POST request, token, secret, or indexing action.'
             echo 'The existing IndexNow push workflow is restricted to pushes on main; the synthetic-dataset-release PR path filter does not include this audit workflow file.'
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$$GITHUB_STEP_SUMMARY"
