@@ -90,6 +90,6 @@ Use a professional technician and vehicle-specific repair instructions. Incorrec
 
 ## Related resource and maintainer disclosure
 
-This independent educational repository is maintained by the founder of **QuoteShield: Auto Repair Cost**. The requested canonical companion page is [**Mechanic estimate questions and shared-labor checks**](https://quoteshield.seeitasone.com/mechanic-overcharge-guide). Further explanations are in [Overlapping labor pairs](overlapping-labor-pairs.md). QuoteShield's comparative price-range scope concerns **USD/CAD** estimates; any automated extraction and suggested questions should be checked against the original estimate and qualified advice.
+Maintained by QuoteShield's founder. Related guide: [Mechanic estimate questions and shared-labor checks](https://quoteshield.seeitasone.com/mechanic-overcharge-guide). Further explanations are in [Overlapping labor pairs](overlapping-labor-pairs.md). QuoteShield's comparative price-range scope concerns **USD/CAD** estimates; any automated extraction and suggested questions should be checked against the original estimate and qualified advice.
 
 **Evidence/reuse note:** The sources describe component relationships, published provider costs, and manufacturers' kit contents. **They do not validate the hypothetical 4.0/4.0/3.5-hour example or the assumed shop rates**. The review does not reproduce proprietary labor tables. See the [README](README.md) for editorial methodology, correction policy and license.

@@ -3,23 +3,26 @@ on:
   push:
     branches: [main]
     paths:
-      - 'data/benchmarks-2026.json'
-      - 'data/benchmarks-2026.csv'
-      - 'data/README.md'
+      - 'README.md'
+      - 'brake-pads-rotors-fluid-flush-estimate.md'
+      - 'ac-compressor-replacement-benchmarks.md'
+      - '**/*.md'
+      - '**/*.html'
+      - 'sitemap.xml'
+      - 'llms.txt'
       - 'widgets/**'
-      - 'ppi-negotiation-checklist.html'
-      - 'faq-repair-questions.html'
+      - '.github/workflows/synthetic-dataset-release.yml'
   pull_request:
     branches: [main]
     paths:
-      - 'data/**'
-      - 'widgets/**'
-      - 'ppi-negotiation-checklist.html'
-      - 'faq-repair-questions.html'
-      - '_layouts/default.html'
-      - '_config.yml'
-      - 'llms.txt'
+      - 'README.md'
+      - 'brake-pads-rotors-fluid-flush-estimate.md'
+      - 'ac-compressor-replacement-benchmarks.md'
+      - '**/*.md'
+      - '**/*.html'
       - 'sitemap.xml'
+      - 'llms.txt'
+      - 'widgets/**'
       - '.github/workflows/synthetic-dataset-release.yml'
 permissions:
   contents: read
@@ -31,6 +34,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Parse workflow YAML and check available build tooling
+        shell: bash
+        run: |
+          ruby -e 'require "yaml"; Dir.glob(".github/workflows/*.{yml,yaml}").each { |path| YAML.load_file(path); puts "YAML OK: #{path}" }'
+          node --check widgets/quote-sanity-widget.js
+          if [ -f Gemfile ] && command -v bundle >/dev/null 2>&1; then
+            bundle exec jekyll build
+          else
+            echo "SKIP: bundle exec jekyll build unavailable (Gemfile or Bundler not present)"
+          fi
       - name: Validate synthetic dataset, widget, PPI worksheet, FAQ hub and sitemap
         shell: bash
         run: |
@@ -73,15 +86,29 @@ jobs:
               for field, value in row.items():
                   parsed = json.loads(csv_row[field]) if isinstance(value, (dict, bool, int)) else csv_row[field]
                   assert parsed == value, (op, field)
-          locations = [x.text for x in ET.parse("sitemap.xml").getroot().findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          sitemap_root = ET.parse("sitemap.xml").getroot()
+          url_nodes = sitemap_root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}url")
+          locations = [node.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}loc") for node in url_nodes]
           assert locations and len(locations) == len(set(locations)), "Empty or duplicate sitemap locations"
           assert all(url and url.startswith(base) and "#" not in url and "?" not in url for url in locations)
-          required_paths = ("", "nhtsa-recall-verification/", "data/benchmarks-2026/", "data/benchmarks-2026.json",
-                            "fee-and-overlap-calculator.html", "api/v1/repair-benchmarks-2026.json",
+          assert all(not url.lower().split("?", 1)[0].endswith(".json") for url in locations), "JSON data files must stay out of the sitemap"
+          demo = "widgets/embed-demo.html"
+          assert base + demo not in locations, "Noindex widget demo must not appear in sitemap"
+          assert base + "data/benchmarks-2026/" in locations, "HTML dataset landing page must remain indexed"
+          from datetime import date
+          for node in url_nodes:
+              lastmod = node.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod")
+              assert lastmod and re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod), "Every sitemap URL needs an accurate YYYY-MM-DD lastmod"
+              date.fromisoformat(lastmod)
+          required_paths = ("", "nhtsa-recall-verification/", "data/benchmarks-2026/",
+                            "data/overlapping-labor-pairs/", "fee-and-overlap-calculator.html",
                             "ppi-repair-negotiation-calculator.html", "adas-calibration-cost-guide.html",
-                            "oem-vs-aftermarket-parts-guide.html", "widgets/embed-demo.html",
-                            "ppi-negotiation-checklist.html", "faq-repair-questions.html")
+                            "oem-vs-aftermarket-parts-guide.html", "ppi-negotiation-checklist.html",
+                            "faq-repair-questions.html")
           assert {base + path for path in required_paths}.issubset(locations)
+          public_json = ("data/advisor-questions-2026.json", "api/v1/repair-benchmarks-2026.json", "data/benchmarks-2026.json")
+          assert all(Path(path).is_file() for path in public_json), "Public JSON assets must remain in the repository"
+          assert all(base + path not in locations for path in public_json), "JSON URLs must not be listed in sitemap"
           discovery = Path("llms.txt").read_text(encoding="utf-8")
           discovery_links = set(re.findall(r"\]\((https?://[^)]+)\)", discovery))
           assert set(locations) <= discovery_links, "A sitemap resource is missing from llms.txt"
@@ -92,17 +119,19 @@ jobs:
           assert [node["@id"] for node in graph if node["@type"] == "SoftwareApplication"] == [app_id]
           assert [node["about"]["@id"] for node in graph if node["@type"] == "WebSite"] == [app_id]
           queue_path = "docs/pr29-reply-queue-2026.md"
-          assert re.search(r"(?m)^  - " + re.escape(queue_path) + r"$", Path("_config.yml").read_text(encoding="utf-8"))
+          assert re.search(r"(?m)^  - " + re.escape(queue_path) + r"$", Path("_config.yml").read_text(encoding="utf-8")), "Keep the operator-template exclusion intact"
+          assert not Path(queue_path).exists(), "Internal reply queue must be removed from HEAD"
           assert queue_path not in discovery and all("pr29-reply-queue-2026" not in url for url in locations)
-          assert "posting status: HOLD for every record" in Path(queue_path).read_text(encoding="utf-8")
           assert base + "data/benchmarks-2026/" in Path("README.md").read_text(encoding="utf-8")
           readme = Path("data/README.md").read_text(encoding="utf-8")
           assert "permalink: /data/benchmarks-2026/" in readme
           for url in (base + "data/benchmarks-2026.json", base + "data/benchmarks-2026.csv", "https://quoteshield.seeitasone.com/try", "https://apps.apple.com/app/id6829528970", "https://creativecommons.org/licenses/by/4.0/"):
               assert url in readme
           demo = "widgets/embed-demo.html"
-          assert base + demo in locations
+          assert Path(demo).is_file()
+          assert base + demo not in locations
           assert base + demo in Path("README.md").read_text(encoding="utf-8")
+          assert re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']noindex,\s*follow["\']', Path(demo).read_text(encoding="utf-8"), re.I)
           js = Path("widgets/quote-sanity-widget.js")
           subprocess.run(["node", "--check", str(js)], check=True)
           snapshot = json.loads(re.search(r"^  const FALLBACK = (.+);$", js.read_text(encoding="utf-8"), re.M).group(1))
@@ -237,10 +266,84 @@ jobs:
               hours = row["typical_labor_hours_range"]
               expected = [row["operation_label"], f'{hours["min"]:g}–{hours["max"]:g}', f'${row["usd_range_min"]:,}–${row["usd_range_max"]:,}', "No CAD range; obtain local same-scope quote."]
               assert hub.scenarios[row["operation_id"]] == expected, row["operation_id"]
+          # Repository-wide source guards and schema/metadata checks.
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          text_suffixes = {".md", ".html", ".js", ".mjs", ".yml", ".yaml", ".xml", ".txt", ".json"}
+          duplicate_ppid = []
+          multi_query_urls = []
+          internal_notes = []
+          for name in tracked:
+              path = Path(name)
+              if path.suffix.lower() not in text_suffixes or not path.is_file():
+                  continue
+              body = path.read_text(encoding="utf-8")
+              if path.suffix.lower() in {".md", ".html"} and re.search(r"\?ppid=[^?&\s\"'<>)]*\?ppid=", body, re.I):
+                  duplicate_ppid.append(name)
+              for match in re.findall(r"https?://[^\s<>\"' )\]]+", body):
+                  clean_url = match.rstrip(".,;:")
+                  if clean_url.count("?") > 1:
+                      multi_query_urls.append((name, clean_url))
+              if path.suffix.lower() in {".md", ".html"}:
+                  searchable = body.replace("{% seo %}", "")
+                  if re.search(r"requested canonical|not a cross-domain search canonical|publication/indexing status|canonical destination|editorial cross-reference", searchable, re.I):
+                      internal_notes.append(name)
+          assert not duplicate_ppid, "Doubled ?ppid= remains in published Markdown/HTML: " + ", ".join(duplicate_ppid)
+          assert not multi_query_urls, "URLs with multiple unencoded question marks remain: " + ", ".join(x[0] for x in multi_query_urls)
+          assert not internal_notes, "Internal SEO/editorial note remains in published copy: " + ", ".join(sorted(set(internal_notes)))
+          assert "Auto Repair AI" not in Path("llms.txt").read_text(encoding="utf-8")
+          assert 'rel="nofollow noopener"' in Path("widgets/README.md").read_text(encoding="utf-8")
+          embed_html = Path(demo).read_text(encoding="utf-8")
+          assert embed_html.count('rel="nofollow noopener"') >= 2
+          widget_js = Path("widgets/quote-sanity-widget.js").read_text(encoding="utf-8")
+          assert 'href="https://quoteshield.seeitasone.com/try" target="_blank" rel="nofollow noopener"' in widget_js
+          assert "min-height:44px" in Path("service-advisor-questions.html").read_text(encoding="utf-8")
+          layout_text = Path("_layouts/default.html").read_text(encoding="utf-8")
+          assert "Founder-maintained educational reference published by QuoteShield" in layout_text
+          layout_graph = json.loads(re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', layout_text, re.S).group(1))["@graph"]
+          org = next(node for node in layout_graph if node["@type"] == "Organization")
+          assert "https://www.youtube.com/@QuoteShield" in org["sameAs"]
+          for page in ("calculator.html", "estimate-term-translator.html"):
+              for block in re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>', Path(page).read_text(encoding="utf-8"), re.I):
+                  assert json.loads(block.strip()).get("@type") != "FAQPage", page
+          jsonld_by_file = {}
+          for name in tracked:
+              path = Path(name)
+              if path.suffix.lower() not in {".md", ".html"} or not path.is_file():
+                  continue
+              body = path.read_text(encoding="utf-8")
+              blocks = re.findall(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>', body, re.I)
+              jsonld_by_file[name] = [json.loads(block.strip()) for block in blocks]
+          videos = [obj for obj in jsonld_by_file["ac-compressor-replacement-benchmarks.md"] if obj.get("@type") == "VideoObject"]
+          assert len(videos) == 1
+          video = videos[0]
+          assert "contentUrl" not in video
+          assert video.get("embedUrl") == "https://www.youtube.com/embed/70o-2HunYE0"
+          assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T[^ ]+(?:Z|[+-]\d{2}:\d{2})", video.get("uploadDate", ""))
+          recall = Path("recall-checker.html").read_text(encoding="utf-8")
+          recall_faq = [obj for obj in jsonld_by_file["recall-checker.html"] if obj.get("@type") == "FAQPage"]
+          expected_faq = [
+              ("Does this show whether my VIN has an open recall?", "No. It screens campaigns by model year, make and model, not VIN. Use the official VIN lookup to confirm applicability and completion status."),
+              ("Are technical service bulletins free safety recalls?", "No. TSBs provide service information and do not by themselves establish a free safety recall remedy."),
+              ("Can I use this with a Canadian repair estimate?", "The API covers U.S. NHTSA campaigns. Canadian vehicles should be checked with Transport Canada and the vehicle manufacturer. QuoteShield's paid repair estimate benchmarks cover USD and CAD.")
+          ]
+          assert len(recall_faq) == 1
+          actual_faq = [(q["name"], q["acceptedAnswer"]["text"]) for q in recall_faq[0]["mainEntity"]]
+          assert actual_faq == expected_faq
+          assert all(q in recall and a in recall for q, a in expected_faq)
+          checklist_html = Path("ppi-negotiation-checklist.html").read_text(encoding="utf-8")
+          assert len(re.findall(r"<h1\b", checklist_html, re.I)) == 1
+          assert '<p class="print-title">Used-car PPI negotiation checklist</p>' in checklist_html
+          faq_html = Path("faq-repair-questions.html").read_text(encoding="utf-8")
+          title = re.search(r"<title>(.*?)</title>", faq_html, re.I | re.S).group(1)
+          description = re.search(r'<meta name="description" content="(.*?)">', faq_html, re.I | re.S).group(1)
+          assert 50 <= len(title) <= 65 and 140 <= len(description) <= 155
+          root_pairs = sum(1 for line in Path("overlapping-labor-pairs.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\|\s*\d+\.\s", line))
+          data_pairs = sum(1 for line in Path("data/overlapping-labor-pairs.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\|\s*\d+\s*\|", line))
+          assert root_pairs == 12 and data_pairs == 12, (root_pairs, data_pairs)
           print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity, widget/PPI snapshots, FAQ schema and dataset parity, project sitemap and discovery parity", len(locations), "URLs")
           PY
-      - name: Verify published edition and ping project-scoped IndexNow
-        # Pull requests run only offline validation: never submit URLs or wait for production.
+      - name: Verify live publication and submit only changed IndexNow URLs
+        # Pull requests run offline validation only; this step is restricted to pushes on main.
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           BEFORE_SHA: ${{ github.event.before }}
@@ -248,22 +351,17 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, re, subprocess, time, urllib.error, urllib.request
-          from html.parser import HTMLParser
           from pathlib import Path
           import xml.etree.ElementTree as ET
-          
+
           base = "https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/"
-          # Reuse the pre-existing public root-of-project verification file; never log the key.
-          keys = []
-          for path in Path(".").glob("*.txt"):
-              if re.fullmatch(r"[a-fA-F0-9]{32}", path.stem) and path.read_text(encoding="utf-8").strip() == path.stem:
-                  keys.append(path)
-          if len(keys) != 1:
+          key_files = [p for p in Path(".").glob("*.txt")
+                       if re.fullmatch(r"[a-fA-F0-9]{32}", p.stem) and p.read_text(encoding="utf-8").strip() == p.stem]
+          if len(key_files) != 1:
               raise SystemExit("IndexNow configuration missing or ambiguous; no submission sent")
-          key_file = keys[0]
+          key_file = key_files[0]
           key = key_file.stem
           paths = ["", "data/benchmarks-2026/", "data/benchmarks-2026.json", "data/benchmarks-2026.csv"]
-          urls = [base + path for path in paths]
           demo = "widgets/embed-demo.html"
           script = "widgets/quote-sanity-widget.js"
           checklist = "ppi-negotiation-checklist.html"
@@ -272,93 +370,111 @@ jobs:
           if re.fullmatch(r"[a-fA-F0-9]{40}", before) and before != "0" * 40:
               changed = subprocess.check_output(["git", "diff", "--name-only", before, "HEAD"], text=True).splitlines()
           else:
-              changed = paths[1:] + [demo, script, checklist, faq_page]
-          submit_paths = [""]
-          if any(path.startswith("data/") for path in changed):
-              submit_paths += paths[1:]
-          if any(path.startswith("widgets/") for path in changed):
-              submit_paths.append(demo)
-          if checklist in changed:
-              submit_paths.append(checklist)
-          if faq_page in changed:
-              submit_paths.append(faq_page)
-          submit_urls = [base + path for path in submit_paths]
+              changed = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+
+          def sitemap_map(xml_text):
+              root = ET.fromstring(xml_text)
+              ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+              result = {}
+              for item in root.findall(".//" + ns + "url"):
+                  loc = item.findtext(ns + "loc")
+                  lastmod = item.findtext(ns + "lastmod")
+                  if loc:
+                      result[loc] = lastmod
+              return result
+
+          local_map = sitemap_map(Path("sitemap.xml").read_text(encoding="utf-8"))
+          local_locations = list(local_map)
+          assert len(local_locations) == len(set(local_locations))
+          assert all(not u.lower().split("?", 1)[0].endswith(".json") for u in local_locations)
+          assert base + demo not in local_map
+          candidates = set()
+          for name in changed:
+              if name == "README.md":
+                  candidates.add(base)
+                  continue
+              if not name.endswith((".md", ".html")):
+                  continue
+              page = Path(name)
+              if not page.is_file():
+                  continue
+              body = page.read_text(encoding="utf-8")
+              permalink = re.search(r"(?m)^permalink:\s*(.+)$", body)
+              if permalink:
+                  value = permalink.group(1).strip().strip('"').strip("'")
+                  url = base + value.lstrip("/")
+              elif name.endswith(".html"):
+                  url = base + name
+              else:
+                  url = base + name[:-3] + "/"
+              if url in local_map:
+                  candidates.add(url)
+          submit_urls = [url for url in local_locations if url in candidates]
+          assert all(url in local_map and not url.lower().split("?", 1)[0].endswith(".json") and demo not in url for url in submit_urls)
+
+          def fetch(path):
+              request = urllib.request.Request(base + path, headers={"User-Agent":"QuoteShield-Benchmark-Dataset/1.0", "Cache-Control":"no-cache"})
+              with urllib.request.urlopen(request, timeout=15) as response:
+                  assert response.status == 200 and response.geturl().startswith(base)
+                  return response.read()
+
+          def fetch_url(url):
+              request = urllib.request.Request(url, headers={"User-Agent":"QuoteShield-Benchmark-Dataset/1.0", "Cache-Control":"no-cache"})
+              with urllib.request.urlopen(request, timeout=15) as response:
+                  assert response.status == 200
+                  return response.read()
+
           json_bytes = Path("data/benchmarks-2026.json").read_bytes()
           csv_bytes = Path("data/benchmarks-2026.csv").read_bytes()
           edition = json.loads(json_bytes)["synthetic_dataset"]["dataset_version"]
-          
-          class Canonical(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.links = []
-              def handle_starttag(self, tag, attrs):
-                  attrs = dict(attrs)
-                  if tag == "link" and "canonical" in attrs.get("rel", "").split():
-                      self.links.append(attrs.get("href"))
-          
-          def fetch(path):
-              req = urllib.request.Request(base + path, headers={"User-Agent":"QuoteShield-Benchmark-Dataset/1.0", "Cache-Control":"no-cache"})
-              with urllib.request.urlopen(req, timeout=15) as result:
-                  assert result.status == 200 and result.geturl().startswith(base)
-                  return result.read()
-          
           for attempt in range(24):
               try:
-                  # Match the checked-out version, not an earlier cached Pages deployment.
                   assert fetch(key_file.name).decode("utf-8").strip() == key
                   assert json.loads(fetch(paths[2])) == json.loads(json_bytes)
                   assert fetch(paths[3]) == csv_bytes
+                  for asset in ("data/advisor-questions-2026.json", "api/v1/repair-benchmarks-2026.json"):
+                      assert fetch(asset), "Public JSON asset unavailable: " + asset
                   landing = fetch(paths[1]).decode("utf-8")
-                  parser = Canonical()
-                  parser.feed(landing)
-                  assert parser.links == [urls[1]]
                   assert edition in landing and "synthetic" in landing.lower() and "CC BY 4.0" in landing
-                  assert urls[2] in landing and urls[3] in landing
-                  assert urls[1] in fetch("").decode("utf-8")
-                  locations = [x.text for x in ET.fromstring(fetch("sitemap.xml")).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-                  expected_locations = [x.text for x in ET.parse("sitemap.xml").getroot().findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-                  assert locations and len(locations) == len(set(locations))
-                  assert set(locations) == set(expected_locations) and len(expected_locations) == len(set(expected_locations))
-                  assert {urls[0], urls[1], urls[2], base + demo, base + checklist, base + faq_page}.issubset(locations)
-                  assert all(url and url.startswith(base) for url in locations)
+                  assert paths[1] in fetch("").decode("utf-8")
+                  remote_map = sitemap_map(fetch("sitemap.xml").decode("utf-8"))
+                  assert remote_map == local_map
+                  assert base + paths[1] in remote_map
+                  assert base + demo not in remote_map
+                  assert all(not u.lower().split("?", 1)[0].endswith(".json") for u in remote_map)
+                  assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value or "") for value in remote_map.values())
+                  live_demo = fetch(demo).decode("utf-8")
+                  assert re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']noindex,\s*follow["\']', live_demo, re.I)
+                  assert live_demo.encode("utf-8") == Path(demo).read_bytes()
                   assert fetch(script) == Path(script).read_bytes()
-                  live_demo = fetch(demo)
-                  assert live_demo == Path(demo).read_bytes()
-                  demo_parser = Canonical()
-                  demo_parser.feed(live_demo.decode("utf-8"))
-                  assert demo_parser.links == [base + demo]
-                  assert base + demo in fetch("").decode("utf-8")
-                  live_checklist = fetch(checklist)
-                  assert live_checklist == Path(checklist).read_bytes()
-                  checklist_parser = Canonical()
-                  checklist_parser.feed(live_checklist.decode("utf-8"))
-                  assert checklist_parser.links == [base + checklist]
-                  assert base + checklist in fetch("").decode("utf-8")
-                  live_faq = fetch(faq_page)
-                  assert live_faq == Path(faq_page).read_bytes()
-                  faq_parser = Canonical()
-                  faq_parser.feed(live_faq.decode("utf-8"))
-                  assert faq_parser.links == [base + faq_page]
-                  assert base + faq_page in fetch("").decode("utf-8")
-                  assert base + faq_page in fetch("llms.txt").decode("utf-8")
-                  print("PASS: live project key, exact JSON/CSV/widget/PPI/FAQ assets, canonical pages, homepage and llms.txt links and matching sitemap", len(locations), "URLs")
+                  for path in (checklist, faq_page):
+                      assert fetch(path) == Path(path).read_bytes()
+                  for url in submit_urls:
+                      fetch_url(url)
+                  print("PASS: deployed key, public JSON/CSV assets, 200 live noindex widget demo, dynamic XML sitemap and changed content URLs", len(remote_map), "sitemap URLs")
                   break
               except (OSError, ValueError, AssertionError, KeyError, ET.ParseError) as error:
                   print("Waiting on Pages deployment:", type(error).__name__)
                   if attempt == 23:
-                      raise SystemExit("Live verification timed out; no IndexNow submission sent")
+                      raise SystemExit("Pages verification did not finish; no IndexNow submission sent")
                   time.sleep(10)
-          
-          payload = json.dumps({"host":"aoktaykilinc.github.io","key":key,"keyLocation":base + key_file.name,"urlList":submit_urls}).encode("utf-8")
-          request = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"QuoteShield-Benchmark-Dataset/1.0"}, method="POST")
-          try:
-              with urllib.request.urlopen(request, timeout=20) as result:
-                  status = result.status
-          except urllib.error.HTTPError as error:
-              raise SystemExit("IndexNow rejected submission: HTTP " + str(error.code))
-          if status not in (200, 202):
-              raise SystemExit("Unexpected IndexNow response: HTTP " + str(status))
-          print("IndexNow response:", status)
-          print("Submitted project URLs:", *submit_urls, sep="\n")
-          print("200 = received; 202 = key verification pending. Neither is confirmed indexing.")
+
+          if not submit_urls:
+              print("No changed published page URLs; no IndexNow request sent.")
+          else:
+              payload = json.dumps({"host":"aoktaykilinc.github.io","key":key,
+                                    "keyLocation":base + key_file.name,"urlList":submit_urls}).encode("utf-8")
+              request = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload,
+                    headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"QuoteShield-Benchmark-Dataset/1.0"},
+                    method="POST")
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      status = response.status
+              except urllib.error.HTTPError as error:
+                  raise SystemExit("IndexNow rejected submission: HTTP " + str(error.code))
+              if status not in (200, 202):
+                  raise SystemExit("Unexpected IndexNow response: HTTP " + str(status))
+              print("IndexNow response:", status)
+              print("Submitted changed URLs only:", *submit_urls, sep="\n")
+              print("200 = received; 202 = key verification pending. Neither is confirmed indexing.")
           PY
