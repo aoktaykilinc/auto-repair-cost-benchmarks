@@ -13,6 +13,8 @@ permalink: /overlapping-labor-pairs/
 
 [Repository overview](README.md) · [Line-item glossary](estimate-line-item-glossary.md) · [Recall verification](nhtsa-recall-verification.md)
 
+**Related table:** The [separate data-page table](/data/overlapping-labor-pairs/) is an independent editorial list. Its row numbers are independent and do not correspond row-for-row to this table; consult it for scenarios not listed here, including **clutch kit + rear main seal**, which this root table does not cover.
+
 ## What labor overlap means
 
 Two repairs can share access work, such as removing the same belt, brake caliper, or transmission. Performing both during one visit can reduce the total work compared with completing each separately. Each repair can still require its own installation, cleaning, adjustment, testing, and materials.
@@ -32,9 +34,9 @@ There is no defensible universal book time for “a water pump” or “a clutch
 
 **Do not use the example numbers to set a price ceiling.** Request the vehicle-specific operation descriptions, included operations, and combination allowance. Do not apply a second deduction if the shop's estimate already includes one.
 
-## Ten combinations to discuss with a service advisor
+## Twelve combinations to discuss with a service advisor
 
-**Every number in this table is an editorial example.** The source links support the mechanical relationship, not the numerical hours. The strut-and-alignment row deliberately shows a related service with no assumed teardown deduction.
+**Every number in this table is an editorial example.** The source links support the mechanical relationship, not the numerical hours. The strut-and-alignment row deliberately shows a related service with no assumed teardown deduction. Rows 11 and 12 are qualitative examples only; request the vehicle-specific combined allowance rather than inferring generic hours.
 
 | Repair combination and scope | Standalone example, A + B | Shared allowance in example | Combined example | Shared work and work that remains | Neutral question to ask |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -48,6 +50,8 @@ There is no defensible universal book time for “a water pump” or “a clutch
 | 8. Manual-transmission clutch + **internal concentric slave cylinder** | 6.0 + 5.5 = 11.5 h | 5.0 h | 6.5 h | Transmission access is shared. Cylinder installation and hydraulic bleeding remain. An externally mounted slave cylinder has a different access relationship. [FTE][fte-csc] | “Is the slave cylinder inside the bell housing, and what installation and bleeding labor is additional to the clutch work?” |
 | 9. One front bolt-in hub-bearing unit + front brake rotors, **both rotors** | 1.8 + 1.4 = 3.2 h | 0.5 h | 2.7 h | Caliper and rotor removal overlap on the hub's side. The opposite-side rotor, hub work, corrosion treatment, and final checks remain. Press-in bearings have a different scope. [Timken][timken-hub] | “Which brake access is included in the hub allowance, and does the overlap adjustment apply only to that side?” |
 | 10. Radiator + upper and lower radiator hoses, **one cooling circuit** | 2.5 + 1.2 = 3.7 h | 0.7 h | 3.0 h | Coolant handling and radiator-end hose connections are shared. Engine-end access, replacement clamps or connectors, filling, bleeding, and leak testing remain. Shared-access treatment is an inference from the installation sequence. [DENSO][denso-radiator] | “Which draining, filling, and hose-access steps are shared, and what additional hose work remains?” |
+| 11. CV axle + axle/output seal | Vehicle-specific | No generic deduction assigned | Request combined allowance | On some transaxle designs, axle removal provides access to the output seal. Seal extraction and seating, fluid replenishment, and leak verification remain; access differs by vehicle. | “What incremental seal time and fluid are included while the axle is out?” |
+| 12. Timing chain + front crankshaft seal | Vehicle-specific | No generic deduction assigned | Request combined allowance | On some engines, front-cover and pulley access may be shared. Seal-specific tools, timing-chain work, and verification remain; layouts vary. | “Is front-cover removal already within the timing-chain labor allowance?” |
 
 ## Convert an agreed allowance into USD or CAD
 

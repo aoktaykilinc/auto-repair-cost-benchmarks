@@ -1,37 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/alternator-replacement-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pad-rotor-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-line-item-glossary/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/nhtsa-recall-verification/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/overlapping-labor-pairs/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/timing-belt-water-pump-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/overlapping-labor-pairs/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/check-engine-diagnostic-fees/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ac-compressor-replacement-benchmarks/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/wheel-bearing-replacement-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/catalytic-converter-replacement-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/transmission-fluid-vs-rebuild-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/head-gasket-repair-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/strut-shock-suspension-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/starter-motor-replacement-benchmarks/</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/authorization-checklist.html</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-term-translator.html</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/advisor-questions-2026.json</loc></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html</loc></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/alternator-replacement-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pad-rotor-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-line-item-glossary/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/nhtsa-recall-verification/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/overlapping-labor-pairs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/timing-belt-water-pump-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/common-repair-ranges-usd-cad/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/overlapping-labor-pairs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/check-engine-diagnostic-fees/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ac-compressor-replacement-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/wheel-bearing-replacement-benchmarks/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/catalytic-converter-replacement-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/transmission-fluid-vs-rebuild-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/head-gasket-repair-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/strut-shock-suspension-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/starter-motor-replacement-benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/service-advisor-questions.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/authorization-checklist.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/estimate-term-translator.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/recall-checker.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/brake-pads-rotors-fluid-flush-estimate/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/fee-and-overlap-calculator.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/api/v1/repair-benchmarks-2026.json</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-repair-negotiation-calculator.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-repair-negotiation-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/adas-calibration-cost-guide.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/oem-vs-aftermarket-parts-guide.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/oem-vs-aftermarket-parts-guide.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026.json</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/widgets/embed-demo.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/faq-repair-questions.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/ppi-negotiation-checklist.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/faq-repair-questions.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

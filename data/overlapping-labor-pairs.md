@@ -11,6 +11,8 @@ permalink: /data/overlapping-labor-pairs/
 
 Two related repairs may share removal of a wheel, trim, belt, manifold, cover, or other components. **Shared access does not mean the second repair is free or that separate labor entries are improper.** An estimate may already use an incremental (add-on) allowance. OEM procedures, engine layout, rust, driveline, electronic calibration, and aftermarket versus OEM parts change what is involved. Obtain vehicle-specific book hours and the exact operation descriptions from the shop; no universal overlap percentage applies.
 
+**Related table:** The [root-page table](/overlapping-labor-pairs/) is an independent editorial list. Its row numbers are independent and do not correspond row-for-row to this table; consult it for scenarios unique to the root page, such as clutch + flywheel and clutch + internal concentric slave cylinder. The **clutch kit + rear main seal** scenario is included here and is not listed in the root table.
+
 | # | Repair operations | Possible shared access | Why extra labor may still apply | Polite verification question |
 | --- | --- | --- | --- | --- |
 | 1 | Timing belt + water pump | Timing covers, accessory belts, and sometimes engine supports | Cooling-system drain, pump/gasket work, refill and bleed; some pumps are not timing-belt driven | “Could you show the combined-operation labor allowance and the water-pump add-on?” |
@@ -38,4 +40,4 @@ Two related repairs may share removal of a wheel, trim, belt, manifold, cover, o
 
 **References:** [FTC Auto Repair Basics](https://consumer.ftc.gov/articles/0211-auto-repair-basics) · [RepairPal brake rotor procedure](https://repairpal.com/estimator/brake-rotor-replacement-cost) · [RepairPal alternator procedure](https://repairpal.com/estimator/alternator-replacement-cost) · [RepairPal wheel bearing procedure](https://repairpal.com/estimator/wheel-bearing-replacement-cost).
 
-For a plain-language estimate review, see [Check a Repair Quote](https://quoteshield.seeitasone.com/check-repair-quote). You can also use the [free browser preview](https://quoteshield.seeitasone.com/try) or [QuoteShield for iOS](https://apps.apple.com/app/id6829528970?ppid=2af80099-0468-4a28-9f42-9b1340721771?ppid=2af80099-0468-4a28-9f42-9b1340721771). **Disclosure:** These QuoteShield links are included by the repository maintainer, who founded QuoteShield; they are optional tools, not evidence for the overlap examples.
+For a plain-language estimate review, see [Check a Repair Quote](https://quoteshield.seeitasone.com/check-repair-quote). You can also use the [free browser preview](https://quoteshield.seeitasone.com/try) or [QuoteShield for iOS](https://apps.apple.com/app/id6829528970?ppid=2af80099-0468-4a28-9f42-9b1340721771). **Disclosure:** These QuoteShield links are included by the repository maintainer, who founded QuoteShield; they are optional tools, not evidence for the overlap examples.

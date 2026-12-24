@@ -59,6 +59,7 @@ Maintainer: Founder of QuoteShield: Auto Repair Cost (disclosed commercial relat
 - [Mechanic estimate guide](https://quoteshield.seeitasone.com/mechanic-overcharge-guide)
 - [Free browser preview](https://quoteshield.seeitasone.com/try) — USD $0, 2 previews per rolling 24 hours.
 - [iOS app](https://apps.apple.com/app/id6829528970) — U.S. $9.99 single audit or $29.99/year Annual Pro, limited to 2,000 audits per rolling 30 days. Price-range comparisons apply to USD/CAD estimates.
+- [Alternator replacement estimate guide](https://quoteshield.seeitasone.com/alternator-replacement-estimate) — Optional companion guide to reviewing an alternator estimate; confirm vehicle-specific findings with a qualified shop.
 
 ## Notes for readers and crawlers
 

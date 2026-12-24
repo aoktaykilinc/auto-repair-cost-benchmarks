@@ -8,7 +8,7 @@ Paste this HTML into an HTML-capable article, forum or site-builder block:
 
 ```html
 <div data-quoteshield-widget>
-  <a href="https://quoteshield.seeitasone.com/try" target="_blank" rel="noopener">Powered by QuoteShield</a>
+  <a href="https://quoteshield.seeitasone.com/try" target="_blank" rel="nofollow noopener">Powered by QuoteShield</a>
 </div>
 <script src="https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/widgets/quote-sanity-widget.js" defer></script>
 ```

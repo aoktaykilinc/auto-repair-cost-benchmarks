@@ -41,7 +41,7 @@ Use the [free browser preview ($0)](https://quoteshield.seeitasone.com/try) to i
 - [Open labor-overlap examples](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/overlapping-labor-pairs/)
 - [2026 preliminary open dataset](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/data/benchmarks-2026.json)
 - [Repair estimate calculator](https://aoktaykilinc.github.io/auto-repair-cost-benchmarks/calculator.html)
-- [QuoteShield companion reference](https://quoteshield.seeitasone.com/mechanic-overcharge-guide) — editorial cross-reference, **not** a cross-domain search canonical.
+- Maintained by QuoteShield's founder. Related guide: [Mechanic estimate questions and shared-labor checks](https://quoteshield.seeitasone.com/mechanic-overcharge-guide).
 - [FTC auto repair basics](https://consumer.ftc.gov/articles/0211-auto-repair-basics)
 
 ## Frequently asked questions
@@ -91,4 +91,4 @@ No. This guide provides preliminary estimate-review questions, not a universal v
 }
 </script>
 
-**Maintainer and evidence disclosure:** This reference is maintained by QuoteShield's founder. Calculations and screening heuristics are not validated national repair-price distributions. Third-party sources remain owned by their publishers; original editorial text is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Verify repairs with a qualified technician.
+**Evidence note:** Calculations and screening heuristics are not validated national repair-price distributions. Third-party sources remain owned by their publishers; original editorial text is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Verify repairs with a qualified technician.
