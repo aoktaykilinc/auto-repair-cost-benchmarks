@@ -337,9 +337,11 @@ jobs:
           title = re.search(r"<title>(.*?)</title>", faq_html, re.I | re.S).group(1)
           description = re.search(r'<meta name="description" content="(.*?)">', faq_html, re.I | re.S).group(1)
           assert 50 <= len(title) <= 65 and 140 <= len(description) <= 155
+          # These are independent editorial lists; validate 12 rows in each, not row-for-row parity.
           root_pairs = sum(1 for line in Path("overlapping-labor-pairs.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\|\s*\d+\.\s", line))
           data_pairs = sum(1 for line in Path("data/overlapping-labor-pairs.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\|\s*\d+\s*\|", line))
-          assert root_pairs == 12 and data_pairs == 12, (root_pairs, data_pairs)
+          assert root_pairs == 12, f"Root overlap table must contain 12 rows; found {root_pairs}"
+          assert data_pairs == 12, f"Data overlap table must contain 12 rows; found {data_pairs}"
           print("PASS: 20 unique operations, schema, synthetic formula, JSON/CSV parity, widget/PPI snapshots, FAQ schema and dataset parity, project sitemap and discovery parity", len(locations), "URLs")
           PY
       - name: Verify live publication and submit only changed IndexNow URLs

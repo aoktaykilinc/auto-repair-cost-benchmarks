@@ -13,6 +13,8 @@ permalink: /overlapping-labor-pairs/
 
 [Repository overview](README.md) · [Line-item glossary](estimate-line-item-glossary.md) · [Recall verification](nhtsa-recall-verification.md)
 
+**Related table:** The [separate data-page table](/data/overlapping-labor-pairs/) is an independent editorial list. Its row numbers are independent and do not correspond row-for-row to this table; consult it for scenarios not listed here, including **clutch kit + rear main seal**, which this root table does not cover.
+
 ## What labor overlap means
 
 Two repairs can share access work, such as removing the same belt, brake caliper, or transmission. Performing both during one visit can reduce the total work compared with completing each separately. Each repair can still require its own installation, cleaning, adjustment, testing, and materials.
