@@ -12,7 +12,8 @@ permalink: /starter-motor-replacement-benchmarks/
 
 Total = parts (including consumables) + hours × assumed rate; excludes tax, fees and unrelated work.
 
-<table class="reference-sheet" style="display:table; table-layout:fixed; width:100%; font-size:.875rem; line-height:1.25; margin:0 0 .5rem;">
+<div class="reference-sheet-scroll" style="max-width:100%; overflow-x:auto;" role="region" aria-label="USD worked-example cost table" tabindex="0">
+<table class="reference-sheet" style="display:table; table-layout:fixed; width:100%; font-size:.875rem; line-height:1.25; margin:0 0 .5rem; min-width:19rem;">
   <caption style="text-align:left; font-weight:600; padding:0 0 .25rem;">One starter motor + bounded starting-circuit verification.</caption>
   <thead>
     <tr><th scope="col" style="padding:.22rem .3rem; vertical-align:middle;">USD</th><th scope="col" style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">Low</th><th scope="col" style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">Typical</th><th scope="col" style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">High</th></tr>
@@ -24,6 +25,7 @@ Total = parts (including consumables) + hours × assumed rate; excludes tax, fee
     <tr><th scope="row" style="padding:.22rem .3rem; vertical-align:middle;">Rate ($/hr)</th><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$100</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$140</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$180</td></tr>
   </tbody>
 </table>
+</div>
 
 <p><strong>Already have a written estimate?</strong> <a href="https://quoteshield.seeitasone.com/try" rel="noopener">Upload it</a> for a free line-item extraction and NHTSA recall check, or <a href="https://apps.apple.com/app/id6829528970" rel="noopener">unlock USD/CAD price ranges and shared-labor review for $9.99</a>.</p>
 
