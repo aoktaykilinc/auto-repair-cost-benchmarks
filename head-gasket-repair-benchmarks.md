@@ -6,7 +6,42 @@ permalink: /head-gasket-repair-benchmarks/
 ---
 # Head Gasket Repair Benchmarks — USD/CAD
 
-**Reviewed:** 2026-12-11 · **Scope:** U.S. and Canadian passenger vehicles and light trucks; prices, where quoted, must use the estimate's own USD or CAD currency.
+## Quick-scan costs
+
+**USD worked examples** — not observed prices, regional labor rates or book times. **Typical** = middle example, not an average. **CAD:** no sourced price range; use a local written CAD quote.
+
+Total = parts (including consumables) + hours × assumed rate; excludes tax, fees and unrelated work.
+
+<table class="reference-sheet" style="display:table; table-layout:fixed; width:100%; font-size:.875rem; line-height:1.25; margin:0 0 .5rem;">
+  <caption style="text-align:left; font-weight:600; padding:0 0 .25rem;">Single cylinder-head gasket service: gasket set, fasteners and fluids; excludes machining and additional engine damage.</caption>
+  <thead>
+    <tr><th scope="col" style="padding:.22rem .3rem; vertical-align:middle;">USD</th><th scope="col" style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">Low</th><th scope="col" style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">Typical</th><th scope="col" style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">High</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row" style="padding:.22rem .3rem; vertical-align:middle;">Total ($)</th><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap; font-weight:700; background:#f5f8fa;">$1,100</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap; font-weight:700; background:#f5f8fa;">$2,330</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap; font-weight:700; background:#f5f8fa;">$4,240</td></tr>
+    <tr><th scope="row" style="padding:.22rem .3rem; vertical-align:middle;">Parts ($)</th><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$300</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$650</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$1,000</td></tr>
+    <tr><th scope="row" style="padding:.22rem .3rem; vertical-align:middle;">Labor (hrs)</th><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">8.0</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">12.0</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">18.0</td></tr>
+    <tr><th scope="row" style="padding:.22rem .3rem; vertical-align:middle;">Rate ($/hr)</th><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$100</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$140</td><td style="padding:.22rem .3rem; vertical-align:middle; text-align:right; white-space:nowrap;">$180</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Already have a written estimate?</strong> <a href="https://quoteshield.seeitasone.com/try" rel="noopener">Upload it</a> for a free line-item extraction and NHTSA recall check, or <a href="https://apps.apple.com/app/id6829528970" rel="noopener">unlock USD/CAD price ranges and shared-labor review for $9.99</a>.</p>
+
+<small>Single iOS audit: US$9.99 (CA$12.99 in Canada; App Store prices may vary). Re-import in iOS for a paid audit after web preview. NHTSA matches are U.S. model-level campaigns when a VIN is decoded, not confirmation of your VIN's recall status.</small>
+
+## Questions to Clarify
+
+- Ask which diagnostic findings support head-gasket failure and what root cause was identified.
+- Clarify separately quoted machine-shop pressure testing/resurfacing, including the measured reason and what the invoice covers.
+- If the timing belt or chain is also quoted, which access is included in head removal and what incremental parts and labor remain?
+
+## 10-second service advisor script
+
+> “Could you confirm which timing-drive labor is already included in the head-gasket job and what work is additional?”
+
+**Worked-example basis:** All three head-gasket examples are original hypothetical inputs for the stated scope; they are not drawn from observed local quotes or labor guides. Machine-shop charges and additional engine damage require their own estimate.
+
+**Technical context reviewed:** 2026-12-11 · **Layout updated:** 2026-12-26 · **Scope:** U.S. and Canadian passenger vehicles and light trucks; prices, where quoted, must use the estimate's own USD or CAD currency.
 
 Cylinder-head removal can require substantial engine-specific teardown; an itemized estimate should identify the diagnostic basis, machining decisions and operations already contained in head removal.
 
@@ -24,17 +59,9 @@ Hours can vary widely with engine architecture, bank count, engine-out requireme
 
 On an engine where head removal requires timing-drive disassembly, reinstalling or renewing a belt/chain component may share access. Replacement of stretched, worn or single-use components can still be reasonable. Ask for incremental labor, exact part numbers, fluids, one-time-use fasteners, and whether the same teardown is billed in two stand-alone operations.
 
-## Questions for the service advisor
-
-1. “Which diagnostic results support a failed head gasket and which root cause was identified?”
-2. “What measured machining work is needed and what is covered by the machine-shop invoice?”
-3. “Are timing components and labor included within cylinder-head teardown or separately incremental?”
-
 ## Fee and currency checks
 
 Separate quoted parts, labor, shop supplies, disposal, taxes, refundable core deposits and diagnostic credits. If supplies are percentage-based, request the calculation basis, minimum and cap; a shop policy is not automatically a legal cap. USD and CAD are **not interchangeable**; no currency conversion or universal price ceiling is inferred.
-
-Use the [free browser preview ($0)](https://quoteshield.seeitasone.com/try) to inspect line items, or [QuoteShield for iOS](https://apps.apple.com/app/id6829528970?ppid=2af80099-0468-4a28-9f42-9b1340721771). U.S. pricing: USD $9.99 for one paid audit, or USD $29.99/year for Annual Pro (up to 2,000 audits per rolling 30 days). Price-range comparisons apply to USD/CAD retail estimates; verify the original document and available shop specifics.
 
 ## Related reading and sources
 
@@ -56,39 +83,6 @@ Not necessarily. Ask whether the second operation is billed as a reduced add-on 
 
 ### Does this guide provide a fixed fair price?
 
-No. This guide provides preliminary estimate-review questions, not a universal vehicle-specific book time, retail price range or legal fee limit.
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What should I compare in this estimate?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Compare the exact vehicle and component, confirmed repair scope, OEM versus aftermarket part class, combined labor allowance, included fluids/fees and warranty in the quoted USD or CAD currency."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does a related labor line mean duplicate labor?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Not necessarily. Ask whether the second operation is billed as a reduced add-on or already includes shared access; verify vehicle-specific instructions."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does this guide provide a fixed fair price?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. This guide provides preliminary estimate-review questions, not a universal vehicle-specific book time, retail price range or legal fee limit."
-      }
-    }
-  ]
-}
-</script>
+No. The figures above are hypothetical worked examples, not a universal fair price, a vehicle-specific book time, a measured retail price range or a legal fee limit.
 
 **Evidence note:** Calculations and screening heuristics are not validated national repair-price distributions. Third-party sources remain owned by their publishers; original editorial text is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Verify repairs with a qualified technician.
