@@ -107,9 +107,11 @@ const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:by("curr
 const range=(low,high)=>low===high?money(low):money(low)+" – "+money(high);
 const cents=input=>input.value.trim()!==""&&input.validity.valid&&Number.isFinite(input.valueAsNumber)?Math.round(input.valueAsNumber*100):null;
 const el=(tag,cls,content)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(content!==undefined)node.textContent=content;return node;};
+const rearOnly="Rear pads and two rotors, one axle, without brake-fluid exchange";
 function build(op){
+ const rearScope=op.operation_id==="rear-brakes-fluid-exchange"?el("select"):null;
  const id=op.operation_id, row=el("div","item"), select=el("input"), toggle=el("label","toggle"), name=el("span",null,op.category);
- select.type="checkbox";select.id="select-"+id;toggle.htmlFor=select.id;name.append(el("span","scope",op.operation_label));toggle.append(select,name);row.append(toggle);
+ select.type="checkbox";select.id="select-"+id;toggle.htmlFor=select.id;name.append(el("span","scope",rearScope?"Rear pads and two rotors, one axle, with or without a fluid exchange":op.operation_label));toggle.append(select,name);row.append(toggle);
  const controls=el("div","controls");controls.hidden=true;row.append(controls);
  const priority=el("select");priority.id="priority-"+id;
  if(op.safety_critical){priority.add(new Option("Safety-critical screening","safety"));priority.disabled=true;controls.append(el("p","priority-note","Safety-critical screening — confirm with inspector; do not defer confirmed safety work."));}
@@ -119,11 +121,28 @@ function build(op){
  if(reference){const description=el("p","ref-description");description.textContent="Synthetic illustrative USD "+op.usd_range_min+"–"+op.usd_range_max+" for this exact bundle (not an observed price).";const use=el("label","toggle");use.htmlFor=mode.id;use.append(mode,el("span",null,"Use these illustrative USD bounds instead of a written quote"));reference.append(description,use);controls.append(reference);}
  const inputs=el("div","grid");
  const amounts=["Low repair total","High repair total"].map((label,i)=>{const field=el("label",null,label);const input=el("input");input.type="number";input.min="0";input.max="1000000";input.step=".01";input.inputMode="decimal";input.id=(i?"high-":"low-")+id;field.htmlFor=input.id;field.append(input);inputs.append(field);return input;});
+ if(rearScope){
+  rearScope.id="rear-scope";
+  rearScope.add(new Option("Choose the quoted work",""));
+  rearScope.add(new Option("Pads and rotors only","only"));
+  rearScope.add(new Option("Pads, rotors and fluid exchange","bundle"));
+  const label=el("label",null,"What does the rear brake quote cover?");
+  label.htmlFor=rearScope.id;
+  controls.insertBefore(label,reference);
+  controls.insertBefore(rearScope,reference);
+  controls.insertBefore(el("p","muted","Ask the shop to list the rear pads and both rotors separately from any fluid exchange. Changing the scope clears these amounts."),reference);
+  const clearRearPrice=()=>{
+   mode.checked=false;
+   amounts.forEach(input=>input.value="");
+  };
+  rearScope.addEventListener("input",clearRearPrice);
+  rearScope.addEventListener("change",clearRearPrice);
+ }
  controls.append(inputs,el("p","muted","Enter the same amount twice for a firm written quote. Quote-only: include the same scope and consistent taxes/fees."));
  if(op.overlapping_labor_notes)controls.append(el("p","muted",op.overlapping_labor_notes));
  const note=el("input");note.type="text";note.id="note-"+id;note.maxLength=180;const noteLabel=el("label",null,"Scope / inspector timing note (optional)");noteLabel.htmlFor=note.id;noteLabel.append(note);controls.append(noteLabel);
  by(op.safety_critical?"safety-items":"other-items").append(row);
- const entry={op,select,priority,mode,reference,inputs,amounts,note,controls};
+ const entry={op,select,rearScope,priority,mode,reference,inputs,amounts,note,controls};
  entries.push(entry);
 }
 scenarios.forEach(build);
@@ -134,20 +153,23 @@ function render(){
  const chosen=[];let unknown=0,usedSynthetic=false,excludedDeferredUnpriced=0;
  for(const e of entries){
   e.controls.hidden=!e.select.checked;
-  if(e.reference)e.reference.hidden=!usd;
-  const useRef=usd&&!!e.reference&&e.mode.checked;
-  e.inputs.hidden=useRef;
-  e.amounts.forEach(input=>input.disabled=useRef);
+  const needsScope=!!e.rearScope && !e.rearScope.value;
+  const exactBundle=!e.rearScope || e.rearScope.value==="bundle";
+  if(e.reference)e.reference.hidden=!usd||!exactBundle;
+  const useRef=usd&&exactBundle&&!!e.reference&&e.mode.checked;
+  e.inputs.hidden=useRef||needsScope;
+  e.amounts.forEach(input=>input.disabled=e.inputs.hidden);
   if(!e.select.checked)continue;
   const priority=e.op.safety_critical?"safety":e.priority.value;
   const low=useRef?e.op.usd_range_min*100:cents(e.amounts[0]);
   const high=useRef?e.op.usd_range_max*100:cents(e.amounts[1]);
-  const valid=low!==null&&high!==null&&low<=high;
+  const valid=!needsScope&&low!==null&&high!==null&&low<=high;
   const included=priority==="safety"||(priority==="deferred"&&includeDeferred);
   if(priority==="unknown")unknown++;
   else{const bucket=totals[priority];bucket.count++;if(valid){bucket.priced++;bucket.low+=low;bucket.high+=high;}else if(priority==="deferred"&&!includeDeferred)excludedDeferredUnpriced++;}
   if(useRef&&included&&valid)usedSynthetic=true;
-  const description=(priority==="safety"?"SAFETY-CRITICAL":priority==="deferred"?"DEFERRED (inspector confirmed)":"PRIORITY NOT CONFIRMED")+" — "+e.op.operation_label;
+  const scope=needsScope?"Rear brakes — confirm whether the quote includes a fluid exchange":exactBundle?e.op.operation_label:rearOnly;
+  const description=(priority==="safety"?"SAFETY-CRITICAL":priority==="deferred"?"DEFERRED (inspector confirmed)":"PRIORITY NOT CONFIRMED")+" — "+scope;
   chosen.push(description+"\n  "+(valid?range(low,high)+(useRef?" (synthetic illustrative USD; not a quote)":" (buyer-entered quote)"):"Unpriced / invalid bounds")+(priority==="deferred"&&!includeDeferred?" — excluded from request":"")+(e.note.value.trim()?"\n  Note: "+e.note.value.trim():""));
  }
  for(const key of ["safety","deferred"]){
@@ -173,7 +195,7 @@ function render(){
 }
 document.addEventListener("input",render);document.addEventListener("change",render);
 by("currency").addEventListener("change",()=>{entries.forEach(e=>{e.amounts.forEach(a=>a.value="");e.mode.checked=false;});by("currency-note").textContent=by("currency").value==="CAD"?"CAD mode: enter local written CAD quotes only. No CAD reference ranges or currency conversion. Amounts and reference choices have been cleared.":"USD mode: enter local USD quotes or explicitly choose synthetic illustrative USD bounds for exact matching bundles. Amounts and reference choices have been cleared.";render();});
-by("reset").addEventListener("click",()=>{entries.forEach(e=>{e.select.checked=false;e.mode.checked=false;e.amounts.forEach(a=>a.value="");e.note.value="";if(!e.op.safety_critical)e.priority.value="unknown";});by("share").value="100";by("include-deferred").checked=false;by("copy-status").textContent="Worksheet cleared.";render();});
+by("reset").addEventListener("click",()=>{entries.forEach(e=>{e.select.checked=false;if(e.rearScope)e.rearScope.value="";e.mode.checked=false;e.amounts.forEach(a=>a.value="");e.note.value="";if(!e.op.safety_critical)e.priority.value="unknown";});by("share").value="100";by("include-deferred").checked=false;by("copy-status").textContent="Worksheet cleared.";render();});
 by("copy-blank").addEventListener("click",async()=>{
  const status=by("blank-status");
  try{
